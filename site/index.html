@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none';" />
+  <title>Google Maps Favorites Organizer</title>
+  <meta name="description" content="Reads your Google Takeout file and sorts hundreds of saved Google Maps places into lists such as noodles, coffee, and museums, each with a short note." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand-link" href="./">
+        <img src="./assets/favicon.svg" alt="" width="24" height="24" />
+        <span>gmaps-favorites-organizer</span>
+      </a>
+      <div class="header-controls">
+        <select id="siteLang" class="control-select" aria-label="Language"></select>
+        <button type="button" id="siteTheme" class="control-btn"></button>
+        <a class="header-link" href="https://github.com/koraykarcan/gmaps-favorites-organizer" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 data-i18n="hero_title">Sort your Google Maps saved places into lists you can use.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Reads your Google Takeout file and groups hundreds of saved places into lists such as noodles, coffee, and museums, each with a short note.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo" data-i18n="cta_demo">Try the demo</a>
+            <a class="btn btn-ghost" href="https://github.com/koraykarcan/gmaps-favorites-organizer" target="_blank" rel="noopener noreferrer" data-i18n="cta_github">GitHub</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="./assets/hero-map.svg" alt="" width="672" height="400" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="container container-wide">
+        <div class="section-head">
+          <h2 data-i18n="demo_title">Live demo</h2>
+          <a class="inline-link" href="./demo.html" data-i18n="demo_open">Open full screen</a>
+        </div>
+        <div class="demo-frame">
+          <iframe class="demo-iframe" src="./demo.html" title="Saved places dashboard demo"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="how-to-use">
+      <div class="container">
+        <h2 data-i18n="steps_title">How to use it</h2>
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-body">
+              <h3 data-i18n="step1_title">Download your saved places from Google Takeout</h3>
+              <p data-i18n="step1_body">Open takeout.google.com, select Saved (or Maps — your places), and download the CSV or GeoJSON file.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-body">
+              <h3 data-i18n="step2_title">Install</h3>
+              <p data-i18n="step2_body">Requires Python 3.10 or newer, with no third-party packages needed for offline sorting.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div class="step-body">
+              <h3 data-i18n="step3_title">Run it on your export</h3>
+              <p data-i18n="step3_body">Point the command at your Takeout file to generate the offline HTML list, CSV files, and KML map.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="code-block" dir="ltr">
+          <button type="button" class="copy-btn" id="copyCmdBtn" data-i18n="copy_btn">Copy</button>
+          <pre id="quickStartCmd">git clone https://github.com/koraykarcan/gmaps-favorites-organizer.git
+cd gmaps-favorites-organizer
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e .
+
+gmaps-organizer run takeout.csv -o out --lang en</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section notes-section" id="notes">
+      <div class="container">
+        <h2 data-i18n="notes_title">Good to know</h2>
+        <div class="prose">
+          <p data-i18n="notes_p1">Everything runs on your computer. Your own notes on saved places are never changed; short notes are only added where a place has none.</p>
+          <p data-i18n="notes_p2">Public place lookups (--enrich) and Google Maps list sync (sync) are optional and rely on unofficial Google Maps endpoints. Sync previews changes by default and only writes when you pass --apply.</p>
+          <p data-i18n="notes_p3">This project is not affiliated with Google. Interface translations are machine-made, and corrections from native speakers are welcome.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span data-i18n="footer_note">MIT License — gmaps-favorites-organizer contributors</span>
+      <div class="footer-links">
+        <a href="https://github.com/koraykarcan/gmaps-favorites-organizer" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="./demo.html" data-i18n="footer_demo">Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+{
+  "cuisines": [
+    {
+      "id": "west_african",
+      "continent": "africa",
+      "default_name": "West African",
+      "strong_keywords": [
+        "west african", "nigerian", "ghanaian", "senegalese", "ivorian", "cameroonian",
+        "jollof", "jollof rice", "suya", "egusi", "thieboudienne", "ceebu jen",
+        "yassa", "waakye", "kelewele", "pounded yam", "banku", "akara", "mafe",
+        "puff puff", "fufu", "amala", "ewedu", "buka", "chop bar", "dibiterie",
+        "attieke", "alloco", "ndole", "pepper soup", "moi moi", "asun"
+      ],
+      "keywords": [
+        "lagos", "accra", "dakar", "abidjan", "plantain", "shito", "kontomire",
+        "afrique de l ouest", "senegalais", "nigerian restaurant"
+      ]
+    },
+    {
+      "id": "east_african",
+      "continent": "africa",
+      "default_name": "East African",
+      "strong_keywords": [
+        "east african", "ethiopian", "eritrean", "kenyan", "tanzanian", "ugandan",
+        "somali", "swahili", "rwandan", "habesha",
+        "injera", "doro wat", "kitfo", "tibs", "shiro", "beyaynetu", "berbere",
+        "nyama choma", "ugali", "mishkaki", "mandazi", "sukuma wiki", "githeri",
+        "zanzibari", "urojo", "bariis", "suqaar", "canjeero", "mutura", "pilau"
+      ],
+      "keywords": [
+        "nairobi", "addis", "addis ababa", "zanzibar", "mombasa", "dar es salaam",
+        "kampala", "kigali", "kibanda", "chapati", "maharagwe", "kuku choma"
+      ]
+    },
+    {
+      "id": "north_african",
+      "continent": "africa",
+      "default_name": "North African",
+      "strong_keywords": [
+        "north african", "moroccan", "tunisian", "algerian", "egyptian", "maghrebi", "libyan",
+        "tagine", "tajine", "couscous", "harira", "pastilla", "bastilla", "rfissa", "tanjia",
+        "koshari", "koshary", "ful medames", "foul", "taameya", "molokhia", "hawawshi", "feteer",
+        "brik", "lablabi", "merguez", "mechoui", "msemen", "baghrir", "shakshuka", "chakchouka",
+        "طاجين", "كسكس", "كشري", "فول", "طعمية", "حواوشي", "ملوخية", "مغربي", "مصري", "تونسي"
+      ],
+      "keywords": [
+        "marrakech", "casablanca", "fez", "cairo", "alexandria", "tunis", "algiers",
+        "marocain", "marokkanisch", "fas mutfagi", "misir mutfagi"
+      ]
+    },
+    {
+      "id": "southern_african",
+      "continent": "africa",
+      "default_name": "Southern African",
+      "strong_keywords": [
+        "southern african", "south african", "cape malay", "zimbabwean", "mozambican", "namibian",
+        "braai", "shisa nyama", "shisanyama", "bunny chow", "bobotie", "biltong",
+        "boerewors", "potjiekos", "chakalaka", "malva pudding", "vetkoek", "koeksister",
+        "gatsby", "sadza", "kapana", "peri peri", "piri piri", "sosatie", "droewors"
+      ],
+      "keywords": [
+        "cape town", "johannesburg", "durban", "soweto", "pap", "braaivleis", "roosterkoek"
+      ]
+    },
+    {
+      "id": "north_american",
+      "continent": "north_america",
+      "default_name": "North American",
+      "strong_keywords": [
+        "american", "american bbq", "texas bbq", "kansas city bbq", "carolina bbq",
+        "soul food", "cajun", "creole", "tex mex", "canadian", "quebecois",
+        "gumbo", "jambalaya", "po boy", "poboy", "etouffee", "beignet", "crawfish boil",
+        "brisket", "pulled pork", "burnt ends", "buffalo wings", "lobster roll",
+        "clam chowder", "philly cheesesteak", "chicago deep dish", "cornbread",
+        "fried chicken and waffles", "poutine", "montreal smoked meat", "tourtiere",
+        "nanaimo bar", "butter tart", "southern kitchen", "diner", "smokehouse"
+      ],
+      "keywords": [
+        "new orleans", "louisiana", "nashville hot chicken", "pancake house",
+        "mac and cheese", "ribs", "biscuits and gravy", "steakhouse"
+      ]
+    },
+    {
+      "id": "mexican",
+      "continent": "north_america",
+      "default_name": "Mexican",
+      "strong_keywords": [
+        "mexican", "mexicano", "mexicana", "taqueria", "tacos", "taco", "al pastor",
+        "birria", "carnitas", "barbacoa", "carne asada", "tamales", "tamal",
+        "mole", "pozole", "menudo", "enchiladas", "chilaquiles", "tlayuda",
+        "cochinita pibil", "elote", "esquites", "quesadilla", "quesabirria",
+        "sopes", "huarache", "gordita", "tostada", "aguachile", "mezcaleria",
+        "oaxacan", "oaxaquena", "yucatecan", "michoacan", "sinaloa", "cantina",
+        "tortas", "torta ahogada", "antojitos", "comedor mexicano", "meksika"
+      ],
+      "keywords": [
+        "guacamole", "salsa verde", "horchata", "michelada", "jalisco", "cdmx",
+        "mezcal", "tequila", "burrito", "burritos"
+      ]
+    },
+    {
+      "id": "central_american_caribbean",
+      "continent": "north_america",
+      "default_name": "Central American & Caribbean",
+      "strong_keywords": [
+        "caribbean", "jamaican", "cuban", "puerto rican", "dominican", "trinidadian",
+        "haitian", "salvadoran", "guatemalan", "honduran", "nicaraguan", "costa rican",
+        "pupusa", "pupusas", "pupuseria", "baleada", "baleadas", "gallo pinto",
+        "jerk chicken", "jerk pork", "jamaican jerk", "ackee and saltfish", "oxtail",
+        "doubles", "trini roti", "mofongo", "ropa vieja", "cubano", "medianoche",
+        "tostones", "mangu", "griot", "pikliz", "callaloo", "pelau", "patty",
+        "jamaican patty", "churrasco caribeno", "pepian", "nacatamal", "casado"
+      ],
+      "keywords": [
+        "kingston", "havana", "habana", "san juan", "port of spain", "caribe",
+        "plantains", "rum punch", "curtido", "yuca"
+      ]
+    },
+    {
+      "id": "andean_south_american",
+      "continent": "south_america",
+      "default_name": "Andean & Northern South American",
+      "strong_keywords": [
+        "peruvian", "peruano", "peruana", "colombian", "colombiano", "venezuelan",
+        "venezolano", "ecuadorian", "ecuatoriano", "bolivian", "boliviano", "andean",
+        "ceviche", "cebiche", "cevicheria", "cebicheria", "lomo saltado", "anticuchos",
+        "causa limena", "aji de gallina", "pollo a la brasa", "polleria", "nikkei",
+        "chifa", "tiradito", "pachamanca", "arepa", "arepas", "areperia",
+        "bandeja paisa", "ajiaco", "sancocho", "cachapa", "pabellon criollo",
+        "tequenos", "patacon", "saltena", "saltenas", "encebollado", "hornado",
+        "llapingachos", "chicharron", "empanadas colombianas"
+      ],
+      "keywords": [
+        "lima", "cusco", "bogota", "medellin", "caracas", "quito", "la paz",
+        "pisco", "chicha morada", "aji", "lulo"
+      ]
+    },
+    {
+      "id": "southern_cone_brazilian",
+      "continent": "south_america",
+      "default_name": "Brazilian & Southern Cone",
+      "strong_keywords": [
+        "brazilian", "brasileiro", "brasileira", "argentine", "argentinian", "argentino",
+        "uruguayan", "uruguayo", "chilean", "chileno", "paraguayan",
+        "asado", "parrilla", "churrasco", "churrascaria", "rodizio", "feijoada",
+        "pao de queijo", "moqueca", "coxinha", "acaraje", "farofa", "picanha",
+        "pastelaria brasileira", "boteco", "lanchonete", "acai", "milanesa",
+        "choripan", "chimichurri", "bife de chorizo", "provoleta", "locro",
+        "empanadas argentinas", "alfajor", "chivito", "completo", "pastel de choclo",
+        "curanto", "cazuela", "sopaipilla", "chipa"
+      ],
+      "keywords": [
+        "buenos aires", "rio de janeiro", "sao paulo", "bahia", "minas gerais",
+        "montevideo", "santiago", "gaucho", "porteno", "dulce de leche", "brigadeiro"
+      ]
+    },
+    {
+      "id": "turkish",
+      "continent": "asia",
+      "default_name": "Turkish",
+      "strong_keywords": [
+        "turkish", "turk mutfagi", "anadolu", "anatolian", "ottoman", "osmanli",
+        "kebap", "kebapci", "ocakbasi", "adana kebap", "urfa kebap", "cag kebabi",
+        "lahmacun", "lahmacuncu", "pide", "pideci", "etli ekmek", "etliekmek",
+        "doner", "donerci", "iskender", "yaprak doner", "kofte", "kofteci",
+        "cig kofte", "icli kofte", "manti", "mantici", "borek", "borekci",
+        "su boregi", "boyoz", "simit", "katmer", "gozleme", "baklava", "baklavaci",
+        "kunefe", "kadayif", "sutlac", "kazandibi", "lokum", "helva", "dondurma",
+        "maras dondurmasi", "meyhane", "esnaf lokantasi", "lokanta", "ev yemekleri",
+        "kelle paca", "iskembe", "beyran", "corbaci", "kokorec", "kokorecci",
+        "tantuni", "sogus", "kumpir", "midye dolma", "kumru", "serpme kahvalti",
+        "menemen", "kahvaltici", "gaziantep", "antep", "hatay", "karadeniz",
+        "trabzon", "diyarbakir", "mardin", "erzurum", "konya", "bursa", "izmir"
+      ],
+      "keywords": [
+        "turkiye", "tuerkisch", "turco", "turc", "turca", "ayran", "salgam",
+        "raki", "cay bahcesi", "kahvehane", "pastirma", "sucuk", "tostcu", "türk"
+      ]
+    },
+    {
+      "id": "middle_eastern",
+      "continent": "asia",
+      "default_name": "Middle Eastern",
+      "strong_keywords": [
+        "middle eastern", "levantine", "lebanese", "syrian", "palestinian", "jordanian",
+        "iraqi", "persian", "iranian", "yemeni", "emirati", "saudi", "khaleeji",
+        "israeli", "arab", "arabic",
+        "shawarma", "shwarma", "falafel", "hummus", "manakish", "manoushe", "zaatar",
+        "kibbeh", "mansaf", "maqluba", "musakhan", "knafeh", "kanafeh", "fattoush",
+        "tabbouleh", "mutabbal", "baba ghanoush", "shish tawook", "mashawi",
+        "ghormeh sabzi", "tahdig", "chelo kabab", "koobideh", "joojeh", "fesenjan",
+        "zereshk polo", "dizi", "abgoosht", "ash reshteh", "mandi", "kabsa",
+        "madfoon", "zurbian", "harees", "machboos", "masgouf", "sabich", "malawach",
+        "شاورما", "فلافل", "حمص", "مندي", "كبسة", "كنافة", "مناقيش", "مشاوي",
+        "منسف", "مقلوبة", "شامي", "لبناني", "يمني", "سوري", "عراقي", "ایرانی", "کباب"
+      ],
+      "keywords": [
+        "beirut", "damascus", "amman", "tehran", "baghdad", "sanaa", "dubai", "riyadh",
+        "libanais", "libanesisch", "libanes", "ortadogu", "lubnan", "iran mutfagi"
+      ]
+    },
+    {
+      "id": "south_asian",
+      "continent": "asia",
+      "default_name": "South Asian",
+      "strong_keywords": [
+        "indian", "south indian", "north indian", "pakistani", "sri lankan", "nepali",
+        "nepalese", "bangladeshi", "punjabi", "gujarati", "bengali", "keralan",
+        "malabar", "chettinad", "hyderabadi", "lucknowi", "awadhi", "kashmiri",
+        "rajasthani", "goan", "maharashtrian", "udupi", "dhaba",
+        "biryani", "hyderabadi biryani", "kacchi biryani", "dosa", "masala dosa",
+        "idli", "uttapam", "vada", "sambar", "tandoori", "butter chicken", "tikka masala",
+        "thali", "chaat", "pani puri", "vada pav", "pav bhaji", "chole bhature",
+        "paratha", "naan", "rogan josh", "dal makhani", "palak paneer", "paneer",
+        "momo", "momos", "dal bhat", "thakali", "newari", "nihari", "haleem",
+        "karahi", "chapli kebab", "seekh kebab", "paye", "kottu", "kottu roti",
+        "hoppers", "appa", "lamprais", "hilsa", "ilish", "fuchka", "jalebi", "gulab jamun",
+        "बिरयानी", "डोसा", "इडली", "तंदूरी", "चाट", "थाली", "पनीर", "ढाबा", "मोमो"
+      ],
+      "keywords": [
+        "curry house", "masala", "mumbai", "delhi", "new delhi", "kolkata", "chennai",
+        "lahore", "karachi", "colombo", "kathmandu", "dhaka", "hint mutfagi",
+        "indisch", "indien", "indio", "samosa", "lassi", "chaiwala"
+      ]
+    },
+    {
+      "id": "east_asian_chinese",
+      "continent": "asia",
+      "default_name": "Chinese & Taiwanese",
+      "strong_keywords": [
+        "chinese", "sichuan", "szechuan", "cantonese", "hunan", "shanghai",
+        "shanghainese", "beijing", "dongbei", "fujian", "hakka", "yunnan",
+        "xinjiang", "uyghur", "taiwanese", "hong kong", "dim sum", "dimsum",
+        "yum cha", "cha chaan teng", "xiaolongbao", "shengjian", "hotpot", "hot pot",
+        "huoguo", "malatang", "mapo tofu", "peking duck", "roast duck", "char siu",
+        "siu mei", "congee", "jianbing", "biang biang", "lanzhou", "lamian",
+        "dan dan", "dandan", "zhajiangmian", "wonton", "baozi", "gua bao",
+        "lu rou fan", "beef noodle soup", "niu rou mian", "stinky tofu", "boba",
+        "四川", "川菜", "火锅", "点心", "小笼包", "拉面", "粤菜", "烧腊", "茶餐厅",
+        "台湾", "牛肉面", "麻辣烫", "烤鸭", "饺子", "早茶", "中餐"
+      ],
+      "keywords": [
+        "chinatown", "chinois", "chinesisch", "chino", "cin mutfagi", "noodle house",
+        "szechwan", "mandarin", "bubble tea"
+      ]
+    },
+    {
+      "id": "japanese",
+      "continent": "asia",
+      "default_name": "Japanese",
+      "strong_keywords": [
+        "japanese", "sushi", "omakase", "ramen", "izakaya", "yakitori", "udon",
+        "soba", "tempura", "tonkatsu", "katsu", "okonomiyaki", "takoyaki", "yakiniku",
+        "kaiseki", "donburi", "gyudon", "katsudon", "tendon", "unagi", "onigiri",
+        "teppanyaki", "shabu shabu", "sukiyaki", "oshizushi", "chirashi", "sashimi",
+        "matcha", "wagashi", "kissaten", "kushikatsu", "monjayaki", "gyoza",
+        "sushiya", "ramenya", "japon", "japonais", "japanisch", "japones",
+        "寿司", "すし", "鮨", "ラーメン", "らーめん", "拉麺", "居酒屋", "焼鳥",
+        "焼き鳥", "うどん", "そば", "蕎麦", "天ぷら", "とんかつ", "焼肉",
+        "お好み焼き", "たこ焼き", "懐石", "和食", "抹茶", "喫茶店", "餃子"
+      ],
+      "keywords": [
+        "tokyo", "osaka", "kyoto", "hakata", "sapporo", "fukuoka", "bento",
+        "robata", "robatayaki", "sake", "tsukemen", "mazesoba"
+      ]
+    },
+    {
+      "id": "korean",
+      "continent": "asia",
+      "default_name": "Korean",
+      "strong_keywords": [
+        "korean", "korean bbq", "kbbq", "samgyeopsal", "galbi", "kalbi", "bulgogi",
+        "bibimbap", "kimchi", "tteokbokki", "topokki", "sundubu", "jjigae",
+        "kimchi jjigae", "doenjang", "gimbap", "kimbap", "dakgalbi", "naengmyeon",
+        "jajangmyeon", "jjamppong", "samgyetang", "gamjatang", "seolleongtang",
+        "bossam", "jokbal", "gopchang", "bingsu", "chimaek", "korean fried chicken",
+        "pojangmacha", "pocha", "bunsik", "hansik", "banchan", "kore mutfagi",
+        "coreen", "koreanisch", "coreano",
+        "삼겹살", "비빔밥", "떡볶이", "김밥", "냉면", "순두부", "갈비", "불고기",
+        "찌개", "치맥", "빙수", "국밥", "칼국수", "한식", "포차", "분식"
+      ],
+      "keywords": [
+        "seoul", "busan", "jeju", "soju", "makgeolli", "k food", "k toast"
+      ]
+    },
+    {
+      "id": "southeast_asian",
+      "continent": "asia",
+      "default_name": "Southeast Asian",
+      "strong_keywords": [
+        "southeast asian", "vietnamese", "thai", "indonesian", "malaysian",
+        "singaporean", "filipino", "burmese", "myanmar", "cambodian", "khmer", "laotian", "lao",
+        "pho", "banh mi", "bun cha", "bun bo hue", "com tam", "banh xeo", "goi cuon",
+        "pad thai", "som tam", "tom yum", "tom kha", "khao soi", "pad kra pao",
+        "massaman", "green curry", "boat noodles", "moo ping", "mango sticky rice",
+        "nasi goreng", "rendang", "padang", "nasi padang", "sate", "satay", "soto",
+        "bakso", "gado gado", "gudeg", "rawon", "pempek", "ayam penyet", "warung", "warteg",
+        "nasi lemak", "laksa", "char kway teow", "hainanese chicken rice", "bak kut teh",
+        "roti canai", "mamak", "kopitiam", "hawker", "kaya toast", "chili crab",
+        "adobo", "sinigang", "sisig", "lechon", "kare kare", "pancit", "halo halo",
+        "tapsilog", "lumpia", "mohinga", "tea leaf salad", "lahpet", "fish amok", "larb",
+        "ผัดไทย", "ส้มตำ", "ต้มยำ", "ก๋วยเตี๋ยว", "ข้าวซอย", "อาหารไทย", "ร้านอาหาร",
+        "phở", "bánh mì", "bún chả"
+      ],
+      "keywords": [
+        "bangkok", "chiang mai", "hanoi", "saigon", "ho chi minh", "jakarta",
+        "bali", "yogyakarta", "penang", "kuala lumpur", "singapore", "manila",
+        "cebu", "thailandais", "vietnamien", "tayland", "vietnam", "endonezya"
+      ]
+    },
+    {
+      "id": "central_asian_caucasian",
+      "continent": "asia",
+      "default_name": "Central Asian & Caucasian",
+      "strong_keywords": [
+        "central asian", "uzbek", "kazakh", "kyrgyz", "tajik", "turkmen",
+        "caucasian", "georgian", "armenian", "azerbaijani",
+        "plov", "osh", "lagman", "samsa", "shashlik", "beshbarmak", "chuchvara",
+        "qurutob", "chaikhana", "choyxona", "khachapuri", "khinkali", "churchkhela",
+        "badrijani", "shkmeruli", "ojakhuri", "lobio", "pkhali", "khorovats",
+        "khash", "qutab", "dushbara", "shah pilaf", "piti", "gurcu", "ozbek", "azerbaycan",
+        "плов", "лагман", "самса", "шашлык", "хинкали", "хачапури", "бешбармак", "грузинская", "узбекская"
+      ],
+      "keywords": [
+        "tbilisi", "yerevan", "baku", "tashkent", "samarkand", "almaty", "bishkek",
+        "georgien", "georgisch", "georgiano"
+      ]
+    },
+    {
+      "id": "italian",
+      "continent": "europe",
+      "default_name": "Italian",
+      "strong_keywords": [
+        "italian", "italiano", "italiana", "italien", "italienisch", "italyan",
+        "trattoria", "osteria", "pizzeria", "enoteca", "gelateria", "pasticceria",
+        "focacceria", "salumeria", "rosticceria", "bacaro", "cicchetti", "tavola calda",
+        "neapolitan", "napoletana", "napoletano", "roman pizza", "pizza al taglio",
+        "pasta", "risotto", "carbonara", "cacio e pepe", "amatriciana", "ragu",
+        "lasagna", "gnocchi", "ravioli", "tortellini", "focaccia", "panini",
+        "piadina", "arancini", "suppli", "cannoli", "tiramisu", "sfogliatella",
+        "aperitivo", "spritz", "bistecca alla fiorentina", "ossobuco", "polenta"
+      ],
+      "keywords": [
+        "napoli", "roma", "milano", "firenze", "bologna", "venezia", "sicilia",
+        "sicilian", "tuscan", "toscana", "puglia", "piemonte", "gelato", "espresso bar"
+      ]
+    },
+    {
+      "id": "french",
+      "continent": "europe",
+      "default_name": "French",
+      "strong_keywords": [
+        "french", "francais", "francaise", "franzosisch", "fransiz", "frances",
+        "bistro", "bistrot", "brasserie", "boulangerie", "patisserie", "creperie",
+        "fromagerie", "charcuterie", "rotisserie", "bouchon", "estaminet", "guinguette",
+        "croissant", "viennoiserie", "baguette", "pain au chocolat", "kouign amann",
+        "galette", "crepe", "crepes", "macaron", "eclair", "millefeuille", "cannele",
+        "cassoulet", "bouillabaisse", "coq au vin", "boeuf bourguignon", "tartiflette",
+        "raclette", "fondue", "quiche", "confit de canard", "escargot", "steak frites",
+        "tarte tatin", "choucroute", "flammekueche"
+      ],
+      "keywords": [
+        "paris", "lyon", "marseille", "bordeaux", "bretagne", "alsace", "provence",
+        "normandie", "gastronomique"
+      ]
+    },
+    {
+      "id": "iberian",
+      "continent": "europe",
+      "default_name": "Spanish & Portuguese",
+      "strong_keywords": [
+        "spanish", "espanol", "espanola", "espagnol", "spanisch", "ispanyol",
+        "portuguese", "portugues", "portuguesa", "portekiz", "catalan", "basque", "galician", "andalusian",
+        "tapas", "pintxos", "pinchos", "paella", "jamon", "jamon iberico", "churros",
+        "churreria", "bocadillo", "marisqueria", "sidreria", "taberna", "asador",
+        "arroz", "tortilla espanola", "gazpacho", "salmorejo", "pulpo a la gallega",
+        "croquetas", "patatas bravas", "fabada", "cocido", "vermuteria",
+        "tasca", "tascas", "cervejaria", "pastelaria", "pastel de nata", "pasteis de nata",
+        "francesinha", "bacalhau", "bifana", "prego", "caldo verde", "cataplana", "petiscos"
+      ],
+      "keywords": [
+        "madrid", "barcelona", "sevilla", "valencia", "bilbao", "san sebastian",
+        "lisboa", "lisbon", "porto", "galicia", "asturias", "andalucia", "rioja"
+      ]
+    },
+    {
+      "id": "greek_balkan",
+      "continent": "europe",
+      "default_name": "Greek & Balkan",
+      "strong_keywords": [
+        "greek", "grec", "griechisch", "griego", "yunan", "balkan", "bosnian",
+        "bosnak", "serbian", "croatian", "bulgarian", "romanian", "albanian", "macedonian",
+        "taverna", "psarotaverna", "ouzeri", "kafeneio", "mezedopoleio", "souvlatzidiko",
+        "gyros", "souvlaki", "moussaka", "spanakopita", "bougatsa", "tiropita",
+        "loukoumades", "tzatziki", "saganaki", "kleftiko", "stifado", "pastitsio",
+        "cevapi", "cevapcici", "burek", "pljeskavica", "kajmak", "ajvar", "shopska",
+        "banitsa", "mici", "mititei", "sarmale", "mamaliga", "byrek", "tave kosi",
+        "ταβερνα", "σουβλακι", "γυρος", "ουζερι", "μπουγατσα"
+      ],
+      "keywords": [
+        "athens", "thessaloniki", "crete", "santorini", "kefalonia", "sarajevo",
+        "belgrade", "zagreb", "sofia", "bucharest", "tirana", "skopje", "aegean"
+      ]
+    },
+    {
+      "id": "central_european",
+      "continent": "europe",
+      "default_name": "Central European",
+      "strong_keywords": [
+        "german", "deutsch", "austrian", "osterreichisch", "swiss", "polish",
+        "czech", "hungarian", "slovak", "bavarian", "alman", "polonya", "macar",
+        "schnitzel", "wiener schnitzel", "bratwurst", "currywurst", "weisswurst",
+        "biergarten", "brauhaus", "gasthaus", "gasthof", "heuriger", "beisl",
+        "wirtshaus", "konditorei", "backerei", "brezel", "pretzel", "schweinshaxe",
+        "spatzle", "maultaschen", "flammkuchen", "apfelstrudel", "sachertorte",
+        "goulash", "gulyas", "langos", "kurtoskalacs", "paprikash",
+        "pierogi", "zurek", "bigos", "zapiekanka", "paczki", "bar mleczny",
+        "svickova", "trdelnik", "knedliky", "hospoda", "rosti", "fondue"
+      ],
+      "keywords": [
+        "munich", "berlin", "vienna", "wien", "zurich", "prague", "praha",
+        "budapest", "warsaw", "krakow", "gdansk", "tyrol"
+      ]
+    },
+    {
+      "id": "british_irish_benelux",
+      "continent": "europe",
+      "default_name": "British, Irish & Benelux",
+      "strong_keywords": [
+        "british", "english", "scottish", "welsh", "irish", "dutch", "belgian", "flemish",
+        "gastropub", "fish and chips", "chippy", "sunday roast", "pie and mash",
+        "afternoon tea", "cream tea", "full english", "cornish pasty", "haggis",
+        "scotch egg", "irish pub", "guinness", "colcannon", "irish stew",
+        "bitterballen", "stroopwafel", "poffertjes", "haring", "kibbeling",
+        "pannenkoek", "pannenkoeken", "stamppot", "rijsttafel", "eetcafe", "bruin cafe",
+        "frituur", "friet", "friterie", "moules frites", "belgian waffle", "liege waffle",
+        "carbonnade", "waterzooi", "estaminet", "hollanda", "belcika", "ingiliz"
+      ],
+      "keywords": [
+        "london", "edinburgh", "dublin", "amsterdam", "rotterdam", "utrecht",
+        "brussels", "antwerp", "ghent", "bruges"
+      ]
+    },
+    {
+      "id": "nordic",
+      "continent": "europe",
+      "default_name": "Nordic",
+      "strong_keywords": [
+        "nordic", "new nordic", "scandinavian", "swedish", "danish", "norwegian",
+        "finnish", "icelandic", "iskandinav", "isvec", "danimarka",
+        "smorrebrod", "fika", "kanelbulle", "kardemummabulle", "gravlax",
+        "pickled herring", "sill", "kottbullar", "kjottkaker", "rakfisk",
+        "brunost", "karjalanpiirakka", "lohikeitto", "korvapuusti", "skyr",
+        "plokkfiskur", "pylsur", "konditori", "bageri"
+      ],
+      "keywords": [
+        "copenhagen", "stockholm", "oslo", "helsinki", "reykjavik", "gothenburg", "malmo"
+      ]
+    },
+    {
+      "id": "eastern_european",
+      "continent": "europe",
+      "default_name": "Eastern European",
+      "strong_keywords": [
+        "eastern european", "ukrainian", "russian", "belarusian", "lithuanian",
+        "latvian", "estonian", "moldovan",
+        "borscht", "borsch", "pelmeni", "varenyky", "vareniki", "blini", "syrniki",
+        "shchi", "solyanka", "okroshka", "pirozhki", "stolovaya", "puzata hata",
+        "cepelinai", "saltibarsciai", "draniki", "salo", "holubtsi", "kotlety",
+        "борщ", "пельмени", "вареники", "блины", "сырники", "пирожки", "столовая", "украинская", "русская"
+      ],
+      "keywords": [
+        "kyiv", "lviv", "odesa", "moscow", "st petersburg", "vilnius", "riga", "tallinn"
+      ]
+    },
+    {
+      "id": "oceanian_pacific",
+      "continent": "oceania",
+      "default_name": "Oceanian & Pacific",
+      "strong_keywords": [
+        "australian", "aussie", "new zealand", "kiwi", "maori", "hawaiian",
+        "polynesian", "fijian", "samoan", "tongan", "pacific islander", "oceanian",
+        "meat pie", "aussie pie", "sausage roll", "smashed avo", "lamington",
+        "barramundi", "pavlova", "hangi", "boil up", "rewena", "whitebait fritter",
+        "kina", "poke", "poke bowl", "loco moco", "spam musubi", "kalua pork",
+        "laulau", "malasada", "shave ice", "kava", "kava bar", "nakamal",
+        "kokoda", "lovo", "umu", "palusami", "oka", "raw fish salad"
+      ],
+      "keywords": [
+        "sydney", "melbourne", "brisbane", "perth", "auckland", "wellington",
+        "honolulu", "maui", "suva", "apia", "nuku alofa", "flat white"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "id": "turkish-24",
+  "name": "Detailed Turkish 24 Lists (Original Preset)",
+  "description": "Reproduces the original 24 detailed emoji-named Turkish food & travel lists, plus an Other/Needs Review fallback.",
+  "fallback_category_id": "other",
+  "categories": [
+    {
+      "id": "tr_lahmacun",
+      "emoji": "🫓",
+      "default_name": "Lahmacun",
+      "priority": 26,
+      "is_food": true,
+      "google_categories": ["lahmacun restaurant", "lahmacuncu", "lahmacun restorani"],
+      "strong_keywords": ["lahmacun", "lahmacuncu", "lahmacuncusu", "antep lahmacunu", "urfa lahmacunu", "findik lahmacun", "tas firin lahmacun"],
+      "keywords": ["lahmacun salonu", "citir lahmacun"]
+    },
+    {
+      "id": "tr_steak",
+      "emoji": "🥩",
+      "default_name": "Steakhouse & Meat",
+      "priority": 20,
+      "is_food": true,
+      "google_categories": ["steak house", "steakhouse", "chophouse", "meat restaurant", "et lokantasi", "et restorani", "et yemekleri restorani"],
+      "strong_keywords": ["steakhouse", "steak house", "et lokantasi", "et yemekleri", "kuzu cevirme", "tandir", "kavurma", "pirzola", "dry aged", "wagyu", "asado", "parrilla", "churrascaria", "smokehouse", "brisket", "braai", "nyama choma"],
+      "keywords": ["steak", "kasap steak", "bistecca", "picanha", "ribeye"]
+    },
+    {
+      "id": "tr_kofte",
+      "emoji": "🧆",
+      "default_name": "Kofte & Meatballs",
+      "priority": 25,
+      "is_food": true,
+      "google_categories": ["kofteci", "meatball restaurant"],
+      "strong_keywords": ["kofte", "kofteci", "koftecisi", "inegol kofte", "akcaabat kofte", "tekirdag kofte", "sultanahmet kofte", "islama kofte", "cig kofte", "icli kofte", "cevapi", "cevapcici", "bosnak koftesi", "pljeskavica"],
+      "keywords": ["piyaz", "izgara kofte", "kottbullar", "meatballs"]
+    },
+    {
+      "id": "tr_kebap",
+      "emoji": "🍢",
+      "default_name": "Kebab & Ocakbasi",
+      "priority": 21,
+      "is_food": true,
+      "google_categories": ["kebab shop", "kebapci", "kebap restorani", "ocakbasi"],
+      "strong_keywords": ["kebap", "kebab", "kebapci", "kebapcisi", "ocakbasi", "adana kebap", "urfa kebap", "ciger sis", "beyti", "patlican kebabi", "zirh kebabi", "suya", "koobideh", "shashlik", "souvlaki", "seekh kebab", "mangal", "شاورما", "كباب"],
+      "keywords": ["sis kebap", "ciger", "izgara", "kanat", "karisik izgara"]
+    },
+    {
+      "id": "tr_pide",
+      "emoji": "🥨",
+      "default_name": "Pide & Etli Ekmek",
+      "priority": 24,
+      "is_food": true,
+      "google_categories": ["pideci", "pide restaurant"],
+      "strong_keywords": ["pide", "pideci", "pidecisi", "etli ekmek", "etliekmek", "bicak arasi", "karadeniz pidesi", "trabzon pidesi", "bafra pidesi", "samsun pidesi", "kiymali pide", "kusbasili pide", "khachapuri", "manakish"],
+      "keywords": ["tas firin pide", "pide salonu"]
+    },
+    {
+      "id": "tr_doner",
+      "emoji": "🥙",
+      "default_name": "Doner & Shawarma",
+      "priority": 24,
+      "is_food": true,
+      "google_categories": ["doner kebab restaurant", "donerci", "shawarma restaurant"],
+      "strong_keywords": ["doner", "donerci", "donercisi", "yaprak doner", "et doner", "iskender", "cag kebabi", "shawarma", "shwarma", "gyros", "tavuk doner", "شاورما"],
+      "keywords": ["durum doner", "tombik doner", "pilav ustu doner"]
+    },
+    {
+      "id": "tr_corba",
+      "emoji": "🍲",
+      "default_name": "Soup & Paca",
+      "priority": 23,
+      "is_food": true,
+      "google_categories": ["soup restaurant", "soup shop", "corbaci"],
+      "strong_keywords": ["corba", "corbaci", "corbacisi", "kelle paca", "paca", "iskembe", "beyran", "tuzlama", "sirdan", "borscht", "goulash", "soto", "harira", "gumbo", "jjigae", "hotpot"],
+      "keywords": ["mercimek corbasi", "soup", "broth", "stew"]
+    },
+    {
+      "id": "tr_esnaf",
+      "emoji": "🥘",
+      "default_name": "Home Cooking, Manti & Local Kitchen",
+      "priority": 14,
+      "is_food": true,
+      "google_categories": ["esnaf lokantasi", "lokanta", "ev yemekleri"],
+      "strong_keywords": ["esnaf lokantasi", "ev yemekleri", "lokanta", "lokantasi", "manti", "mantici", "manticisi", "zeytinyagli", "kuru fasulye", "pilavci", "pilavcisi", "keskek", "sulu yemek", "asci tabagi", "tava", "biryani", "curry", "dosa", "thali", "injera", "jollof", "tagine", "koshari", "feijoada", "paella", "plov", "pierogi", "khinkali", "pelmeni", "rendang", "adobo", "soul food"],
+      "keywords": ["tencere yemegi", "traditional", "home cooking", "comfort food", "diner", "canteen"]
+    },
+    {
+      "id": "tr_burger",
+      "emoji": "🍔",
+      "default_name": "Burger",
+      "priority": 23,
+      "is_food": true,
+      "google_categories": ["hamburger restaurant", "burger restaurant"],
+      "strong_keywords": ["burger", "burgers", "hamburger", "smash burger", "smashburger", "cheeseburger", "burgerci", "ハンバーガー", "버거", "汉堡", "برجر"],
+      "keywords": ["brioche burger", "sliders"]
+    },
+    {
+      "id": "tr_pizza",
+      "emoji": "🍕",
+      "default_name": "Pizza",
+      "priority": 23,
+      "is_food": true,
+      "google_categories": ["pizza restaurant", "pizzeria", "neapolitan pizza restaurant"],
+      "strong_keywords": ["pizza", "pizzeria", "pizzaci", "napoletana", "neapolitan", "pizza al taglio", "pinsa", "flammkuchen", "ピザ", "피자", "披萨", "بيتزا"],
+      "keywords": ["odun atesinde pizza", "sourdough pizza", "calzone"]
+    },
+    {
+      "id": "tr_sandvic",
+      "emoji": "🥪",
+      "default_name": "Sandwiches & Toast",
+      "priority": 22,
+      "is_food": true,
+      "google_categories": ["sandwich shop", "bagel shop", "sub shop", "cheesesteak restaurant"],
+      "strong_keywords": ["sandvic", "sandwich", "sandwiches", "tost", "tostcu", "sanayi tostu", "kumru", "bagel", "bagels", "panini", "focaccia", "banh mi", "po boy", "cubano", "bocadillo", "bifana", "francesinha", "philly cheesesteak", "smorrebrod", "sabich", "sub", "subs", "bánh mì"],
+      "keywords": ["toast", "pastrami", "reuben", "torta"],
+      "exclude_keywords": ["subway station", "metro station", "underground station"]
+    },
+    {
+      "id": "tr_sokak",
+      "emoji": "🌭",
+      "default_name": "Street Food",
+      "priority": 21,
+      "is_food": true,
+      "google_categories": ["fast food restaurant", "street food", "food truck", "hawker stall", "hot dog restaurant", "taco restaurant"],
+      "strong_keywords": ["kokorec", "kokorecci", "sogus", "soguscu", "tantuni", "kumpir", "midye", "midye dolma", "sosisli", "hot dog", "hotdog", "taco", "tacos", "taqueria", "arepa", "arepas", "pupusa", "pupusas", "empanada", "empanadas", "chaat", "pani puri", "vada pav", "bunny chow", "tteokbokki", "currywurst", "langos", "frituur", "friet", "meat pie", "sausage roll", "street food", "food truck", "hawker", "coxinha", "doubles"],
+      "keywords": ["bufe", "sokak lezzetleri", "snack bar", "fried chicken", "wings", "falafel"]
+    },
+    {
+      "id": "tr_sik_restoran",
+      "emoji": "🍽️",
+      "default_name": "Fine Dining & World Cuisine",
+      "priority": 20,
+      "is_food": true,
+      "google_categories": ["fine dining restaurant"],
+      "strong_keywords": ["fine dining", "tasting menu", "michelin", "bib gourmand", "bistro", "brasserie", "trattoria", "osteria", "fresh pasta", "risotto", "tapas", "pintxos", "modern anadolu", "gastronomique", "chef table", "omakase dining"],
+      "keywords": ["dunya mutfagi", "wine pairing", "sommelier", "enoteca"]
+    },
+    {
+      "id": "tr_kahvalti",
+      "emoji": "🍳",
+      "default_name": "Breakfast & Brunch",
+      "priority": 22,
+      "is_food": true,
+      "google_categories": ["breakfast restaurant", "brunch restaurant", "pancake restaurant", "creperie", "kahvaltici"],
+      "strong_keywords": ["kahvalti", "kahvaltici", "kahvalticisi", "serpme kahvalti", "brunch", "breakfast", "menemen", "shakshuka", "pancake", "pancakes", "creperie", "eggs benedict", "smashed avo", "full english", "kaya toast", "chilaquiles"],
+      "keywords": ["omlet", "omelette", "yumurta", "french toast", "avocado toast"]
+    },
+    {
+      "id": "tr_firin",
+      "emoji": "🥐",
+      "default_name": "Bakery & Croissant",
+      "priority": 22,
+      "is_food": true,
+      "google_categories": ["bakery", "artisan bakery", "boulangerie", "firin"],
+      "strong_keywords": ["firin", "firini", "bakery", "boulangerie", "backerei", "panaderia", "padaria", "kruvasan", "croissant", "viennoiserie", "eksi mayali", "sourdough", "ekmek", "baguette", "kanelbulle", "brezel", "pretzel", "pao de queijo", "pastel de nata", "ベーカリー", "パン屋", "베이커리"],
+      "keywords": ["unlu mamuller", "artisan bakery", "bread", "brioche"]
+    },
+    {
+      "id": "tr_borek",
+      "emoji": "🥧",
+      "default_name": "Borek, Simit & Katmer",
+      "priority": 24,
+      "is_food": true,
+      "google_categories": ["borekci", "pie shop"],
+      "strong_keywords": ["borek", "borekci", "borekcisi", "su boregi", "bosnak boregi", "burek", "byrek", "boyoz", "simit", "simitci", "simitcisi", "katmer", "katmerci", "katmercisi", "gozleme", "spanakopita", "bougatsa", "tiropita", "banitsa", "samsa", "acma", "pogaca"],
+      "keywords": ["kol boregi", "kiymali borek", "ispanakli borek"]
+    },
+    {
+      "id": "tr_tatli",
+      "emoji": "🍰",
+      "default_name": "Desserts & Patisserie",
+      "priority": 22,
+      "is_food": true,
+      "google_categories": ["dessert shop", "dessert restaurant", "patisserie", "cake shop", "chocolate shop", "pastane", "tatlici", "baklavaci"],
+      "strong_keywords": ["tatli", "tatlici", "tatlicisi", "pastane", "pastanesi", "patisserie", "pasticceria", "konditorei", "baklava", "baklavaci", "baklavacisi", "kunefe", "knafeh", "kadayif", "sutlac", "kazandibi", "lokum", "helva", "churros", "tiramisu", "cannoli", "macaron", "cheesecake", "waffle", "stroopwafel", "cikolata", "chocolatier", "donut", "donuts", "wagashi", "bingsu", "gulab jamun", "halo halo", "pavlova", "lamington", "malva pudding", "yas pasta", "dogum gunu pastasi", "パティスリー", "디저트", "甜品", "حلويات"],
+      "keywords": ["cake", "dessert", "desserts", "sweets", "brownie", "cookie", "lokma"]
+    },
+    {
+      "id": "tr_dondurma",
+      "emoji": "🍦",
+      "default_name": "Ice Cream & Gelato",
+      "priority": 24,
+      "is_food": true,
+      "google_categories": ["ice cream shop", "gelateria", "frozen yogurt shop", "dondurmaci"],
+      "strong_keywords": ["dondurma", "dondurmaci", "dondurmacisi", "maras dondurmasi", "gelato", "gelateria", "ice cream", "heladeria", "sorveteria", "glacier", "eisdiele", "kulfi", "shave ice", "kakigori", "sorbet", "ジェラート", "젤라또"],
+      "keywords": ["frozen yogurt", "soft serve", "acai"]
+    },
+    {
+      "id": "tr_gezi",
+      "emoji": "🏛️",
+      "default_name": "Sights, Nature & Travel",
+      "priority": 20,
+      "is_food": false,
+      "google_categories": ["tourist attraction", "historical landmark", "museum", "art gallery", "beach", "park", "national park", "hotel", "boutique hotel", "resort hotel", "spa", "hammam", "train station", "airport", "shopping mall", "bookstore", "florist", "parking lot"],
+      "strong_keywords": ["plaj", "plaji", "beach", "koy", "koyu", "muze", "muzesi", "museum", "antik kent", "ruins", "castle", "palace", "cathedral", "mosque", "cami", "temple", "shrine", "seyir", "viewpoint", "park", "national park", "botanical garden", "waterfall", "hotel", "otel", "ryokan", "hamam", "hammam", "onsen", "spa", "train station", "subway station", "airport", "ferry terminal", "bookstore", "barber", "barbershop", "otopark", "cicekci", "駅", "公園", "美術館", "博物館", "ホテル", "温泉"],
+      "keywords": ["gezi", "landmark", "monument", "gallery", "island", "lake", "hostel", "library", "theater"]
+    },
+    {
+      "id": "tr_sarkuteri",
+      "emoji": "🧀",
+      "default_name": "Deli & Gourmet Market",
+      "priority": 20,
+      "is_food": true,
+      "google_categories": ["gourmet grocery store", "grocery store", "cheese shop", "butcher shop", "food market", "farmers' market", "delicatessen", "sarkuteri"],
+      "strong_keywords": ["sarkuteri", "peynirci", "gurme market", "gourmet market", "zeytinyagi", "kuruyemis", "kasap", "butcher", "fromagerie", "cheese shop", "salumeria", "charcuterie", "food market", "farmers market", "mercado", "mercato", "delicatessen", "deli", "aktar", "spice market"],
+      "keywords": ["yoresel", "organik", "grocery", "bazaar", "carsi", "pazar"],
+      "exclude_keywords": ["delhi", "new delhi"]
+    },
+    {
+      "id": "tr_balik",
+      "emoji": "🐟",
+      "default_name": "Seafood & Meyhane",
+      "priority": 22,
+      "is_food": true,
+      "google_categories": ["seafood restaurant", "fish restaurant", "oyster bar restaurant", "fish and chips restaurant", "marisqueria", "balik restorani", "balikci"],
+      "strong_keywords": ["balik", "balikci", "balikcisi", "balik restorani", "meyhane", "meyhanesi", "deniz urunleri", "deniz mahsulleri", "seafood", "oyster bar", "raw bar", "fish and chips", "ceviche", "cevicheria", "poke", "kokoda", "marisqueria", "psarotaverna", "kalamar", "ahtapot", "midye", "lobster", "crab", "bacalhau", "moqueca", "masgouf"],
+      "keywords": ["meze", "raki balik", "oysters", "shrimp", "mussels", "fish"]
+    },
+    {
+      "id": "tr_asya",
+      "emoji": "🥢",
+      "default_name": "Asian Cuisine & Sushi",
+      "priority": 22,
+      "is_food": true,
+      "google_categories": ["sushi restaurant", "ramen restaurant", "dim sum restaurant", "noodle shop", "izakaya restaurant"],
+      "strong_keywords": ["sushi", "omakase", "ramen", "izakaya", "yakitori", "udon", "soba", "tempura", "tonkatsu", "yakiniku", "dim sum", "xiaolongbao", "gyoza", "pho", "pad thai", "tom yum", "khao soi", "laksa", "samgyeopsal", "bibimbap", "kimchi", "korean bbq", "sichuan", "peking duck", "nasi goreng", "satay", "sate", "momo", "寿司", "ラーメン", "居酒屋", "焼肉", "小笼包", "火锅", "拉面", "삼겹살", "비빔밥", "ผัดไทย", "phở"],
+      "keywords": ["asya", "asian", "japanese", "chinese", "korean", "thai", "vietnamese", "noodle", "noodles", "dumpling", "dumplings", "bao"]
+    },
+    {
+      "id": "tr_kahve",
+      "emoji": "☕",
+      "default_name": "Coffee & Cafe",
+      "priority": 20,
+      "is_food": true,
+      "google_categories": ["coffee shop", "cafe", "coffee roasters", "espresso bar", "tea house", "bubble tea store", "kahve dukkani", "kafe"],
+      "strong_keywords": ["kahve", "kahveci", "kahvecisi", "kafe", "coffee", "cafe", "caffe", "roastery", "roasters", "espresso", "flat white", "matcha", "bubble tea", "boba", "tea house", "cay bahcesi", "kahvehane", "kissaten", "kafeneio", "fika", "kava bar", "コーヒー", "カフェ", "커피", "카페", "咖啡", "مقهى"],
+      "keywords": ["latte", "barista", "chai", "tea"],
+      "exclude_keywords": ["steakhouse", "steak house"]
+    },
+    {
+      "id": "tr_bar",
+      "emoji": "🍸",
+      "default_name": "Bar, Pub & Nightlife",
+      "priority": 19,
+      "is_food": true,
+      "google_categories": ["bar", "cocktail bar", "wine bar", "pub", "gastropub", "irish pub", "brewpub", "brewery", "beer garden", "night club", "lounge", "speakeasy"],
+      "strong_keywords": ["cocktail bar", "kokteyl", "wine bar", "sarap evi", "pub", "gastropub", "irish pub", "brewery", "craft beer", "biergarten", "brauhaus", "speakeasy", "nightclub", "rooftop bar", "taproom", "mezcaleria", "vermuteria", "ouzeri", "boteco", "バー", "パブ", "바", "펍", "酒吧"],
+      "keywords": ["bar", "cocktails", "lounge", "birahane", "aperitivo"],
+      "exclude_keywords": [
+        "barber", "barbershop", "barber shop", "oyster bar", "raw bar", "sushi bar",
+        "espresso bar", "coffee bar", "noodle bar", "snack bar", "salad bar",
+        "juice bar", "matcha bar", "chop bar", "kava bar", "pasta bar", "public", "public library", "bar mleczny"
+      ]
+    },
+    {
+      "id": "other",
+      "emoji": "📍",
+      "default_name": "Other / Needs Review",
+      "priority": 0,
+      "is_food": false,
+      "google_categories": [],
+      "strong_keywords": [],
+      "keywords": []
+    }
+  ]
+}

@@ -1,0 +1,6461 @@
+{
+  "google_categories": [
+    {
+      "id": "restaurant",
+      "tier": "generic",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Restaurant",
+          "Eatery",
+          "Dining"
+        ],
+        "tr": [
+          "Restoran",
+          "Lokanta"
+        ],
+        "es": [
+          "Restaurante"
+        ],
+        "pt": [
+          "Restaurante"
+        ],
+        "fr": [
+          "Restaurant"
+        ],
+        "de": [
+          "Restaurant",
+          "Gaststätte"
+        ],
+        "it": [
+          "Ristorante"
+        ],
+        "ru": [
+          "Ресторан"
+        ],
+        "ar": [
+          "مطعم"
+        ],
+        "hi": [
+          "रेस्तरां",
+          "रेस्टोरेंट"
+        ],
+        "id": [
+          "Restoran",
+          "Rumah makan"
+        ],
+        "ja": [
+          "レストラン",
+          "飲食店"
+        ],
+        "ko": [
+          "음식점",
+          "레스토랑"
+        ],
+        "zh-Hans": [
+          "餐厅",
+          "餐馆"
+        ],
+        "sw": [
+          "Mkahawa"
+        ]
+      }
+    },
+    {
+      "id": "family_restaurant",
+      "tier": "cuisine",
+      "global_category": "local_comfort",
+      "turkish_24_category": "tr_esnaf",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Family restaurant",
+          "Traditional restaurant",
+          "Home style restaurant",
+          "Diner"
+        ],
+        "tr": [
+          "Aile restoranı",
+          "Geleneksel restoran",
+          "Ev yemekleri restoranı",
+          "Esnaf lokantası"
+        ],
+        "es": [
+          "Restaurante familiar",
+          "Restaurante tradicional",
+          "Comedor"
+        ],
+        "pt": [
+          "Restaurante familiar",
+          "Restaurante tradicional"
+        ],
+        "fr": [
+          "Restaurant familial",
+          "Restaurant traditionnel"
+        ],
+        "de": [
+          "Familienrestaurant",
+          "Traditionelles Restaurant",
+          "Gasthaus",
+          "Wirtshaus"
+        ],
+        "it": [
+          "Ristorante per famiglie",
+          "Ristorante tradizionale",
+          "Tavola calda"
+        ],
+        "ru": [
+          "Семейный ресторан",
+          "Ресторан традиционной кухни",
+          "Столовая"
+        ],
+        "ar": [
+          "مطعم عائلي",
+          "مطعم تقليدي"
+        ],
+        "hi": [
+          "पारिवारिक रेस्तरां",
+          "पारंपरिक रेस्तरां"
+        ],
+        "id": [
+          "Restoran keluarga",
+          "Restoran tradisional",
+          "Warung makan"
+        ],
+        "ja": [
+          "ファミリーレストラン",
+          "ファミレス",
+          "定食屋",
+          "食堂"
+        ],
+        "ko": [
+          "패밀리 레스토랑",
+          "백반집",
+          "가정식 음식점"
+        ],
+        "zh-Hans": [
+          "家庭餐厅",
+          "家常菜馆",
+          "传统餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa familia",
+          "Mkahawa wa kitamaduni"
+        ]
+      }
+    },
+    {
+      "id": "chicken_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_esnaf",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Chicken restaurant",
+          "Chicken shop",
+          "Fried chicken takeaway"
+        ],
+        "tr": [
+          "Tavuk restoranı",
+          "Tavukçu"
+        ],
+        "es": [
+          "Pollería",
+          "Restaurante de pollo"
+        ],
+        "pt": [
+          "Restaurante de frango",
+          "Galeteria"
+        ],
+        "fr": [
+          "Restaurant de poulet",
+          "Rôtisserie"
+        ],
+        "de": [
+          "Hähnchenrestaurant"
+        ],
+        "it": [
+          "Polleria",
+          "Ristorante di pollo"
+        ],
+        "ru": [
+          "Ресторан блюд из курицы"
+        ],
+        "ar": [
+          "مطعم دجاج"
+        ],
+        "hi": [
+          "चिकन रेस्तरां"
+        ],
+        "id": [
+          "Restoran ayam"
+        ],
+        "ja": [
+          "鶏料理店",
+          "チキン料理店"
+        ],
+        "ko": [
+          "치킨 전문점",
+          "닭요리 전문점"
+        ],
+        "zh-Hans": [
+          "鸡肉餐厅",
+          "炸鸡店"
+        ],
+        "sw": [
+          "Mkahawa wa kuku"
+        ]
+      }
+    },
+    {
+      "id": "small_plates_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Small plates restaurant",
+          "Tapas restaurant",
+          "Tapas bar"
+        ],
+        "tr": [
+          "Küçük Porsiyon Restoranı",
+          "Tapas restoranı",
+          "Meze restoranı"
+        ],
+        "es": [
+          "Restaurante de tapas",
+          "Bar de tapas",
+          "Restaurante de platillos"
+        ],
+        "pt": [
+          "Restaurante de tapas",
+          "Restaurante de petiscos"
+        ],
+        "fr": [
+          "Restaurant de tapas",
+          "Bar à tapas",
+          "Petites assiettes"
+        ],
+        "de": [
+          "Tapas-Restaurant",
+          "Tapas-Bar",
+          "Restaurant für kleine Gerichte"
+        ],
+        "it": [
+          "Ristorante di tapas",
+          "Tapas bar",
+          "Ristorante di piccoli piatti"
+        ],
+        "ru": [
+          "Тапас-бар",
+          "Ресторан тапас",
+          "Ресторан небольших блюд"
+        ],
+        "ar": [
+          "مطعم أطباق صغيرة",
+          "مطعم تاباس"
+        ],
+        "hi": [
+          "छोटी प्लेट रेस्तरां",
+          "तपास रेस्तरां"
+        ],
+        "id": [
+          "Restoran porsi kecil",
+          "Restoran tapas"
+        ],
+        "ja": [
+          "小皿料理店",
+          "タパスレストラン",
+          "タパスバー"
+        ],
+        "ko": [
+          "스몰 플레이트 레스토랑",
+          "타파스 전문점"
+        ],
+        "zh-Hans": [
+          "小盘菜餐厅",
+          "塔帕斯餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa sahani ndogo",
+          "Mkahawa wa tapas"
+        ]
+      }
+    },
+    {
+      "id": "bistro_brasserie",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Bistro",
+          "Brasserie",
+          "Trattoria",
+          "Osteria",
+          "Contemporary restaurant",
+          "Modern European restaurant",
+          "Fusion restaurant"
+        ],
+        "tr": [
+          "Bistro",
+          "Brasserie",
+          "Modern Avrupa restoranı",
+          "Füzyon restoran"
+        ],
+        "es": [
+          "Bistró",
+          "Brasserie",
+          "Restaurante europeo moderno",
+          "Restaurante fusión"
+        ],
+        "pt": [
+          "Bistrô",
+          "Brasserie",
+          "Restaurante europeu moderno",
+          "Restaurante de fusão"
+        ],
+        "fr": [
+          "Bistro",
+          "Bistrot",
+          "Brasserie",
+          "Restaurant européen moderne",
+          "Restaurant fusion"
+        ],
+        "de": [
+          "Bistro",
+          "Brasserie",
+          "Modernes europäisches Restaurant",
+          "Fusionsrestaurant"
+        ],
+        "it": [
+          "Bistrot",
+          "Brasserie",
+          "Trattoria",
+          "Osteria",
+          "Ristorante fusion"
+        ],
+        "ru": [
+          "Бистро",
+          "Брассери",
+          "Ресторан современной европейской кухни",
+          "Ресторан фьюжн"
+        ],
+        "ar": [
+          "بيسترو",
+          "براسيري",
+          "مطعم أوروبي حديث",
+          "مطعم فيوجن"
+        ],
+        "hi": [
+          "बिस्ट्रो",
+          "ब्रासरी",
+          "आधुनिक यूरोपीय रेस्तरां",
+          "फ्यूजन रेस्तरां"
+        ],
+        "id": [
+          "Bistro",
+          "Brasserie",
+          "Restoran Eropa modern",
+          "Restoran fusion"
+        ],
+        "ja": [
+          "ビストロ",
+          "ブラッスリー",
+          "モダンヨーロッパ料理店",
+          "フュージョンレストラン"
+        ],
+        "ko": [
+          "비스트로",
+          "브라세리",
+          "모던 유럽 레스토랑",
+          "퓨전 레스토랑"
+        ],
+        "zh-Hans": [
+          "小酒馆",
+          "餐酒馆",
+          "现代欧洲餐厅",
+          "融合菜餐厅"
+        ],
+        "sw": [
+          "Bistro",
+          "Mkahawa wa kisasa wa Ulaya",
+          "Mkahawa wa mchanganyiko"
+        ]
+      }
+    },
+    {
+      "id": "turkish_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_esnaf",
+      "cuisine_id": "turkish",
+      "names": {
+        "en": [
+          "Turkish restaurant",
+          "Anatolian restaurant"
+        ],
+        "tr": [
+          "Türk restoranı",
+          "Anadolu restoranı",
+          "Türk lokantası"
+        ],
+        "es": [
+          "Restaurante turco"
+        ],
+        "pt": [
+          "Restaurante turco"
+        ],
+        "fr": [
+          "Restaurant turc"
+        ],
+        "de": [
+          "Türkisches Restaurant"
+        ],
+        "it": [
+          "Ristorante turco"
+        ],
+        "ru": [
+          "Ресторан турецкой кухни",
+          "Турецкий ресторан"
+        ],
+        "ar": [
+          "مطعم تركي"
+        ],
+        "hi": [
+          "तुर्की रेस्तरां"
+        ],
+        "id": [
+          "Restoran Turki"
+        ],
+        "ja": [
+          "トルコ料理店"
+        ],
+        "ko": [
+          "튀르키예 음식점",
+          "터키 음식점"
+        ],
+        "zh-Hans": [
+          "土耳其餐厅",
+          "土耳其菜馆"
+        ],
+        "sw": [
+          "Mkahawa wa Kituruki"
+        ]
+      }
+    },
+    {
+      "id": "italian_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "italian",
+      "names": {
+        "en": [
+          "Italian restaurant",
+          "Southern Italian restaurant",
+          "Northern Italian restaurant",
+          "Sicilian restaurant",
+          "Tuscan restaurant",
+          "Pasta shop"
+        ],
+        "tr": [
+          "İtalyan restoranı",
+          "Güney İtalyan restoranı",
+          "Kuzey İtalyan restoranı",
+          "Makarna restoranı"
+        ],
+        "es": [
+          "Restaurante italiano",
+          "Restaurante de pasta"
+        ],
+        "pt": [
+          "Restaurante italiano",
+          "Cantina italiana"
+        ],
+        "fr": [
+          "Restaurant italien",
+          "Restaurant de pâtes"
+        ],
+        "de": [
+          "Italienisches Restaurant",
+          "Italiener"
+        ],
+        "it": [
+          "Ristorante italiano",
+          "Ristorante siciliano",
+          "Ristorante toscano",
+          "Ristorante romano"
+        ],
+        "ru": [
+          "Ресторан итальянской кухни",
+          "Итальянский ресторан"
+        ],
+        "ar": [
+          "مطعم إيطالي"
+        ],
+        "hi": [
+          "इतालवी रेस्तरां",
+          "इटालियन रेस्तरां"
+        ],
+        "id": [
+          "Restoran Italia"
+        ],
+        "ja": [
+          "イタリア料理店",
+          "イタリアンレストラン"
+        ],
+        "ko": [
+          "이탈리아 음식점",
+          "이탈리안 레스토랑"
+        ],
+        "zh-Hans": [
+          "意大利餐厅",
+          "意式餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kiitaliano"
+        ]
+      }
+    },
+    {
+      "id": "french_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "french",
+      "names": {
+        "en": [
+          "French restaurant",
+          "Modern French restaurant",
+          "Haute French restaurant"
+        ],
+        "tr": [
+          "Fransız restoranı"
+        ],
+        "es": [
+          "Restaurante francés"
+        ],
+        "pt": [
+          "Restaurante francês"
+        ],
+        "fr": [
+          "Restaurant français",
+          "Restaurant gastronomique français"
+        ],
+        "de": [
+          "Französisches Restaurant"
+        ],
+        "it": [
+          "Ristorante francese"
+        ],
+        "ru": [
+          "Ресторан французской кухни",
+          "Французский ресторан"
+        ],
+        "ar": [
+          "مطعم فرنسي"
+        ],
+        "hi": [
+          "फ्रांसीसी रेस्तरां",
+          "फ्रेंच रेस्तरां"
+        ],
+        "id": [
+          "Restoran Prancis"
+        ],
+        "ja": [
+          "フランス料理店",
+          "フレンチレストラン"
+        ],
+        "ko": [
+          "프랑스 음식점",
+          "프렌치 레스토랑"
+        ],
+        "zh-Hans": [
+          "法国餐厅",
+          "法式餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kifaransa"
+        ]
+      }
+    },
+    {
+      "id": "spanish_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "iberian",
+      "names": {
+        "en": [
+          "Spanish restaurant",
+          "Basque restaurant",
+          "Catalan restaurant",
+          "Andalusian restaurant"
+        ],
+        "tr": [
+          "İspanyol restoranı",
+          "Bask restoranı",
+          "Katalan restoranı"
+        ],
+        "es": [
+          "Restaurante español",
+          "Restaurante vasco",
+          "Restaurante catalán",
+          "Restaurante andaluz"
+        ],
+        "pt": [
+          "Restaurante espanhol"
+        ],
+        "fr": [
+          "Restaurant espagnol",
+          "Restaurant basque"
+        ],
+        "de": [
+          "Spanisches Restaurant"
+        ],
+        "it": [
+          "Ristorante spagnolo"
+        ],
+        "ru": [
+          "Ресторан испанской кухни",
+          "Испанский ресторан"
+        ],
+        "ar": [
+          "مطعم إسباني"
+        ],
+        "hi": [
+          "स्पेनिश रेस्तरां"
+        ],
+        "id": [
+          "Restoran Spanyol"
+        ],
+        "ja": [
+          "スペイン料理店"
+        ],
+        "ko": [
+          "스페인 음식점"
+        ],
+        "zh-Hans": [
+          "西班牙餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kihispania"
+        ]
+      }
+    },
+    {
+      "id": "portuguese_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "iberian",
+      "names": {
+        "en": [
+          "Portuguese restaurant"
+        ],
+        "tr": [
+          "Portekiz restoranı"
+        ],
+        "es": [
+          "Restaurante portugués"
+        ],
+        "pt": [
+          "Restaurante português"
+        ],
+        "fr": [
+          "Restaurant portugais"
+        ],
+        "de": [
+          "Portugiesisches Restaurant"
+        ],
+        "it": [
+          "Ristorante portoghese"
+        ],
+        "ru": [
+          "Ресторан португальской кухни",
+          "Португальский ресторан"
+        ],
+        "ar": [
+          "مطعم برتغالي"
+        ],
+        "hi": [
+          "पुर्तगाली रेस्तरां"
+        ],
+        "id": [
+          "Restoran Portugis"
+        ],
+        "ja": [
+          "ポルトガル料理店"
+        ],
+        "ko": [
+          "포르투갈 음식점"
+        ],
+        "zh-Hans": [
+          "葡萄牙餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kireno"
+        ]
+      }
+    },
+    {
+      "id": "greek_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "greek_balkan",
+      "names": {
+        "en": [
+          "Greek restaurant",
+          "Taverna",
+          "Balkan restaurant",
+          "Serbian restaurant",
+          "Croatian restaurant",
+          "Romanian restaurant",
+          "Bulgarian restaurant"
+        ],
+        "tr": [
+          "Yunan restoranı",
+          "Balkan restoranı",
+          "Taverna"
+        ],
+        "es": [
+          "Restaurante griego",
+          "Restaurante balcánico"
+        ],
+        "pt": [
+          "Restaurante grego",
+          "Restaurante balcânico"
+        ],
+        "fr": [
+          "Restaurant grec",
+          "Restaurant balkanique"
+        ],
+        "de": [
+          "Griechisches Restaurant",
+          "Balkan-Restaurant"
+        ],
+        "it": [
+          "Ristorante greco",
+          "Ristorante balcanico"
+        ],
+        "ru": [
+          "Ресторан греческой кухни",
+          "Греческий ресторан",
+          "Ресторан балканской кухни"
+        ],
+        "ar": [
+          "مطعم يوناني",
+          "مطعم بلقاني"
+        ],
+        "hi": [
+          "ग्रीक रेस्तरां",
+          "यूनानी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Yunani"
+        ],
+        "ja": [
+          "ギリシャ料理店"
+        ],
+        "ko": [
+          "그리스 음식점"
+        ],
+        "zh-Hans": [
+          "希腊餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kigiriki"
+        ]
+      }
+    },
+    {
+      "id": "mediterranean_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Mediterranean restaurant",
+          "European restaurant"
+        ],
+        "tr": [
+          "Akdeniz mutfağı restoranı",
+          "Akdeniz restoranı",
+          "Avrupa restoranı"
+        ],
+        "es": [
+          "Restaurante mediterráneo",
+          "Restaurante europeo"
+        ],
+        "pt": [
+          "Restaurante mediterrâneo",
+          "Restaurante europeu"
+        ],
+        "fr": [
+          "Restaurant méditerranéen",
+          "Restaurant européen"
+        ],
+        "de": [
+          "Mediterranes Restaurant",
+          "Europäisches Restaurant"
+        ],
+        "it": [
+          "Ristorante mediterraneo",
+          "Ristorante europeo"
+        ],
+        "ru": [
+          "Ресторан средиземноморской кухни",
+          "Ресторан европейской кухни"
+        ],
+        "ar": [
+          "مطعم متوسطي",
+          "مطعم مأكولات البحر المتوسط",
+          "مطعم أوروبي"
+        ],
+        "hi": [
+          "भूमध्यसागरीय रेस्तरां",
+          "यूरोपीय रेस्तरां"
+        ],
+        "id": [
+          "Restoran Mediterania",
+          "Restoran Eropa"
+        ],
+        "ja": [
+          "地中海料理店",
+          "ヨーロッパ料理店"
+        ],
+        "ko": [
+          "지중해 음식점",
+          "유럽 음식점"
+        ],
+        "zh-Hans": [
+          "地中海餐厅",
+          "欧洲餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Mediterania",
+          "Mkahawa wa Ulaya"
+        ]
+      }
+    },
+    {
+      "id": "german_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "central_european",
+      "names": {
+        "en": [
+          "German restaurant",
+          "Austrian restaurant",
+          "Swiss restaurant",
+          "Bavarian restaurant",
+          "Czech restaurant",
+          "Hungarian restaurant",
+          "Polish restaurant",
+          "Central European restaurant"
+        ],
+        "tr": [
+          "Alman restoranı",
+          "Avusturya restoranı",
+          "İsviçre restoranı",
+          "Polonya restoranı",
+          "Macar restoranı",
+          "Çek restoranı",
+          "Orta Avrupa restoranı"
+        ],
+        "es": [
+          "Restaurante alemán",
+          "Restaurante austriaco",
+          "Restaurante suizo",
+          "Restaurante polaco",
+          "Restaurante húngaro",
+          "Restaurante checo"
+        ],
+        "pt": [
+          "Restaurante alemão",
+          "Restaurante austríaco",
+          "Restaurante suíço",
+          "Restaurante polonês"
+        ],
+        "fr": [
+          "Restaurant allemand",
+          "Restaurant autrichien",
+          "Restaurant suisse",
+          "Restaurant polonais",
+          "Restaurant hongrois"
+        ],
+        "de": [
+          "Deutsches Restaurant",
+          "Österreichisches Restaurant",
+          "Schweizer Restaurant",
+          "Bayerisches Restaurant",
+          "Polnisches Restaurant",
+          "Tschechisches Restaurant",
+          "Ungarisches Restaurant"
+        ],
+        "it": [
+          "Ristorante tedesco",
+          "Ristorante austriaco",
+          "Ristorante svizzero",
+          "Ristorante polacco",
+          "Ristorante ungherese"
+        ],
+        "ru": [
+          "Ресторан немецкой кухни",
+          "Немецкий ресторан",
+          "Ресторан австрийской кухни",
+          "Ресторан польской кухни",
+          "Ресторан чешской кухни",
+          "Ресторан венгерской кухни"
+        ],
+        "ar": [
+          "مطعم ألماني",
+          "مطعم نمساوي",
+          "مطعم سويسري",
+          "مطعم بولندي"
+        ],
+        "hi": [
+          "जर्मन रेस्तरां",
+          "ऑस्ट्रियाई रेस्तरां",
+          "पोलिश रेस्तरां"
+        ],
+        "id": [
+          "Restoran Jerman",
+          "Restoran Austria",
+          "Restoran Swiss",
+          "Restoran Polandia"
+        ],
+        "ja": [
+          "ドイツ料理店",
+          "オーストリア料理店",
+          "スイス料理店",
+          "ポーランド料理店",
+          "ハンガリー料理店"
+        ],
+        "ko": [
+          "독일 음식점",
+          "오스트리아 음식점",
+          "스위스 음식점",
+          "폴란드 음식점"
+        ],
+        "zh-Hans": [
+          "德国餐厅",
+          "奥地利餐厅",
+          "瑞士餐厅",
+          "波兰餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kijerumani",
+          "Mkahawa wa Kipolandi"
+        ]
+      }
+    },
+    {
+      "id": "eastern_european_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "eastern_european",
+      "names": {
+        "en": [
+          "Eastern European restaurant",
+          "Russian restaurant",
+          "Ukrainian restaurant",
+          "Lithuanian restaurant"
+        ],
+        "tr": [
+          "Doğu Avrupa Restoranı",
+          "Rus restoranı",
+          "Ukrayna restoranı"
+        ],
+        "es": [
+          "Restaurante de Europa del Este",
+          "Restaurante ruso",
+          "Restaurante ucraniano"
+        ],
+        "pt": [
+          "Restaurante do Leste Europeu",
+          "Restaurante russo",
+          "Restaurante ucraniano"
+        ],
+        "fr": [
+          "Restaurant d'Europe de l'Est",
+          "Restaurant russe",
+          "Restaurant ukrainien"
+        ],
+        "de": [
+          "Osteuropäisches Restaurant",
+          "Russisches Restaurant",
+          "Ukrainisches Restaurant"
+        ],
+        "it": [
+          "Ristorante dell'Europa orientale",
+          "Ristorante russo",
+          "Ristorante ucraino"
+        ],
+        "ru": [
+          "Ресторан восточноевропейской кухни",
+          "Ресторан русской кухни",
+          "Русский ресторан",
+          "Ресторан украинской кухни",
+          "Украинский ресторан"
+        ],
+        "ar": [
+          "مطعم أوروبي شرقي",
+          "مطعم روسي",
+          "مطعم أوكراني"
+        ],
+        "hi": [
+          "पूर्वी यूरोपीय रेस्तरां",
+          "रूसी रेस्तरां",
+          "यूक्रेनी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Eropa Timur",
+          "Restoran Rusia",
+          "Restoran Ukraina"
+        ],
+        "ja": [
+          "東欧料理店",
+          "ロシア料理店",
+          "ウクライナ料理店"
+        ],
+        "ko": [
+          "동유럽 음식점",
+          "러시아 음식점",
+          "우크라이나 음식점"
+        ],
+        "zh-Hans": [
+          "东欧餐厅",
+          "俄罗斯餐厅",
+          "乌克兰餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Ulaya Mashariki",
+          "Mkahawa wa Kirusi"
+        ]
+      }
+    },
+    {
+      "id": "british_benelux_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "british_irish_benelux",
+      "names": {
+        "en": [
+          "British restaurant",
+          "English restaurant",
+          "Scottish restaurant",
+          "Irish restaurant",
+          "Dutch restaurant",
+          "Belgian restaurant"
+        ],
+        "tr": [
+          "İngiliz restoranı",
+          "İrlanda restoranı",
+          "Hollanda restoranı",
+          "Belçika restoranı"
+        ],
+        "es": [
+          "Restaurante británico",
+          "Restaurante irlandés",
+          "Restaurante belga",
+          "Restaurante holandés"
+        ],
+        "pt": [
+          "Restaurante britânico",
+          "Restaurante irlandês",
+          "Restaurante belga",
+          "Restaurante holandês"
+        ],
+        "fr": [
+          "Restaurant britannique",
+          "Restaurant irlandais",
+          "Restaurant belge",
+          "Restaurant néerlandais"
+        ],
+        "de": [
+          "Britisches Restaurant",
+          "Irisches Restaurant",
+          "Belgisches Restaurant",
+          "Niederländisches Restaurant"
+        ],
+        "it": [
+          "Ristorante britannico",
+          "Ristorante irlandese",
+          "Ristorante belga",
+          "Ristorante olandese"
+        ],
+        "ru": [
+          "Ресторан британской кухни",
+          "Ресторан ирландской кухни",
+          "Ресторан бельгийской кухни"
+        ],
+        "ar": [
+          "مطعم بريطاني",
+          "مطعم إيرلندي",
+          "مطعم بلجيكي",
+          "مطعم هولندي"
+        ],
+        "hi": [
+          "ब्रिटिश रेस्तरां",
+          "आयरिश रेस्तरां",
+          "बेल्जियन रेस्तरां"
+        ],
+        "id": [
+          "Restoran Inggris",
+          "Restoran Irlandia",
+          "Restoran Belgia",
+          "Restoran Belanda"
+        ],
+        "ja": [
+          "イギリス料理店",
+          "アイルランド料理店",
+          "ベルギー料理店",
+          "オランダ料理店"
+        ],
+        "ko": [
+          "영국 음식점",
+          "아일랜드 음식점",
+          "벨기에 음식점",
+          "네덜란드 음식점"
+        ],
+        "zh-Hans": [
+          "英国餐厅",
+          "爱尔兰餐厅",
+          "比利时餐厅",
+          "荷兰餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kiingereza",
+          "Mkahawa wa Kibelgiji"
+        ]
+      }
+    },
+    {
+      "id": "nordic_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "nordic",
+      "names": {
+        "en": [
+          "Nordic restaurant",
+          "Scandinavian restaurant",
+          "Swedish restaurant",
+          "Danish restaurant",
+          "Norwegian restaurant",
+          "Finnish restaurant",
+          "Icelandic restaurant"
+        ],
+        "tr": [
+          "İskandinav restoranı",
+          "İsveç restoranı",
+          "Danimarka restoranı",
+          "Norveç restoranı"
+        ],
+        "es": [
+          "Restaurante escandinavo",
+          "Restaurante nórdico",
+          "Restaurante sueco",
+          "Restaurante danés"
+        ],
+        "pt": [
+          "Restaurante escandinavo",
+          "Restaurante nórdico",
+          "Restaurante sueco"
+        ],
+        "fr": [
+          "Restaurant scandinave",
+          "Restaurant nordique",
+          "Restaurant suédois",
+          "Restaurant danois"
+        ],
+        "de": [
+          "Skandinavisches Restaurant",
+          "Nordisches Restaurant",
+          "Schwedisches Restaurant",
+          "Dänisches Restaurant"
+        ],
+        "it": [
+          "Ristorante scandinavo",
+          "Ristorante nordico",
+          "Ristorante svedese"
+        ],
+        "ru": [
+          "Ресторан скандинавской кухни",
+          "Скандинавский ресторан",
+          "Шведский ресторан"
+        ],
+        "ar": [
+          "مطعم إسكندنافي",
+          "مطعم سويدي",
+          "مطعم دنماركي"
+        ],
+        "hi": [
+          "स्कैंडिनेवियाई रेस्तरां",
+          "स्वीडिश रेस्तरां"
+        ],
+        "id": [
+          "Restoran Skandinavia",
+          "Restoran Swedia",
+          "Restoran Denmark"
+        ],
+        "ja": [
+          "北欧料理店",
+          "スウェーデン料理店",
+          "デンマーク料理店"
+        ],
+        "ko": [
+          "북유럽 음식점",
+          "스웨덴 음식점",
+          "덴마크 음식점"
+        ],
+        "zh-Hans": [
+          "北欧餐厅",
+          "瑞典餐厅",
+          "丹麦餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kinorwe",
+          "Mkahawa wa Kiswidi"
+        ]
+      }
+    },
+    {
+      "id": "american_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "north_american",
+      "names": {
+        "en": [
+          "American restaurant",
+          "New American restaurant",
+          "Southern restaurant",
+          "Cajun restaurant",
+          "Creole restaurant",
+          "Canadian restaurant",
+          "Soul food restaurant"
+        ],
+        "tr": [
+          "Amerikan restoranı",
+          "Yeni Amerikan restoranı",
+          "Kanada restoranı"
+        ],
+        "es": [
+          "Restaurante estadounidense",
+          "Restaurante americano",
+          "Restaurante canadiense"
+        ],
+        "pt": [
+          "Restaurante americano",
+          "Restaurante canadense"
+        ],
+        "fr": [
+          "Restaurant américain",
+          "Restaurant canadien",
+          "Restaurant cajun"
+        ],
+        "de": [
+          "Amerikanisches Restaurant",
+          "Kanadisches Restaurant"
+        ],
+        "it": [
+          "Ristorante americano",
+          "Ristorante canadese"
+        ],
+        "ru": [
+          "Ресторан американской кухни",
+          "Американский ресторан",
+          "Канадский ресторан"
+        ],
+        "ar": [
+          "مطعم أمريكي",
+          "مطعم كندي"
+        ],
+        "hi": [
+          "अमेरिकी रेस्तरां",
+          "कनाडाई रेस्तरां"
+        ],
+        "id": [
+          "Restoran Amerika",
+          "Restoran Kanada"
+        ],
+        "ja": [
+          "アメリカ料理店",
+          "カナダ料理店"
+        ],
+        "ko": [
+          "미국 음식점",
+          "캐나다 음식점"
+        ],
+        "zh-Hans": [
+          "美式餐厅",
+          "美国餐厅",
+          "加拿大餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kimarekani",
+          "Mkahawa wa Kikanada"
+        ]
+      }
+    },
+    {
+      "id": "mexican_restaurant",
+      "tier": "cuisine",
+      "global_category": "tacos_latin",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "mexican",
+      "names": {
+        "en": [
+          "Mexican restaurant",
+          "Tex-Mex restaurant",
+          "Oaxacan restaurant"
+        ],
+        "tr": [
+          "Meksika restoranı",
+          "Tex-Mex restoranı"
+        ],
+        "es": [
+          "Restaurante mexicano",
+          "Restaurante tex-mex"
+        ],
+        "pt": [
+          "Restaurante mexicano",
+          "Restaurante tex-mex"
+        ],
+        "fr": [
+          "Restaurant mexicain",
+          "Restaurant tex-mex"
+        ],
+        "de": [
+          "Mexikanisches Restaurant",
+          "Tex-Mex-Restaurant"
+        ],
+        "it": [
+          "Ristorante messicano",
+          "Ristorante tex-mex"
+        ],
+        "ru": [
+          "Ресторан мексиканской кухни",
+          "Мексиканский ресторан"
+        ],
+        "ar": [
+          "مطعم مكسيكي"
+        ],
+        "hi": [
+          "मैक्सिकन रेस्तरां"
+        ],
+        "id": [
+          "Restoran Meksiko"
+        ],
+        "ja": [
+          "メキシコ料理店"
+        ],
+        "ko": [
+          "멕시코 음식점"
+        ],
+        "zh-Hans": [
+          "墨西哥餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kimeksiko"
+        ]
+      }
+    },
+    {
+      "id": "latin_caribbean_restaurant",
+      "tier": "cuisine",
+      "global_category": "tacos_latin",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "central_american_caribbean",
+      "names": {
+        "en": [
+          "Caribbean restaurant",
+          "Jamaican restaurant",
+          "Cuban restaurant",
+          "Salvadoran restaurant",
+          "Puerto Rican restaurant",
+          "Dominican restaurant",
+          "Central American restaurant",
+          "Latin American restaurant"
+        ],
+        "tr": [
+          "Karayip restoranı",
+          "Jamaika restoranı",
+          "Küba restoranı",
+          "Latin Amerika restoranı"
+        ],
+        "es": [
+          "Restaurante caribeño",
+          "Restaurante cubano",
+          "Restaurante salvadoreño",
+          "Restaurante latinoamericano",
+          "Restaurante jamaicano"
+        ],
+        "pt": [
+          "Restaurante caribenho",
+          "Restaurante cubano",
+          "Restaurante latino-americano"
+        ],
+        "fr": [
+          "Restaurant caribéen",
+          "Restaurant antillais",
+          "Restaurant cubain",
+          "Restaurant latino-américain",
+          "Restaurant jamaïcain"
+        ],
+        "de": [
+          "Karibisches Restaurant",
+          "Kubanisches Restaurant",
+          "Lateinamerikanisches Restaurant",
+          "Jamaikanisches Restaurant"
+        ],
+        "it": [
+          "Ristorante caraibico",
+          "Ristorante cubano",
+          "Ristorante latinoamericano"
+        ],
+        "ru": [
+          "Ресторан карибской кухни",
+          "Кубинский ресторан",
+          "Ресторан латиноамериканской кухни"
+        ],
+        "ar": [
+          "مطعم كاريبي",
+          "مطعم كوبي",
+          "مطعم أمريكي لاتيني"
+        ],
+        "hi": [
+          "कैरिबियन रेस्तरां",
+          "क्यूबन रेस्तरां",
+          "लैटिन अमेरिकी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Karibia",
+          "Restoran Kuba",
+          "Restoran Amerika Latin"
+        ],
+        "ja": [
+          "カリブ料理店",
+          "キューバ料理店",
+          "ジャマイカ料理店",
+          "中南米料理店"
+        ],
+        "ko": [
+          "카리브 음식점",
+          "쿠바 음식점",
+          "라틴 아메리카 음식점"
+        ],
+        "zh-Hans": [
+          "加勒比餐厅",
+          "古巴餐厅",
+          "拉丁美洲餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Karibiani",
+          "Mkahawa wa Kilatini"
+        ]
+      }
+    },
+    {
+      "id": "andean_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "andean_south_american",
+      "names": {
+        "en": [
+          "Peruvian restaurant",
+          "Colombian restaurant",
+          "Venezuelan restaurant",
+          "Ecuadorian restaurant",
+          "Bolivian restaurant",
+          "South American restaurant"
+        ],
+        "tr": [
+          "Peru restoranı",
+          "Kolombiya restoranı",
+          "Venezuela restoranı",
+          "Güney Amerika restoranı"
+        ],
+        "es": [
+          "Restaurante peruano",
+          "Restaurante colombiano",
+          "Restaurante venezolano",
+          "Restaurante ecuatoriano",
+          "Restaurante sudamericano"
+        ],
+        "pt": [
+          "Restaurante peruano",
+          "Restaurante colombiano",
+          "Restaurante venezuelano",
+          "Restaurante sul-americano"
+        ],
+        "fr": [
+          "Restaurant péruvien",
+          "Restaurant colombien",
+          "Restaurant vénézuélien",
+          "Restaurant sud-américain"
+        ],
+        "de": [
+          "Peruanisches Restaurant",
+          "Kolumbianisches Restaurant",
+          "Venezolanisches Restaurant",
+          "Südamerikanisches Restaurant"
+        ],
+        "it": [
+          "Ristorante peruviano",
+          "Ristorante colombiano",
+          "Ristorante venezuelano",
+          "Ristorante sudamericano"
+        ],
+        "ru": [
+          "Ресторан перуанской кухни",
+          "Перуанский ресторан",
+          "Колумбийский ресторан",
+          "Венесуэльский ресторан"
+        ],
+        "ar": [
+          "مطعم بيروفي",
+          "مطعم كولومبي",
+          "مطعم فنزويلي"
+        ],
+        "hi": [
+          "पेरूवियन रेस्तरां",
+          "कोलंबियाई रेस्तरां",
+          "वेनेजुएला रेस्तरां"
+        ],
+        "id": [
+          "Restoran Peru",
+          "Restoran Kolombia",
+          "Restoran Venezuela"
+        ],
+        "ja": [
+          "ペルー料理店",
+          "コロンビア料理店",
+          "ベネズエラ料理店"
+        ],
+        "ko": [
+          "페루 음식점",
+          "콜롬비아 음식점",
+          "베네수엘라 음식점"
+        ],
+        "zh-Hans": [
+          "秘鲁餐厅",
+          "哥伦比亚餐厅",
+          "委内瑞拉餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kiperu",
+          "Mkahawa wa Kikolombia"
+        ]
+      }
+    },
+    {
+      "id": "brazilian_argentinian_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "southern_cone_brazilian",
+      "names": {
+        "en": [
+          "Brazilian restaurant",
+          "Argentinian restaurant",
+          "Uruguayan restaurant",
+          "Chilean restaurant"
+        ],
+        "tr": [
+          "Brezilya restoranı",
+          "Arjantin restoranı",
+          "Şili restoranı"
+        ],
+        "es": [
+          "Restaurante brasileño",
+          "Restaurante argentino",
+          "Restaurante uruguayo",
+          "Restaurante chileno"
+        ],
+        "pt": [
+          "Restaurante brasileiro",
+          "Restaurante argentino",
+          "Restaurante uruguaio",
+          "Restaurante chileno"
+        ],
+        "fr": [
+          "Restaurant brésilien",
+          "Restaurant argentin",
+          "Restaurant chilien"
+        ],
+        "de": [
+          "Brasilianisches Restaurant",
+          "Argentinisches Restaurant",
+          "Chilenisches Restaurant"
+        ],
+        "it": [
+          "Ristorante brasiliano",
+          "Ristorante argentino",
+          "Ristorante cileno"
+        ],
+        "ru": [
+          "Ресторан бразильской кухни",
+          "Бразильский ресторан",
+          "Ресторан аргентинской кухни",
+          "Аргентинский ресторан"
+        ],
+        "ar": [
+          "مطعم برازيلي",
+          "مطعم أرجنتيني"
+        ],
+        "hi": [
+          "ब्राजीलियाई रेस्तरां",
+          "अर्जेंटीनी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Brasil",
+          "Restoran Argentina"
+        ],
+        "ja": [
+          "ブラジル料理店",
+          "アルゼンチン料理店",
+          "チリ料理店"
+        ],
+        "ko": [
+          "브라질 음식점",
+          "아르헨티나 음식점"
+        ],
+        "zh-Hans": [
+          "巴西餐厅",
+          "阿根廷餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kibrazili",
+          "Mkahawa wa Kiajentina"
+        ]
+      }
+    },
+    {
+      "id": "japanese_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": "japanese",
+      "names": {
+        "en": [
+          "Japanese restaurant",
+          "Authentic Japanese restaurant",
+          "Modern izakaya restaurant"
+        ],
+        "tr": [
+          "Japon restoranı"
+        ],
+        "es": [
+          "Restaurante japonés"
+        ],
+        "pt": [
+          "Restaurante japonês"
+        ],
+        "fr": [
+          "Restaurant japonais"
+        ],
+        "de": [
+          "Japanisches Restaurant"
+        ],
+        "it": [
+          "Ristorante giapponese"
+        ],
+        "ru": [
+          "Ресторан японской кухни",
+          "Японский ресторан"
+        ],
+        "ar": [
+          "مطعم ياباني"
+        ],
+        "hi": [
+          "जापानी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Jepang"
+        ],
+        "ja": [
+          "日本料理店",
+          "和食店",
+          "和食レストラン"
+        ],
+        "ko": [
+          "일식당",
+          "일본 음식점"
+        ],
+        "zh-Hans": [
+          "日本料理店",
+          "日料店",
+          "日本餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kijapani"
+        ]
+      }
+    },
+    {
+      "id": "chinese_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": "east_asian_chinese",
+      "names": {
+        "en": [
+          "Chinese restaurant",
+          "Sichuan restaurant",
+          "Cantonese restaurant",
+          "Taiwanese restaurant",
+          "Shanghainese restaurant",
+          "Mandarin restaurant"
+        ],
+        "tr": [
+          "Çin restoranı",
+          "Tayvan restoranı",
+          "Siçuan restoranı",
+          "Kanton restoranı"
+        ],
+        "es": [
+          "Restaurante chino",
+          "Restaurante taiwanés",
+          "Restaurante cantonés"
+        ],
+        "pt": [
+          "Restaurante chinês",
+          "Restaurante taiwanês"
+        ],
+        "fr": [
+          "Restaurant chinois",
+          "Restaurant taïwanais",
+          "Restaurant cantonais"
+        ],
+        "de": [
+          "Chinesisches Restaurant",
+          "Taiwanesisches Restaurant"
+        ],
+        "it": [
+          "Ristorante cinese",
+          "Ristorante taiwanese"
+        ],
+        "ru": [
+          "Ресторан китайской кухни",
+          "Китайский ресторан",
+          "Тайваньский ресторан"
+        ],
+        "ar": [
+          "مطعم صيني",
+          "مطعم تايواني"
+        ],
+        "hi": [
+          "चीनी रेस्तरां",
+          "चाइनीज़ रेस्तरां",
+          "ताइवानी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Tiongkok",
+          "Restoran Cina",
+          "Restoran Taiwan"
+        ],
+        "ja": [
+          "中華料理店",
+          "中国料理店",
+          "台湾料理店",
+          "四川料理店",
+          "広東料理店"
+        ],
+        "ko": [
+          "중식당",
+          "중국 음식점",
+          "대만 음식점"
+        ],
+        "zh-Hans": [
+          "中餐厅",
+          "中餐馆",
+          "川菜馆",
+          "粤菜馆",
+          "台湾菜馆"
+        ],
+        "sw": [
+          "Mkahawa wa Kichina"
+        ]
+      }
+    },
+    {
+      "id": "korean_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": "korean",
+      "names": {
+        "en": [
+          "Korean restaurant"
+        ],
+        "tr": [
+          "Kore restoranı"
+        ],
+        "es": [
+          "Restaurante coreano"
+        ],
+        "pt": [
+          "Restaurante coreano"
+        ],
+        "fr": [
+          "Restaurant coréen"
+        ],
+        "de": [
+          "Koreanisches Restaurant"
+        ],
+        "it": [
+          "Ristorante coreano"
+        ],
+        "ru": [
+          "Ресторан корейской кухни",
+          "Корейский ресторан"
+        ],
+        "ar": [
+          "مطعم كوري"
+        ],
+        "hi": [
+          "कोरियाई रेस्तरां"
+        ],
+        "id": [
+          "Restoran Korea"
+        ],
+        "ja": [
+          "韓国料理店"
+        ],
+        "ko": [
+          "한식당",
+          "한국 음식점"
+        ],
+        "zh-Hans": [
+          "韩国餐厅",
+          "韩式餐厅",
+          "韩餐馆"
+        ],
+        "sw": [
+          "Mkahawa wa Kikorea"
+        ]
+      }
+    },
+    {
+      "id": "thai_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": "southeast_asian",
+      "names": {
+        "en": [
+          "Thai restaurant"
+        ],
+        "tr": [
+          "Tayland restoranı"
+        ],
+        "es": [
+          "Restaurante tailandés"
+        ],
+        "pt": [
+          "Restaurante tailandês"
+        ],
+        "fr": [
+          "Restaurant thaïlandais",
+          "Restaurant thaï"
+        ],
+        "de": [
+          "Thailändisches Restaurant",
+          "Thai-Restaurant"
+        ],
+        "it": [
+          "Ristorante thailandese"
+        ],
+        "ru": [
+          "Ресторан тайской кухни",
+          "Тайский ресторан"
+        ],
+        "ar": [
+          "مطعم تايلاندي"
+        ],
+        "hi": [
+          "थाई रेस्तरां"
+        ],
+        "id": [
+          "Restoran Thailand"
+        ],
+        "ja": [
+          "タイ料理店"
+        ],
+        "ko": [
+          "태국 음식점"
+        ],
+        "zh-Hans": [
+          "泰国餐厅",
+          "泰式餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kithai"
+        ]
+      }
+    },
+    {
+      "id": "vietnamese_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": "southeast_asian",
+      "names": {
+        "en": [
+          "Vietnamese restaurant"
+        ],
+        "tr": [
+          "Vietnam restoranı"
+        ],
+        "es": [
+          "Restaurante vietnamita"
+        ],
+        "pt": [
+          "Restaurante vietnamita"
+        ],
+        "fr": [
+          "Restaurant vietnamien"
+        ],
+        "de": [
+          "Vietnamesisches Restaurant"
+        ],
+        "it": [
+          "Ristorante vietnamita"
+        ],
+        "ru": [
+          "Ресторан вьетнамской кухни",
+          "Вьетнамский ресторан"
+        ],
+        "ar": [
+          "مطعم فيتنامي"
+        ],
+        "hi": [
+          "वियतनामी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Vietnam"
+        ],
+        "ja": [
+          "ベトナム料理店"
+        ],
+        "ko": [
+          "베트남 음식점"
+        ],
+        "zh-Hans": [
+          "越南餐厅",
+          "越式餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kivietnam"
+        ]
+      }
+    },
+    {
+      "id": "southeast_asian_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": "southeast_asian",
+      "names": {
+        "en": [
+          "Southeast Asian restaurant",
+          "Indonesian restaurant",
+          "Malaysian restaurant",
+          "Filipino restaurant",
+          "Singaporean restaurant",
+          "Burmese restaurant",
+          "Cambodian restaurant",
+          "Laotian restaurant"
+        ],
+        "tr": [
+          "Güneydoğu Asya restoranı",
+          "Endonezya restoranı",
+          "Malezya restoranı",
+          "Filipin restoranı"
+        ],
+        "es": [
+          "Restaurante del sudeste asiático",
+          "Restaurante indonesio",
+          "Restaurante malasio",
+          "Restaurante filipino"
+        ],
+        "pt": [
+          "Restaurante indonésio",
+          "Restaurante malaio",
+          "Restaurante filipino"
+        ],
+        "fr": [
+          "Restaurant d'Asie du Sud-Est",
+          "Restaurant indonésien",
+          "Restaurant malaisien",
+          "Restaurant philippin",
+          "Restaurant cambodgien"
+        ],
+        "de": [
+          "Südostasiatisches Restaurant",
+          "Indonesisches Restaurant",
+          "Malaysisches Restaurant",
+          "Philippinisches Restaurant"
+        ],
+        "it": [
+          "Ristorante del sud-est asiatico",
+          "Ristorante indonesiano",
+          "Ristorante malese",
+          "Ristorante filippino"
+        ],
+        "ru": [
+          "Ресторан индонезийской кухни",
+          "Ресторан малайзийской кухни",
+          "Ресторан филиппинской кухни"
+        ],
+        "ar": [
+          "مطعم إندونيسي",
+          "مطعم ماليزي",
+          "مطعم فلبيني"
+        ],
+        "hi": [
+          "इंडोनेशियाई रेस्तरां",
+          "मलेशियाई रेस्तरां",
+          "फिलीपीनी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Indonesia",
+          "Restoran Padang",
+          "Restoran Sunda",
+          "Restoran Jawa",
+          "Restoran Malaysia",
+          "Restoran Filipina"
+        ],
+        "ja": [
+          "東南アジア料理店",
+          "インドネシア料理店",
+          "マレーシア料理店",
+          "フィリピン料理店",
+          "シンガポール料理店"
+        ],
+        "ko": [
+          "동남아 음식점",
+          "인도네시아 음식점",
+          "말레이시아 음식점",
+          "필리핀 음식점"
+        ],
+        "zh-Hans": [
+          "东南亚餐厅",
+          "印尼餐厅",
+          "马来西亚餐厅",
+          "菲律宾餐厅",
+          "新加坡餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kiindonesia",
+          "Mkahawa wa Kimalaysia"
+        ]
+      }
+    },
+    {
+      "id": "asian_fusion_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Asian fusion restaurant",
+          "Asian restaurant",
+          "Pan-Asian restaurant"
+        ],
+        "tr": [
+          "Asya Füzyon Restoranı",
+          "Asya restoranı",
+          "Pan-Asya restoranı"
+        ],
+        "es": [
+          "Restaurante de fusión asiática",
+          "Restaurante asiático"
+        ],
+        "pt": [
+          "Restaurante de fusão asiática",
+          "Restaurante asiático"
+        ],
+        "fr": [
+          "Restaurant fusion asiatique",
+          "Restaurant asiatique"
+        ],
+        "de": [
+          "Asiatisches Fusionsrestaurant",
+          "Asiatisches Restaurant"
+        ],
+        "it": [
+          "Ristorante fusion asiatico",
+          "Ristorante asiatico"
+        ],
+        "ru": [
+          "Ресторан азиатской кухни фьюжн",
+          "Ресторан азиатской кухни",
+          "Азиатский ресторан"
+        ],
+        "ar": [
+          "مطعم آسيوي فيوجن",
+          "مطعم آسيوي"
+        ],
+        "hi": [
+          "एशियाई फ्यूजन रेस्तरां",
+          "एशियाई रेस्तरां"
+        ],
+        "id": [
+          "Restoran fusion Asia",
+          "Restoran Asia"
+        ],
+        "ja": [
+          "アジアンフュージョンレストラン",
+          "アジア料理店"
+        ],
+        "ko": [
+          "아시안 퓨전 레스토랑",
+          "아시아 음식점"
+        ],
+        "zh-Hans": [
+          "亚洲融合餐厅",
+          "亚洲餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kiasia"
+        ]
+      }
+    },
+    {
+      "id": "indian_south_asian_restaurant",
+      "tier": "cuisine",
+      "global_category": "curry_spice",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "south_asian",
+      "names": {
+        "en": [
+          "Indian restaurant",
+          "South Indian restaurant",
+          "North Indian restaurant",
+          "Pakistani restaurant",
+          "Sri Lankan restaurant",
+          "Bangladeshi restaurant",
+          "Nepalese restaurant",
+          "Biryani restaurant"
+        ],
+        "tr": [
+          "Hint restoranı",
+          "Pakistan restoranı",
+          "Nepal restoranı",
+          "Sri Lanka restoranı",
+          "Bangladeş restoranı"
+        ],
+        "es": [
+          "Restaurante indio",
+          "Restaurante pakistaní",
+          "Restaurante nepalí"
+        ],
+        "pt": [
+          "Restaurante indiano",
+          "Restaurante paquistanês",
+          "Restaurante nepalês"
+        ],
+        "fr": [
+          "Restaurant indien",
+          "Restaurant pakistanais",
+          "Restaurant népalais",
+          "Restaurant sri-lankais"
+        ],
+        "de": [
+          "Indisches Restaurant",
+          "Pakistanisches Restaurant",
+          "Nepalesisches Restaurant"
+        ],
+        "it": [
+          "Ristorante indiano",
+          "Ristorante pakistano",
+          "Ristorante nepalese"
+        ],
+        "ru": [
+          "Ресторан индийской кухни",
+          "Индийский ресторан",
+          "Пакистанский ресторан",
+          "Непальский ресторан"
+        ],
+        "ar": [
+          "مطعم هندي",
+          "مطعم باكستاني",
+          "مطعم نيبالي",
+          "مطعم سريلانكي"
+        ],
+        "hi": [
+          "भारतीय रेस्तरां",
+          "दक्षिण भारतीय रेस्तरां",
+          "उत्तर भारतीय रेस्तरां",
+          "पाकिस्तानी रेस्तरां",
+          "नेपाली रेस्तरां",
+          "बिरयानी रेस्तरां"
+        ],
+        "id": [
+          "Restoran India",
+          "Restoran Pakistan",
+          "Restoran Nepal"
+        ],
+        "ja": [
+          "インド料理店",
+          "南インド料理店",
+          "パキスタン料理店",
+          "ネパール料理店",
+          "スリランカ料理店"
+        ],
+        "ko": [
+          "인도 음식점",
+          "파키스탄 음식점",
+          "네팔 음식점"
+        ],
+        "zh-Hans": [
+          "印度餐厅",
+          "巴基斯坦餐厅",
+          "尼泊尔餐厅",
+          "斯里兰卡餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kihindi",
+          "Mkahawa wa Kipakistani"
+        ]
+      }
+    },
+    {
+      "id": "middle_eastern_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "middle_eastern",
+      "names": {
+        "en": [
+          "Middle Eastern restaurant",
+          "Lebanese restaurant",
+          "Syrian restaurant",
+          "Persian restaurant",
+          "Iranian restaurant",
+          "Yemeni restaurant",
+          "Iraqi restaurant",
+          "Jordanian restaurant",
+          "Israeli restaurant",
+          "Arab restaurant"
+        ],
+        "tr": [
+          "Orta Doğu restoranı",
+          "Lübnan restoranı",
+          "Suriye restoranı",
+          "İran restoranı",
+          "Yemen restoranı",
+          "Arap restoranı"
+        ],
+        "es": [
+          "Restaurante de Oriente Medio",
+          "Restaurante libanés",
+          "Restaurante sirio",
+          "Restaurante persa",
+          "Restaurante árabe"
+        ],
+        "pt": [
+          "Restaurante do Oriente Médio",
+          "Restaurante libanês",
+          "Restaurante sírio",
+          "Restaurante árabe",
+          "Restaurante persa"
+        ],
+        "fr": [
+          "Restaurant moyen-oriental",
+          "Restaurant libanais",
+          "Restaurant syrien",
+          "Restaurant iranien",
+          "Restaurant persan"
+        ],
+        "de": [
+          "Nahöstliches Restaurant",
+          "Libanesisches Restaurant",
+          "Syrisches Restaurant",
+          "Persisches Restaurant",
+          "Arabisches Restaurant"
+        ],
+        "it": [
+          "Ristorante mediorientale",
+          "Ristorante libanese",
+          "Ristorante siriano",
+          "Ristorante persiano"
+        ],
+        "ru": [
+          "Ресторан ближневосточной кухни",
+          "Ливанский ресторан",
+          "Сирийский ресторан",
+          "Иранский ресторан"
+        ],
+        "ar": [
+          "مطعم شرق أوسطي",
+          "مطعم لبناني",
+          "مطعم سوري",
+          "مطعم يمني",
+          "مطعم إيراني",
+          "مطعم عراقي",
+          "مطعم عربي"
+        ],
+        "hi": [
+          "मध्य पूर्वी रेस्तरां",
+          "लेबनानी रेस्तरां",
+          "फ़ारसी रेस्तरां",
+          "अरबी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Timur Tengah",
+          "Restoran Lebanon",
+          "Restoran Arab",
+          "Restoran Persia"
+        ],
+        "ja": [
+          "中東料理店",
+          "レバノン料理店",
+          "ペルシャ料理店",
+          "アラビア料理店"
+        ],
+        "ko": [
+          "중동 음식점",
+          "레바논 음식점",
+          "페르시아 음식점"
+        ],
+        "zh-Hans": [
+          "中东餐厅",
+          "黎巴嫩餐厅",
+          "波斯餐厅",
+          "阿拉伯餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Mashariki ya Kati",
+          "Mkahawa wa Kiarabu",
+          "Mkahawa wa Kilebanoni"
+        ]
+      }
+    },
+    {
+      "id": "central_asian_caucasian_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "central_asian_caucasian",
+      "names": {
+        "en": [
+          "Georgian restaurant",
+          "Uzbek restaurant",
+          "Armenian restaurant",
+          "Azerbaijani restaurant",
+          "Central Asian restaurant",
+          "Caucasian restaurant"
+        ],
+        "tr": [
+          "Gürcü restoranı",
+          "Özbek restoranı",
+          "Ermeni restoranı",
+          "Azerbaycan restoranı",
+          "Orta Asya restoranı"
+        ],
+        "es": [
+          "Restaurante georgiano",
+          "Restaurante uzbeko",
+          "Restaurante armenio"
+        ],
+        "pt": [
+          "Restaurante georgiano",
+          "Restaurante uzbeque",
+          "Restaurante armênio"
+        ],
+        "fr": [
+          "Restaurant géorgien",
+          "Restaurant ouzbek",
+          "Restaurant arménien"
+        ],
+        "de": [
+          "Georgisches Restaurant",
+          "Usbekisches Restaurant",
+          "Armenisches Restaurant"
+        ],
+        "it": [
+          "Ristorante georgiano",
+          "Ristorante uzbeko",
+          "Ristorante armeno"
+        ],
+        "ru": [
+          "Ресторан грузинской кухни",
+          "Грузинский ресторан",
+          "Ресторан узбекской кухни",
+          "Узбекский ресторан",
+          "Ресторан армянской кухни",
+          "Ресторан кавказской кухни"
+        ],
+        "ar": [
+          "مطعم جورجي",
+          "مطعم أوزبكي",
+          "مطعم أرميني"
+        ],
+        "hi": [
+          "जॉर्जियाई रेस्तरां",
+          "उज़्बेक रेस्तरां"
+        ],
+        "id": [
+          "Restoran Georgia",
+          "Restoran Uzbekistan"
+        ],
+        "ja": [
+          "ジョージア料理店",
+          "ウズベキスタン料理店",
+          "アルメニア料理店"
+        ],
+        "ko": [
+          "조지아 음식점",
+          "우즈베키스탄 음식점"
+        ],
+        "zh-Hans": [
+          "格鲁吉亚餐厅",
+          "乌兹别克餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kijojia",
+          "Mkahawa wa Kiuzbeki"
+        ]
+      }
+    },
+    {
+      "id": "african_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "African restaurant"
+        ],
+        "tr": [
+          "Afrika restoranı"
+        ],
+        "es": [
+          "Restaurante africano"
+        ],
+        "pt": [
+          "Restaurante africano"
+        ],
+        "fr": [
+          "Restaurant africain"
+        ],
+        "de": [
+          "Afrikanisches Restaurant"
+        ],
+        "it": [
+          "Ristorante africano"
+        ],
+        "ru": [
+          "Ресторан африканской кухни",
+          "Африканский ресторан"
+        ],
+        "ar": [
+          "مطعم أفريقي"
+        ],
+        "hi": [
+          "अफ्रीकी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Afrika"
+        ],
+        "ja": [
+          "アフリカ料理店"
+        ],
+        "ko": [
+          "아프리카 음식점"
+        ],
+        "zh-Hans": [
+          "非洲餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kiafrika"
+        ]
+      }
+    },
+    {
+      "id": "west_african_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "west_african",
+      "names": {
+        "en": [
+          "West African restaurant",
+          "Nigerian restaurant",
+          "Ghanaian restaurant",
+          "Senegalese restaurant",
+          "Ivorian restaurant"
+        ],
+        "tr": [
+          "Batı Afrika restoranı",
+          "Nijerya restoranı",
+          "Gana restoranı",
+          "Senegal restoranı"
+        ],
+        "es": [
+          "Restaurante de África Occidental",
+          "Restaurante nigeriano",
+          "Restaurante senegalés"
+        ],
+        "pt": [
+          "Restaurante da África Ocidental",
+          "Restaurante nigeriano",
+          "Restaurante senegalês"
+        ],
+        "fr": [
+          "Restaurant ouest-africain",
+          "Restaurant sénégalais",
+          "Restaurant nigérian",
+          "Restaurant ivoirien"
+        ],
+        "de": [
+          "Westafrikanisches Restaurant",
+          "Nigerianisches Restaurant",
+          "Senegalesisches Restaurant"
+        ],
+        "it": [
+          "Ristorante dell'Africa occidentale",
+          "Ristorante nigeriano",
+          "Ristorante senegalese"
+        ],
+        "ru": [
+          "Ресторан западноафриканской кухни",
+          "Нигерийский ресторан"
+        ],
+        "ar": [
+          "مطعم غرب أفريقي",
+          "مطعم نيجيري",
+          "مطعم سنغالي"
+        ],
+        "hi": [
+          "पश्चिम अफ्रीकी रेस्तरां",
+          "नाइजीरियाई रेस्तरां"
+        ],
+        "id": [
+          "Restoran Afrika Barat",
+          "Restoran Nigeria"
+        ],
+        "ja": [
+          "西アフリカ料理店",
+          "ナイジェリア料理店",
+          "セネガル料理店"
+        ],
+        "ko": [
+          "서아프리카 음식점",
+          "나이지리아 음식점"
+        ],
+        "zh-Hans": [
+          "西非餐厅",
+          "尼日利亚餐厅",
+          "塞内加尔餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Afrika Magharibi",
+          "Mkahawa wa Kinigeria"
+        ]
+      }
+    },
+    {
+      "id": "east_african_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "east_african",
+      "names": {
+        "en": [
+          "East African restaurant",
+          "Ethiopian restaurant",
+          "Eritrean restaurant",
+          "Kenyan restaurant",
+          "Somali restaurant",
+          "Tanzanian restaurant"
+        ],
+        "tr": [
+          "Doğu Afrika restoranı",
+          "Etiyopya restoranı",
+          "Kenya restoranı",
+          "Somali restoranı"
+        ],
+        "es": [
+          "Restaurante etíope",
+          "Restaurante de África Oriental",
+          "Restaurante eritreo"
+        ],
+        "pt": [
+          "Restaurante etíope",
+          "Restaurante da África Oriental"
+        ],
+        "fr": [
+          "Restaurant éthiopien",
+          "Restaurant érythréen",
+          "Restaurant est-africain"
+        ],
+        "de": [
+          "Äthiopisches Restaurant",
+          "Eritreisches Restaurant",
+          "Ostafrikanisches Restaurant"
+        ],
+        "it": [
+          "Ristorante etiope",
+          "Ristorante eritreo",
+          "Ristorante dell'Africa orientale"
+        ],
+        "ru": [
+          "Ресторан эфиопской кухни",
+          "Эфиопский ресторан"
+        ],
+        "ar": [
+          "مطعم إثيوبي",
+          "مطعم شرق أفريقي",
+          "مطعم صومالي"
+        ],
+        "hi": [
+          "इथियोपियाई रेस्तरां",
+          "पूर्वी अफ्रीकी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Ethiopia",
+          "Restoran Afrika Timur"
+        ],
+        "ja": [
+          "エチオピア料理店",
+          "東アフリカ料理店"
+        ],
+        "ko": [
+          "에티오피아 음식점",
+          "동아프리카 음식점"
+        ],
+        "zh-Hans": [
+          "埃塞俄比亚餐厅",
+          "东非餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Afrika Mashariki",
+          "Mkahawa wa Kiethiopia",
+          "Mkahawa wa Kiswahili"
+        ]
+      }
+    },
+    {
+      "id": "north_african_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "north_african",
+      "names": {
+        "en": [
+          "Moroccan restaurant",
+          "North African restaurant",
+          "Egyptian restaurant",
+          "Tunisian restaurant",
+          "Algerian restaurant"
+        ],
+        "tr": [
+          "Fas restoranı",
+          "Kuzey Afrika restoranı",
+          "Mısır restoranı",
+          "Tunus restoranı"
+        ],
+        "es": [
+          "Restaurante marroquí",
+          "Restaurante egipcio",
+          "Restaurante tunecino",
+          "Restaurante norteafricano"
+        ],
+        "pt": [
+          "Restaurante marroquino",
+          "Restaurante egípcio"
+        ],
+        "fr": [
+          "Restaurant marocain",
+          "Restaurant tunisien",
+          "Restaurant algérien",
+          "Restaurant égyptien",
+          "Restaurant nord-africain"
+        ],
+        "de": [
+          "Marokkanisches Restaurant",
+          "Ägyptisches Restaurant",
+          "Tunesisches Restaurant"
+        ],
+        "it": [
+          "Ristorante marocchino",
+          "Ristorante egiziano",
+          "Ristorante tunisino"
+        ],
+        "ru": [
+          "Ресторан марокканской кухни",
+          "Марокканский ресторан",
+          "Египетский ресторан"
+        ],
+        "ar": [
+          "مطعم مغربي",
+          "مطعم مصري",
+          "مطعم تونسي",
+          "مطعم جزائري"
+        ],
+        "hi": [
+          "मोरक्कन रेस्तरां",
+          "मिस्री रेस्तरां"
+        ],
+        "id": [
+          "Restoran Maroko",
+          "Restoran Mesir"
+        ],
+        "ja": [
+          "モロッコ料理店",
+          "エジプト料理店",
+          "チュニジア料理店"
+        ],
+        "ko": [
+          "모로코 음식점",
+          "이집트 음식점"
+        ],
+        "zh-Hans": [
+          "摩洛哥餐厅",
+          "埃及餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kimoroko",
+          "Mkahawa wa Kimisri"
+        ]
+      }
+    },
+    {
+      "id": "south_african_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "southern_african",
+      "names": {
+        "en": [
+          "South African restaurant",
+          "Southern African restaurant"
+        ],
+        "tr": [
+          "Güney Afrika restoranı"
+        ],
+        "es": [
+          "Restaurante sudafricano"
+        ],
+        "pt": [
+          "Restaurante sul-africano"
+        ],
+        "fr": [
+          "Restaurant sud-africain"
+        ],
+        "de": [
+          "Südafrikanisches Restaurant"
+        ],
+        "it": [
+          "Ristorante sudafricano"
+        ],
+        "ru": [
+          "Ресторан южноафриканской кухни"
+        ],
+        "ar": [
+          "مطعم جنوب أفريقي"
+        ],
+        "hi": [
+          "दक्षिण अफ्रीकी रेस्तरां"
+        ],
+        "id": [
+          "Restoran Afrika Selatan"
+        ],
+        "ja": [
+          "南アフリカ料理店"
+        ],
+        "ko": [
+          "남아프리카 음식점"
+        ],
+        "zh-Hans": [
+          "南非餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Afrika Kusini"
+        ]
+      }
+    },
+    {
+      "id": "oceanian_restaurant",
+      "tier": "cuisine",
+      "global_category": "world_restaurants",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": "oceanian_pacific",
+      "names": {
+        "en": [
+          "Australian restaurant",
+          "Modern Australian restaurant",
+          "New Zealand restaurant",
+          "Hawaiian restaurant",
+          "Polynesian restaurant"
+        ],
+        "tr": [
+          "Avustralya restoranı",
+          "Hawaii restoranı"
+        ],
+        "es": [
+          "Restaurante australiano",
+          "Restaurante hawaiano"
+        ],
+        "pt": [
+          "Restaurante australiano",
+          "Restaurante havaiano"
+        ],
+        "fr": [
+          "Restaurant australien",
+          "Restaurant hawaïen"
+        ],
+        "de": [
+          "Australisches Restaurant",
+          "Hawaiianisches Restaurant"
+        ],
+        "it": [
+          "Ristorante australiano",
+          "Ristorante hawaiano"
+        ],
+        "ru": [
+          "Ресторан австралийской кухни",
+          "Гавайский ресторан"
+        ],
+        "ar": [
+          "مطعم أسترالي",
+          "مطعم هاواي"
+        ],
+        "hi": [
+          "ऑस्ट्रेलियाई रेस्तरां",
+          "हवाईयन रेस्तरां"
+        ],
+        "id": [
+          "Restoran Australia",
+          "Restoran Hawaii"
+        ],
+        "ja": [
+          "オーストラリア料理店",
+          "ハワイ料理店"
+        ],
+        "ko": [
+          "호주 음식점",
+          "하와이 음식점"
+        ],
+        "zh-Hans": [
+          "澳大利亚餐厅",
+          "夏威夷餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa Kiaustralia",
+          "Mkahawa wa Kihawai"
+        ]
+      }
+    },
+    {
+      "id": "fine_dining_restaurant",
+      "tier": "specific",
+      "global_category": "fine_dining",
+      "turkish_24_category": "tr_sik_restoran",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Fine dining restaurant",
+          "Tasting menu restaurant",
+          "Molecular gastronomy restaurant",
+          "Kaiseki restaurant"
+        ],
+        "tr": [
+          "Kaliteli yemek restoranı",
+          "Fine dining restoranı",
+          "Tadım menüsü restoranı"
+        ],
+        "es": [
+          "Restaurante de alta cocina",
+          "Restaurante gourmet"
+        ],
+        "pt": [
+          "Restaurante requintado",
+          "Restaurante de alta gastronomia"
+        ],
+        "fr": [
+          "Restaurant gastronomique",
+          "Restaurant de haute gastronomie"
+        ],
+        "de": [
+          "Gehobenes Restaurant",
+          "Feinschmeckerrestaurant",
+          "Gourmetrestaurant"
+        ],
+        "it": [
+          "Ristorante raffinato",
+          "Ristorante gourmet",
+          "Ristorante di alta cucina"
+        ],
+        "ru": [
+          "Ресторан высокой кухни",
+          "Изысканный ресторан"
+        ],
+        "ar": [
+          "مطعم فاخر",
+          "مطعم راقي"
+        ],
+        "hi": [
+          "फाइन डाइनिंग रेस्तरां",
+          "उत्तम भोजन रेस्तरां"
+        ],
+        "id": [
+          "Restoran fine dining",
+          "Restoran mewah"
+        ],
+        "ja": [
+          "高級レストラン",
+          "懐石料理店",
+          "割烹料理店"
+        ],
+        "ko": [
+          "파인 다이닝 레스토랑",
+          "고급 레스토랑"
+        ],
+        "zh-Hans": [
+          "高级餐厅",
+          "精致餐饮餐厅",
+          "怀石料理店"
+        ],
+        "sw": [
+          "Mkahawa wa kifahari"
+        ]
+      }
+    },
+    {
+      "id": "seafood_restaurant",
+      "tier": "specific",
+      "global_category": "seafood",
+      "turkish_24_category": "tr_balik",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Seafood restaurant",
+          "Fish restaurant",
+          "Oyster bar restaurant",
+          "Crab house",
+          "Raw bar"
+        ],
+        "tr": [
+          "Deniz mahsülleri restoranı",
+          "Deniz ürünleri restoranı",
+          "Balık restoranı",
+          "Balıkçı",
+          "Meyhane"
+        ],
+        "es": [
+          "Marisquería",
+          "Restaurante de mariscos",
+          "Restaurante de pescado"
+        ],
+        "pt": [
+          "Restaurante de frutos do mar",
+          "Marisqueira",
+          "Peixaria restaurante"
+        ],
+        "fr": [
+          "Restaurant de fruits de mer",
+          "Restaurant de poissons",
+          "Bar à huîtres"
+        ],
+        "de": [
+          "Fischrestaurant",
+          "Meeresfrüchterestaurant"
+        ],
+        "it": [
+          "Ristorante di pesce",
+          "Ristorante di frutti di mare"
+        ],
+        "ru": [
+          "Ресторан морепродуктов",
+          "Рыбный ресторан"
+        ],
+        "ar": [
+          "مطعم مأكولات بحرية",
+          "مطعم أسماك"
+        ],
+        "hi": [
+          "सीफूड रेस्तरां",
+          "मछली रेस्तरां"
+        ],
+        "id": [
+          "Restoran hidangan laut",
+          "Restoran seafood",
+          "Restoran ikan"
+        ],
+        "ja": [
+          "シーフードレストラン",
+          "海鮮料理店",
+          "魚料理店",
+          "オイスターバー"
+        ],
+        "ko": [
+          "해산물 전문점",
+          "횟집",
+          "생선구이 전문점"
+        ],
+        "zh-Hans": [
+          "海鲜餐厅",
+          "海鲜酒楼",
+          "鱼餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa vyakula vya baharini",
+          "Mkahawa wa samaki"
+        ]
+      }
+    },
+    {
+      "id": "fish_and_chips_restaurant",
+      "tier": "specific",
+      "global_category": "seafood",
+      "turkish_24_category": "tr_balik",
+      "cuisine_id": "british_irish_benelux",
+      "names": {
+        "en": [
+          "Fish and chips restaurant",
+          "Fish & chips restaurant",
+          "Fish and chips takeaway"
+        ],
+        "tr": [
+          "Balık ve Patates Cipsi Restoranı",
+          "Balık ve patates restoranı"
+        ],
+        "es": [
+          "Restaurante de pescado con patatas fritas",
+          "Restaurante de fish and chips"
+        ],
+        "pt": [
+          "Restaurante de peixe com batatas fritas",
+          "Restaurante de fish and chips"
+        ],
+        "fr": [
+          "Restaurant de fish and chips"
+        ],
+        "de": [
+          "Fish-and-Chips-Restaurant"
+        ],
+        "it": [
+          "Ristorante di fish and chips"
+        ],
+        "ru": [
+          "Ресторан фиш-энд-чипс"
+        ],
+        "ar": [
+          "مطعم سمك وبطاطا مقلية"
+        ],
+        "hi": [
+          "फिश एंड चिप्स रेस्तरां"
+        ],
+        "id": [
+          "Restoran ikan dan kentang goreng",
+          "Restoran fish and chips"
+        ],
+        "ja": [
+          "フィッシュアンドチップス店"
+        ],
+        "ko": [
+          "피시 앤 칩스 전문점"
+        ],
+        "zh-Hans": [
+          "炸鱼薯条店"
+        ],
+        "sw": [
+          "Mkahawa wa samaki na chipsi"
+        ]
+      }
+    },
+    {
+      "id": "steak_house",
+      "tier": "specific",
+      "global_category": "steak_meat",
+      "turkish_24_category": "tr_steak",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Steak house",
+          "Steakhouse",
+          "Chophouse",
+          "Meat restaurant",
+          "Meat dish restaurant"
+        ],
+        "tr": [
+          "Et Yemekleri Restoranı",
+          "Et restoranı",
+          "Et lokantası",
+          "Steakhouse",
+          "Biftek restoranı"
+        ],
+        "es": [
+          "Restaurante de carnes",
+          "Steakhouse"
+        ],
+        "pt": [
+          "Steakhouse",
+          "Restaurante de carnes"
+        ],
+        "fr": [
+          "Steakhouse",
+          "Grilladeries",
+          "Restaurant de viande"
+        ],
+        "de": [
+          "Steakhaus",
+          "Steakrestaurant",
+          "Fleischrestaurant"
+        ],
+        "it": [
+          "Steakhouse",
+          "Ristorante di carne",
+          "Braceria"
+        ],
+        "ru": [
+          "Стейк-хаус",
+          "Мясной ресторан"
+        ],
+        "ar": [
+          "مطعم ستيك",
+          "مطعم لحوم"
+        ],
+        "hi": [
+          "स्टीक हाउस",
+          "मांस रेस्तरां"
+        ],
+        "id": [
+          "Restoran steik",
+          "Steakhouse",
+          "Restoran daging"
+        ],
+        "ja": [
+          "ステーキハウス",
+          "肉料理店"
+        ],
+        "ko": [
+          "스테이크하우스",
+          "고기 전문점"
+        ],
+        "zh-Hans": [
+          "牛排馆",
+          "肉类餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa nyama",
+          "Steakhouse"
+        ]
+      }
+    },
+    {
+      "id": "barbecue_restaurant",
+      "tier": "specific",
+      "global_category": "grill_bbq",
+      "turkish_24_category": "tr_steak",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Barbecue restaurant",
+          "Korean barbecue restaurant",
+          "Yakiniku restaurant",
+          "Yakitori restaurant",
+          "Churrascaria",
+          "Bar & grill",
+          "Grill",
+          "Smokehouse",
+          "Offal barbecue restaurant"
+        ],
+        "tr": [
+          "Barbekü restoranı",
+          "Mangal restoranı",
+          "Izgara restoranı",
+          "Kore barbekü restoranı",
+          "Sakatat Barbekü Restoranı"
+        ],
+        "es": [
+          "Restaurante de barbacoa",
+          "Restaurante de parrillada",
+          "Asador",
+          "Parrilla",
+          "Churrasquería",
+          "Barbacoa coreana",
+          "Restaurante de barbacoa de casquería"
+        ],
+        "pt": [
+          "Churrascaria",
+          "Restaurante de churrasco",
+          "Restaurante de grelhados",
+          "Restaurante de churrasco de miúdos"
+        ],
+        "fr": [
+          "Restaurant de barbecue",
+          "Barbecue coréen",
+          "Grill",
+          "Restaurant barbecue d'abats"
+        ],
+        "de": [
+          "Barbecue-Restaurant",
+          "Grillrestaurant",
+          "Koreanisches Barbecue-Restaurant",
+          "Innereien-Grillrestaurant"
+        ],
+        "it": [
+          "Ristorante barbecue",
+          "Ristorante alla griglia",
+          "Ristorante barbecue di frattaglie"
+        ],
+        "ru": [
+          "Барбекю-ресторан",
+          "Гриль-бар",
+          "Ресторан корейского барбекю",
+          "Ресторан барбекю из субпродуктов"
+        ],
+        "ar": [
+          "مطعم مشويات",
+          "مطعم باربكيو",
+          "مطعم مشويات أحشاء"
+        ],
+        "hi": [
+          "बारबेक्यू रेस्तरां",
+          "ग्रिल रेस्तरां",
+          "ऑफ़ल बारबेक्यू रेस्तरां"
+        ],
+        "id": [
+          "Restoran barbeku",
+          "Restoran panggang",
+          "Restoran BBQ Korea",
+          "Restoran barbeku jeroan"
+        ],
+        "ja": [
+          "焼肉店",
+          "焼き鳥店",
+          "バーベキューレストラン",
+          "ホルモン焼き店"
+        ],
+        "ko": [
+          "바비큐 전문점",
+          "고깃집",
+          "야키니쿠 전문점",
+          "곱창 전문점"
+        ],
+        "zh-Hans": [
+          "烧烤店",
+          "烤肉店",
+          "韩国烤肉店",
+          "内脏烧烤店"
+        ],
+        "sw": [
+          "Mkahawa wa nyama choma",
+          "Mkahawa wa nyama choma ya matumbo"
+        ]
+      }
+    },
+    {
+      "id": "kebab_shop",
+      "tier": "specific",
+      "global_category": "kebab_doner",
+      "turkish_24_category": "tr_kebap",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Kebab shop",
+          "Shawarma restaurant",
+          "Falafel restaurant",
+          "Gyro restaurant"
+        ],
+        "tr": [
+          "Kebapçı",
+          "Kebap restoranı",
+          "Ocakbaşı",
+          "Şavarma restoranı",
+          "Falafel restoranı"
+        ],
+        "es": [
+          "Tienda de kebabs",
+          "Restaurante de kebabs",
+          "Restaurante de shawarma",
+          "Restaurante de falafel"
+        ],
+        "pt": [
+          "Restaurante de kebab",
+          "Restaurante de shawarma"
+        ],
+        "fr": [
+          "Restaurant de kebab",
+          "Kebab",
+          "Restaurant de shawarma",
+          "Restaurant de falafels"
+        ],
+        "de": [
+          "Kebabimbiss",
+          "Falafel-Restaurant",
+          "Schawarma-Restaurant"
+        ],
+        "it": [
+          "Kebabbaria",
+          "Negozio di kebab",
+          "Ristorante di falafel"
+        ],
+        "ru": [
+          "Кебабная",
+          "Шаурма",
+          "Шашлычная"
+        ],
+        "ar": [
+          "مطعم كباب",
+          "مطعم شاورما",
+          "مطعم فلافل"
+        ],
+        "hi": [
+          "कबाब की दुकान",
+          "कबाब रेस्तरां",
+          "शावरमा रेस्तरां"
+        ],
+        "id": [
+          "Kedai kebab",
+          "Restoran kebab",
+          "Restoran shawarma"
+        ],
+        "ja": [
+          "ケバブ店",
+          "シャワルマ店",
+          "ファラフェル店"
+        ],
+        "ko": [
+          "케밥 전문점",
+          "샤와르마 전문점"
+        ],
+        "zh-Hans": [
+          "烤肉串店",
+          "土耳其烤肉店",
+          "沙威玛餐厅"
+        ],
+        "sw": [
+          "Duka la kebabu",
+          "Mkahawa wa shawarma"
+        ]
+      }
+    },
+    {
+      "id": "doner_restaurant",
+      "tier": "specific",
+      "global_category": "kebab_doner",
+      "turkish_24_category": "tr_doner",
+      "cuisine_id": "turkish",
+      "names": {
+        "en": [
+          "Doner kebab restaurant"
+        ],
+        "tr": [
+          "Döner kebap restoranı",
+          "Dönerci",
+          "Döner restoranı"
+        ],
+        "es": [
+          "Restaurante de döner kebab"
+        ],
+        "pt": [
+          "Restaurante de doner kebab"
+        ],
+        "fr": [
+          "Restaurant de döner kebab"
+        ],
+        "de": [
+          "Döner-Restaurant",
+          "Döner-Imbiss",
+          "Dönerladen"
+        ],
+        "it": [
+          "Ristorante di döner kebab"
+        ],
+        "ru": [
+          "Донер-кебаб",
+          "Донерная"
+        ],
+        "ar": [
+          "مطعم دونر كباب"
+        ],
+        "hi": [
+          "डोनर कबाब रेस्तरां"
+        ],
+        "id": [
+          "Restoran doner kebab"
+        ],
+        "ja": [
+          "ドネルケバブ店"
+        ],
+        "ko": [
+          "도너 케밥 전문점"
+        ],
+        "zh-Hans": [
+          "土耳其旋转烤肉店"
+        ],
+        "sw": [
+          "Mkahawa wa doner kebab"
+        ]
+      }
+    },
+    {
+      "id": "pizza_restaurant",
+      "tier": "specific",
+      "global_category": "pizza_flatbread",
+      "turkish_24_category": "tr_pizza",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Pizza restaurant",
+          "Pizzeria",
+          "Pizza takeaway",
+          "Neapolitan pizza restaurant",
+          "Pizza delivery"
+        ],
+        "tr": [
+          "Pizza restoranı",
+          "Pizzacı",
+          "Napoliten pizza restoranı",
+          "Paket servis pizza"
+        ],
+        "es": [
+          "Pizzería",
+          "Restaurante de pizza"
+        ],
+        "pt": [
+          "Pizzaria",
+          "Restaurante de pizza"
+        ],
+        "fr": [
+          "Pizzeria",
+          "Restaurant de pizzas"
+        ],
+        "de": [
+          "Pizzeria",
+          "Pizza-Restaurant"
+        ],
+        "it": [
+          "Pizzeria",
+          "Pizzeria napoletana",
+          "Pizza al taglio"
+        ],
+        "ru": [
+          "Пиццерия",
+          "Ресторан пиццы"
+        ],
+        "ar": [
+          "مطعم بيتزا",
+          "بيتزيريا"
+        ],
+        "hi": [
+          "पिज़्ज़ा रेस्तरां",
+          "पिज़्ज़ेरिया"
+        ],
+        "id": [
+          "Restoran pizza",
+          "Kedai pizza"
+        ],
+        "ja": [
+          "ピザ店",
+          "ピッツェリア"
+        ],
+        "ko": [
+          "피자 전문점",
+          "피자집"
+        ],
+        "zh-Hans": [
+          "披萨店",
+          "比萨餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa pizza"
+        ]
+      }
+    },
+    {
+      "id": "hamburger_restaurant",
+      "tier": "specific",
+      "global_category": "burgers_sandwiches",
+      "turkish_24_category": "tr_burger",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Hamburger restaurant",
+          "Burger restaurant"
+        ],
+        "tr": [
+          "Hamburger restoranı",
+          "Burger restoranı",
+          "Hamburgerci"
+        ],
+        "es": [
+          "Hamburguesería",
+          "Restaurante de hamburguesas"
+        ],
+        "pt": [
+          "Hamburgueria",
+          "Restaurante de hambúrgueres"
+        ],
+        "fr": [
+          "Restaurant de hamburgers",
+          "Burger"
+        ],
+        "de": [
+          "Hamburger-Restaurant",
+          "Burger-Restaurant"
+        ],
+        "it": [
+          "Hamburgeria",
+          "Ristorante di hamburger"
+        ],
+        "ru": [
+          "Бургерная",
+          "Ресторан бургеров"
+        ],
+        "ar": [
+          "مطعم برجر",
+          "مطعم همبرغر"
+        ],
+        "hi": [
+          "हैमबर्गर रेस्तरां",
+          "बर्गर रेस्तरां"
+        ],
+        "id": [
+          "Restoran hamburger",
+          "Restoran burger"
+        ],
+        "ja": [
+          "ハンバーガー店",
+          "バーガーショップ"
+        ],
+        "ko": [
+          "햄버거 전문점",
+          "수제버거 전문점"
+        ],
+        "zh-Hans": [
+          "汉堡店",
+          "汉堡餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa baga"
+        ]
+      }
+    },
+    {
+      "id": "sandwich_shop",
+      "tier": "specific",
+      "global_category": "burgers_sandwiches",
+      "turkish_24_category": "tr_sandvic",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Sandwich shop",
+          "Bagel shop",
+          "Sub shop",
+          "Cheesesteak restaurant"
+        ],
+        "tr": [
+          "Sandviç dükkanı",
+          "Sandviççi",
+          "Tostçu",
+          "Bagel dükkanı"
+        ],
+        "es": [
+          "Sandwichería",
+          "Tienda de sándwiches",
+          "Bocatería"
+        ],
+        "pt": [
+          "Sanduicheria",
+          "Lanchonete de sanduíches"
+        ],
+        "fr": [
+          "Sandwicherie",
+          "Bagel shop"
+        ],
+        "de": [
+          "Sandwichladen",
+          "Bagel-Shop"
+        ],
+        "it": [
+          "Paninoteca",
+          "Negozio di panini"
+        ],
+        "ru": [
+          "Сэндвичная",
+          "Магазин сэндвичей"
+        ],
+        "ar": [
+          "محل ساندويشات",
+          "مطعم شطائر"
+        ],
+        "hi": [
+          "सैंडविच की दुकान"
+        ],
+        "id": [
+          "Kedai sandwich",
+          "Toko roti lapis"
+        ],
+        "ja": [
+          "サンドイッチ店",
+          "ベーグル店"
+        ],
+        "ko": [
+          "샌드위치 전문점",
+          "베이글 전문점"
+        ],
+        "zh-Hans": [
+          "三明治店",
+          "贝果店"
+        ],
+        "sw": [
+          "Duka la sandwichi"
+        ]
+      }
+    },
+    {
+      "id": "sushi_restaurant",
+      "tier": "specific",
+      "global_category": "sushi_japanese",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": "japanese",
+      "names": {
+        "en": [
+          "Sushi restaurant",
+          "Conveyor belt sushi restaurant",
+          "Izakaya restaurant",
+          "Tempura restaurant",
+          "Tonkatsu restaurant",
+          "Teppanyaki restaurant",
+          "Unagi restaurant"
+        ],
+        "tr": [
+          "Suşi restoranı",
+          "Izakaya restoranı",
+          "Teppanyaki restoranı"
+        ],
+        "es": [
+          "Restaurante de sushi",
+          "Izakaya"
+        ],
+        "pt": [
+          "Restaurante de sushi",
+          "Temakeria",
+          "Izakaya"
+        ],
+        "fr": [
+          "Restaurant de sushis",
+          "Izakaya",
+          "Restaurant de teppanyaki"
+        ],
+        "de": [
+          "Sushi-Restaurant",
+          "Izakaya-Restaurant"
+        ],
+        "it": [
+          "Ristorante di sushi",
+          "Izakaya"
+        ],
+        "ru": [
+          "Суши-ресторан",
+          "Суши-бар",
+          "Изакая"
+        ],
+        "ar": [
+          "مطعم سوشي"
+        ],
+        "hi": [
+          "सुशी रेस्तरां"
+        ],
+        "id": [
+          "Restoran sushi",
+          "Izakaya"
+        ],
+        "ja": [
+          "寿司店",
+          "回転寿司",
+          "居酒屋",
+          "天ぷら店",
+          "とんかつ店",
+          "鉄板焼き店",
+          "うなぎ料理店"
+        ],
+        "ko": [
+          "초밥 전문점",
+          "스시 전문점",
+          "이자카야",
+          "돈까스 전문점"
+        ],
+        "zh-Hans": [
+          "寿司店",
+          "回转寿司店",
+          "居酒屋",
+          "天妇罗店",
+          "铁板烧餐厅"
+        ],
+        "sw": [
+          "Mkahawa wa sushi"
+        ]
+      }
+    },
+    {
+      "id": "ramen_noodle_shop",
+      "tier": "specific",
+      "global_category": "noodles_ramen",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Ramen restaurant",
+          "Noodle shop",
+          "Pho restaurant",
+          "Udon noodle restaurant",
+          "Soba noodle shop",
+          "Dan dan noodle restaurant"
+        ],
+        "tr": [
+          "Ramen restoranı",
+          "Erişte dükkanı",
+          "Noodle restoranı",
+          "Pho restoranı"
+        ],
+        "es": [
+          "Restaurante de ramen",
+          "Restaurante de fideos",
+          "Restaurante de pho"
+        ],
+        "pt": [
+          "Restaurante de lámen",
+          "Restaurante de ramen",
+          "Casa de macarrão oriental"
+        ],
+        "fr": [
+          "Restaurant de ramen",
+          "Restaurant de nouilles",
+          "Restaurant de pho"
+        ],
+        "de": [
+          "Ramen-Restaurant",
+          "Nudelrestaurant",
+          "Pho-Restaurant"
+        ],
+        "it": [
+          "Ristorante di ramen",
+          "Ristorante di noodles"
+        ],
+        "ru": [
+          "Раменная",
+          "Лапшичная",
+          "Ресторан фо"
+        ],
+        "ar": [
+          "مطعم رامن",
+          "مطعم نودلز"
+        ],
+        "hi": [
+          "रामेन रेस्तरां",
+          "नूडल की दुकान"
+        ],
+        "id": [
+          "Restoran ramen",
+          "Kedai mi",
+          "Restoran bakmi",
+          "Restoran pho"
+        ],
+        "ja": [
+          "ラーメン店",
+          "うどん店",
+          "そば店",
+          "麺類店",
+          "フォー専門店"
+        ],
+        "ko": [
+          "라멘 전문점",
+          "국수 전문점",
+          "쌀국수 전문점",
+          "우동 전문점"
+        ],
+        "zh-Hans": [
+          "拉面店",
+          "面馆",
+          "粉面店",
+          "越南河粉店"
+        ],
+        "sw": [
+          "Mkahawa wa ramen",
+          "Mkahawa wa tambi"
+        ]
+      }
+    },
+    {
+      "id": "dumpling_restaurant",
+      "tier": "specific",
+      "global_category": "dumplings_dimsum",
+      "turkish_24_category": "tr_asya",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Dumpling restaurant",
+          "Dim sum restaurant"
+        ],
+        "tr": [
+          "Mantı restoranı",
+          "Mantıcı",
+          "Dim sum restoranı",
+          "Çin mantısı restoranı"
+        ],
+        "es": [
+          "Restaurante de dumplings",
+          "Restaurante de dim sum"
+        ],
+        "pt": [
+          "Restaurante de dim sum",
+          "Restaurante de guioza"
+        ],
+        "fr": [
+          "Restaurant de raviolis",
+          "Restaurant de dim sum"
+        ],
+        "de": [
+          "Dim-Sum-Restaurant",
+          "Teigtaschen-Restaurant"
+        ],
+        "it": [
+          "Ristorante di ravioli cinesi",
+          "Ristorante di dim sum"
+        ],
+        "ru": [
+          "Пельменная",
+          "Хинкальная",
+          "Ресторан димсам"
+        ],
+        "ar": [
+          "مطعم دمبلنغ",
+          "مطعم ديم سوم"
+        ],
+        "hi": [
+          "डंपलिंग रेस्तरां",
+          "मोमो की दुकान",
+          "डिम सम रेस्तरां"
+        ],
+        "id": [
+          "Restoran dim sum",
+          "Restoran pangsit"
+        ],
+        "ja": [
+          "餃子店",
+          "点心料理店",
+          "飲茶レストラン"
+        ],
+        "ko": [
+          "만두 전문점",
+          "딤섬 전문점"
+        ],
+        "zh-Hans": [
+          "饺子馆",
+          "点心店",
+          "茶楼",
+          "包子铺"
+        ],
+        "sw": [
+          "Mkahawa wa maandazi ya nyama",
+          "Mkahawa wa dim sum"
+        ]
+      }
+    },
+    {
+      "id": "soup_hotpot_restaurant",
+      "tier": "specific",
+      "global_category": "soups_stews",
+      "turkish_24_category": "tr_corba",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Soup restaurant",
+          "Soup shop",
+          "Hot pot restaurant",
+          "Stew restaurant"
+        ],
+        "tr": [
+          "Çorbacı",
+          "Çorba restoranı",
+          "Hot pot restoranı"
+        ],
+        "es": [
+          "Restaurante de sopas",
+          "Restaurante de hot pot"
+        ],
+        "pt": [
+          "Restaurante de sopas",
+          "Restaurante de hot pot"
+        ],
+        "fr": [
+          "Bar à soupes",
+          "Restaurant de fondue chinoise"
+        ],
+        "de": [
+          "Suppenrestaurant",
+          "Hotpot-Restaurant"
+        ],
+        "it": [
+          "Ristorante di zuppe",
+          "Ristorante hot pot"
+        ],
+        "ru": [
+          "Супная",
+          "Ресторан хот-пот"
+        ],
+        "ar": [
+          "مطعم شوربة",
+          "مطعم هوت بوت"
+        ],
+        "hi": [
+          "सूप रेस्तरां",
+          "हॉट पॉट रेस्तरां"
+        ],
+        "id": [
+          "Restoran sup",
+          "Restoran soto",
+          "Restoran hot pot"
+        ],
+        "ja": [
+          "スープ専門店",
+          "火鍋店",
+          "鍋料理店"
+        ],
+        "ko": [
+          "국밥 전문점",
+          "탕 전문점",
+          "훠궈 전문점"
+        ],
+        "zh-Hans": [
+          "汤馆",
+          "火锅店",
+          "炖菜馆"
+        ],
+        "sw": [
+          "Mkahawa wa supu"
+        ]
+      }
+    },
+    {
+      "id": "fast_food_restaurant",
+      "tier": "specific",
+      "global_category": "street_food",
+      "turkish_24_category": "tr_sokak",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Fast food restaurant",
+          "Snack bar",
+          "Food truck",
+          "Hawker stall",
+          "Street food",
+          "Hot dog restaurant",
+          "Takeout restaurant"
+        ],
+        "tr": [
+          "Fast food lokantası",
+          "Fast food restoranı",
+          "Atıştırmalık büfesi",
+          "Büfe",
+          "Yemek kamyonu",
+          "Sokak yemeği"
+        ],
+        "es": [
+          "Restaurante de comida rápida",
+          "Puesto de comida callejera",
+          "Camión de comida",
+          "Bar de tapas rápidas"
+        ],
+        "pt": [
+          "Restaurante de fast food",
+          "Lanchonete",
+          "Food truck",
+          "Comida de rua"
+        ],
+        "fr": [
+          "Restauration rapide",
+          "Fast-food",
+          "Snack",
+          "Food truck"
+        ],
+        "de": [
+          "Fast-Food-Restaurant",
+          "Imbiss",
+          "Imbissbude",
+          "Foodtruck"
+        ],
+        "it": [
+          "Fast food",
+          "Ristorante fast food",
+          "Tavola veloce",
+          "Street food"
+        ],
+        "ru": [
+          "Ресторан быстрого питания",
+          "Фастфуд",
+          "Закусочная",
+          "Фудтрак"
+        ],
+        "ar": [
+          "مطعم وجبات سريعة",
+          "عربة طعام",
+          "وجبات خفيفة"
+        ],
+        "hi": [
+          "फास्ट फूड रेस्तरां",
+          "स्नैक बार",
+          "स्ट्रीट फूड"
+        ],
+        "id": [
+          "Restoran cepat saji",
+          "Kedai makanan ringan",
+          "Jajanan kaki lima"
+        ],
+        "ja": [
+          "ファストフード店",
+          "軽食店",
+          "屋台",
+          "フードトラック"
+        ],
+        "ko": [
+          "패스트푸드점",
+          "분식점",
+          "푸드트럭",
+          "스낵바"
+        ],
+        "zh-Hans": [
+          "快餐店",
+          "小吃店",
+          "餐车",
+          "大排档"
+        ],
+        "sw": [
+          "Mkahawa wa chakula cha haraka",
+          "Kibanda cha chakula"
+        ]
+      }
+    },
+    {
+      "id": "food_court",
+      "tier": "specific",
+      "global_category": "street_food",
+      "turkish_24_category": "tr_sokak",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Food court",
+          "Hawker center",
+          "Food hall"
+        ],
+        "tr": [
+          "Yeme İçme Bölümü",
+          "Yemek alanı",
+          "Yemek katı"
+        ],
+        "es": [
+          "Patio de comidas",
+          "Zona de comidas",
+          "Mercado gastronómico"
+        ],
+        "pt": [
+          "Praça de alimentação"
+        ],
+        "fr": [
+          "Aire de restauration",
+          "Halle alimentaire",
+          "Food court"
+        ],
+        "de": [
+          "Food-Court",
+          "Gastronomiebereich",
+          "Markthalle"
+        ],
+        "it": [
+          "Area ristorazione",
+          "Food court"
+        ],
+        "ru": [
+          "Фудкорт",
+          "Фуд-холл"
+        ],
+        "ar": [
+          "ردهة طعام",
+          "ساحة طعام"
+        ],
+        "hi": [
+          "फ़ूड कोर्ट",
+          "फूड कोर्ट"
+        ],
+        "id": [
+          "Pujasera",
+          "Food court"
+        ],
+        "ja": [
+          "フードコート",
+          "フードホール"
+        ],
+        "ko": [
+          "푸드코트",
+          "푸드홀"
+        ],
+        "zh-Hans": [
+          "美食广场",
+          "食阁"
+        ],
+        "sw": [
+          "Ukumbi wa chakula"
+        ]
+      }
+    },
+    {
+      "id": "breakfast_restaurant",
+      "tier": "specific",
+      "global_category": "breakfast_brunch",
+      "turkish_24_category": "tr_kahvalti",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Breakfast restaurant",
+          "Brunch restaurant",
+          "Pancake restaurant",
+          "Creperie"
+        ],
+        "tr": [
+          "Kahvaltı restoranı",
+          "Brunch restoranı",
+          "Kahvaltıcı",
+          "Kahvaltı salonu",
+          "Krepçi"
+        ],
+        "es": [
+          "Restaurante de desayunos",
+          "Restaurante de brunch",
+          "Crepería"
+        ],
+        "pt": [
+          "Restaurante de café da manhã",
+          "Restaurante de brunch",
+          "Creperia"
+        ],
+        "fr": [
+          "Restaurant de petit-déjeuner",
+          "Restaurant de brunch",
+          "Crêperie"
+        ],
+        "de": [
+          "Frühstücksrestaurant",
+          "Brunch-Restaurant",
+          "Crêperie",
+          "Pfannkuchenhaus"
+        ],
+        "it": [
+          "Ristorante per colazioni",
+          "Ristorante per brunch",
+          "Creperia"
+        ],
+        "ru": [
+          "Ресторан для завтраков",
+          "Бранч-ресторан",
+          "Блинная"
+        ],
+        "ar": [
+          "مطعم إفطار",
+          "مطعم فطور",
+          "مطعم برانش"
+        ],
+        "hi": [
+          "नाश्ता रेस्तरां",
+          "ब्रंच रेस्तरां"
+        ],
+        "id": [
+          "Restoran sarapan",
+          "Restoran brunch"
+        ],
+        "ja": [
+          "朝食レストラン",
+          "ブランチレストラン",
+          "パンケーキ店",
+          "クレープ店"
+        ],
+        "ko": [
+          "조식 레스토랑",
+          "브런치 카페",
+          "브런치 레스토랑",
+          "팬케이크 전문점"
+        ],
+        "zh-Hans": [
+          "早餐店",
+          "早午餐餐厅",
+          "煎饼店"
+        ],
+        "sw": [
+          "Mkahawa wa kifungua kinywa"
+        ]
+      }
+    },
+    {
+      "id": "bakery",
+      "tier": "specific",
+      "global_category": "bakery_pastry",
+      "turkish_24_category": "tr_firin",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Bakery",
+          "Artisan bakery",
+          "Boulangerie",
+          "Pastry shop",
+          "Pie shop",
+          "Pretzel store",
+          "Donut shop",
+          "Wholesale bakery"
+        ],
+        "tr": [
+          "Fırın",
+          "Ekmek fırını",
+          "Unlu mamuller",
+          "Hamur işi dükkanı",
+          "Donut dükkanı"
+        ],
+        "es": [
+          "Panadería",
+          "Pastelería artesanal",
+          "Horno de pan",
+          "Tienda de donuts"
+        ],
+        "pt": [
+          "Padaria",
+          "Panificadora",
+          "Pastelaria"
+        ],
+        "fr": [
+          "Boulangerie",
+          "Boulangerie artisanale",
+          "Viennoiserie"
+        ],
+        "de": [
+          "Bäckerei",
+          "Handwerksbäckerei",
+          "Backstube"
+        ],
+        "it": [
+          "Panificio",
+          "Forno",
+          "Panetteria"
+        ],
+        "ru": [
+          "Пекарня",
+          "Булочная",
+          "Хлебопекарня"
+        ],
+        "ar": [
+          "مخبز",
+          "فرن",
+          "مخبوزات"
+        ],
+        "hi": [
+          "बेकरी",
+          "पाव रोटी की दुकान"
+        ],
+        "id": [
+          "Toko roti",
+          "Bakers"
+        ],
+        "ja": [
+          "ベーカリー",
+          "パン屋"
+        ],
+        "ko": [
+          "베이커리",
+          "빵집",
+          "제과점"
+        ],
+        "zh-Hans": [
+          "面包店",
+          "烘焙店",
+          "糕点铺"
+        ],
+        "sw": [
+          "Duka la mikate",
+          "Tanuri la mikate"
+        ]
+      }
+    },
+    {
+      "id": "dessert_shop",
+      "tier": "specific",
+      "global_category": "desserts_sweets",
+      "turkish_24_category": "tr_tatli",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Dessert shop",
+          "Dessert restaurant",
+          "Patisserie",
+          "Cake shop",
+          "Chocolate shop",
+          "Candy store",
+          "Sweet shop",
+          "Confectionery",
+          "Cupcake shop",
+          "Japanese sweets restaurant"
+        ],
+        "tr": [
+          "Tatlı Dükkanı",
+          "Tatlı restoranı",
+          "Tatlıcı",
+          "Kek dükkanı",
+          "Pastane",
+          "Baklavacı",
+          "Çikolata dükkanı",
+          "Şekerleme dükkanı",
+          "Pasta dükkanı"
+        ],
+        "es": [
+          "Tienda de postres",
+          "Restaurante de postres",
+          "Pastelería",
+          "Repostería",
+          "Chocolatería",
+          "Confitería",
+          "Churrería"
+        ],
+        "pt": [
+          "Doceria",
+          "Confeitaria",
+          "Loja de sobremesas",
+          "Loja de bolos",
+          "Chocolateria"
+        ],
+        "fr": [
+          "Pâtisserie",
+          "Salon de desserts",
+          "Chocolatier",
+          "Confiserie",
+          "Magasin de gâteaux"
+        ],
+        "de": [
+          "Konditorei",
+          "Dessertrestaurant",
+          "Süßwarengeschäft",
+          "Tortenladen",
+          "Chocolaterie"
+        ],
+        "it": [
+          "Pasticceria",
+          "Negozio di dolci",
+          "Cioccolateria",
+          "Dolceria"
+        ],
+        "ru": [
+          "Кондитерская",
+          "Магазин десертов",
+          "Ресторан десертов",
+          "Шоколадница"
+        ],
+        "ar": [
+          "متجر حلويات",
+          "محل حلويات",
+          "مطعم حلويات",
+          "محل كيك",
+          "محل شوكولاتة"
+        ],
+        "hi": [
+          "मिठाई की दुकान",
+          "डेज़र्ट शॉप",
+          "केक की दुकान"
+        ],
+        "id": [
+          "Toko makanan penutup",
+          "Toko kue",
+          "Toko cokelat",
+          "Toko manisan"
+        ],
+        "ja": [
+          "スイーツショップ",
+          "ケーキ店",
+          "パティスリー",
+          "和菓子屋",
+          "菓子店",
+          "チョコレート専門店"
+        ],
+        "ko": [
+          "디저트 전문점",
+          "케이크 전문점",
+          "양과자점",
+          "초콜릿 전문점"
+        ],
+        "zh-Hans": [
+          "甜品店",
+          "蛋糕店",
+          "糖果店",
+          "巧克力店",
+          "糕点店"
+        ],
+        "sw": [
+          "Duka la peremende",
+          "Duka la keki",
+          "Duka la vitamu"
+        ]
+      }
+    },
+    {
+      "id": "ice_cream_shop",
+      "tier": "specific",
+      "global_category": "ice_cream_gelato",
+      "turkish_24_category": "tr_dondurma",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Ice cream shop",
+          "Gelateria",
+          "Frozen yogurt shop"
+        ],
+        "tr": [
+          "Dondurmacı",
+          "Dondurma dükkanı",
+          "Gelato dükkanı"
+        ],
+        "es": [
+          "Heladería",
+          "Tienda de yogur helado"
+        ],
+        "pt": [
+          "Sorveteria",
+          "Gelateria"
+        ],
+        "fr": [
+          "Glacier",
+          "Marchand de glaces"
+        ],
+        "de": [
+          "Eisdiele",
+          "Eiscafé",
+          "Gelateria"
+        ],
+        "it": [
+          "Gelateria",
+          "Yogurteria"
+        ],
+        "ru": [
+          "Кафе-мороженое",
+          "Магазин мороженого"
+        ],
+        "ar": [
+          "محل آيس كريم",
+          "محل بوظة",
+          "محل جيلاتو"
+        ],
+        "hi": [
+          "आइसक्रीम की दुकान"
+        ],
+        "id": [
+          "Toko es krim",
+          "Kedai gelato"
+        ],
+        "ja": [
+          "アイスクリーム店",
+          "ジェラート店"
+        ],
+        "ko": [
+          "아이스크림 가게",
+          "젤라또 전문점"
+        ],
+        "zh-Hans": [
+          "冰淇淋店",
+          "雪糕店",
+          "意式冰淇淋店"
+        ],
+        "sw": [
+          "Duka la aiskrimu"
+        ]
+      }
+    },
+    {
+      "id": "coffee_shop",
+      "tier": "specific",
+      "global_category": "coffee_tea",
+      "turkish_24_category": "tr_kahve",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Coffee shop",
+          "Cafe",
+          "Coffee roasters",
+          "Espresso bar",
+          "Tea house",
+          "Tea store",
+          "Bubble tea store",
+          "Coffee stand"
+        ],
+        "tr": [
+          "Kahve dükkanı",
+          "Kafe",
+          "Kahve kavurma tesisi",
+          "Espresso bar",
+          "Çay evi",
+          "Çay bahçesi",
+          "Kahvehane",
+          "Bubble tea dükkanı"
+        ],
+        "es": [
+          "Cafetería",
+          "Tienda de café",
+          "Tostador de café",
+          "Casa de té",
+          "Tetería"
+        ],
+        "pt": [
+          "Cafeteria",
+          "Café",
+          "Casa de chá"
+        ],
+        "fr": [
+          "Café",
+          "Salon de thé",
+          "Torréfacteur",
+          "Coffee shop"
+        ],
+        "de": [
+          "Café",
+          "Coffeeshop",
+          "Kaffeerösterei",
+          "Teehaus",
+          "Teeladen"
+        ],
+        "it": [
+          "Caffetteria",
+          "Bar caffè",
+          "Torrefazione",
+          "Sala da tè"
+        ],
+        "ru": [
+          "Кофейня",
+          "Кафе",
+          "Чайная"
+        ],
+        "ar": [
+          "مقهى",
+          "كافيه",
+          "محمصة قهوة",
+          "محل شاي"
+        ],
+        "hi": [
+          "कॉफी शॉप",
+          "कैफ़े",
+          "चाय की दुकान",
+          "टी हाउस"
+        ],
+        "id": [
+          "Kedai kopi",
+          "Kafe",
+          "Kedai teh"
+        ],
+        "ja": [
+          "コーヒーショップ",
+          "カフェ",
+          "喫茶店",
+          "紅茶専門店",
+          "日本茶専門店",
+          "タピオカ専門店"
+        ],
+        "ko": [
+          "커피숍",
+          "카페",
+          "커피 로스터리",
+          "찻집",
+          "버블티 전문점"
+        ],
+        "zh-Hans": [
+          "咖啡店",
+          "咖啡馆",
+          "茶馆",
+          "奶茶店"
+        ],
+        "sw": [
+          "Duka la kahawa",
+          "Kafe",
+          "Nyumba ya chai"
+        ]
+      }
+    },
+    {
+      "id": "bar_nightlife",
+      "tier": "specific",
+      "global_category": "bars_nightlife",
+      "turkish_24_category": "tr_bar",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Bar",
+          "Cocktail bar",
+          "Wine bar",
+          "Pub",
+          "Gastropub",
+          "Irish pub",
+          "Brewpub",
+          "Brewery",
+          "Beer garden",
+          "Beer hall",
+          "Night club",
+          "Lounge",
+          "Sports bar",
+          "Speakeasy",
+          "Taproom",
+          "Winery"
+        ],
+        "tr": [
+          "Bar",
+          "Kokteyl barı",
+          "Şarap barı",
+          "Pub",
+          "Birahane",
+          "Bira fabrikası",
+          "Bira bahçesi",
+          "Gece kulübü",
+          "Lounge",
+          "Spor barı",
+          "Şarap evi"
+        ],
+        "es": [
+          "Bar",
+          "Coctelería",
+          "Bar de vinos",
+          "Pub",
+          "Cervecería",
+          "Discoteca",
+          "Club nocturno"
+        ],
+        "pt": [
+          "Bar",
+          "Bar de coquetéis",
+          "Bar de vinhos",
+          "Pub",
+          "Cervejaria",
+          "Casa noturna",
+          "Boteco"
+        ],
+        "fr": [
+          "Bar",
+          "Bar à cocktails",
+          "Bar à vin",
+          "Pub",
+          "Brasserie artisanale",
+          "Boîte de nuit",
+          "Discothèque"
+        ],
+        "de": [
+          "Bar",
+          "Cocktailbar",
+          "Weinbar",
+          "Kneipe",
+          "Pub",
+          "Brauerei",
+          "Biergarten",
+          "Nachtclub"
+        ],
+        "it": [
+          "Bar",
+          "Cocktail bar",
+          "Enoteca",
+          "Wine bar",
+          "Pub",
+          "Birreria",
+          "Discoteca"
+        ],
+        "ru": [
+          "Бар",
+          "Коктейль-бар",
+          "Винный бар",
+          "Паб",
+          "Пивоварня",
+          "Ночной клуб"
+        ],
+        "ar": [
+          "حانة",
+          "بار",
+          "بار كوكتيل",
+          "ملهى ليلي"
+        ],
+        "hi": [
+          "बार",
+          "कॉकटेल बार",
+          "पब",
+          "ब्रुअरी",
+          "नाइट क्लब"
+        ],
+        "id": [
+          "Bar",
+          "Bar koktail",
+          "Pub",
+          "Klub malam",
+          "Tempat pembuatan bir"
+        ],
+        "ja": [
+          "バー",
+          "カクテルバー",
+          "ワインバー",
+          "パブ",
+          "ビアガーデン",
+          "ブルワリー",
+          "ナイトクラブ"
+        ],
+        "ko": [
+          "바",
+          "칵테일 바",
+          "와인 바",
+          "펍",
+          "호프집",
+          "양조장",
+          "나이트클럽"
+        ],
+        "zh-Hans": [
+          "酒吧",
+          "鸡尾酒吧",
+          "葡萄酒吧",
+          "精酿啤酒馆",
+          "夜店"
+        ],
+        "sw": [
+          "Baa",
+          "Klabu ya usiku"
+        ]
+      }
+    },
+    {
+      "id": "market_grocery",
+      "tier": "specific",
+      "global_category": "markets_deli",
+      "turkish_24_category": "tr_sarkuteri",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Market",
+          "Food market",
+          "Farmers' market",
+          "Grocery store",
+          "Supermarket",
+          "Gourmet grocery store",
+          "Delicatessen",
+          "Deli",
+          "Spice store",
+          "Wine store",
+          "Produce market",
+          "Greengrocer"
+        ],
+        "tr": [
+          "Pazar",
+          "Gıda pazarı",
+          "Semt pazarı",
+          "Çiftçi pazarı",
+          "Market",
+          "Süpermarket",
+          "Gurme market",
+          "Şarküteri",
+          "Baharatçı",
+          "Aktar",
+          "Manav",
+          "Kuruyemişçi",
+          "Şarap mağazası"
+        ],
+        "es": [
+          "Mercado",
+          "Mercado de alimentos",
+          "Supermercado",
+          "Tienda de alimentación",
+          "Charcutería",
+          "Mercado agrícola",
+          "Verdulería"
+        ],
+        "pt": [
+          "Mercado",
+          "Supermercado",
+          "Mercearia",
+          "Empório",
+          "Feira livre",
+          "Hortifrúti"
+        ],
+        "fr": [
+          "Marché",
+          "Marché alimentaire",
+          "Supermarché",
+          "Épicerie",
+          "Épicerie fine",
+          "Traiteur",
+          "Primeur"
+        ],
+        "de": [
+          "Markt",
+          "Wochenmarkt",
+          "Supermarkt",
+          "Lebensmittelgeschäft",
+          "Feinkostgeschäft",
+          "Delikatessengeschäft"
+        ],
+        "it": [
+          "Mercato",
+          "Mercato alimentare",
+          "Supermercato",
+          "Negozio di alimentari",
+          "Gastronomia",
+          "Salumeria"
+        ],
+        "ru": [
+          "Рынок",
+          "Продуктовый рынок",
+          "Супермаркет",
+          "Продуктовый магазин",
+          "Гастроном"
+        ],
+        "ar": [
+          "سوق",
+          "سوق طعام",
+          "سوبر ماركت",
+          "بقالة",
+          "متجر أغذية"
+        ],
+        "hi": [
+          "बाज़ार",
+          "सब्ज़ी मंडी",
+          "किराना दुकान",
+          "सुपरमार्केट"
+        ],
+        "id": [
+          "Pasar",
+          "Pasar tradisional",
+          "Supermarket",
+          "Toko kelontong",
+          "Toko bahan makanan"
+        ],
+        "ja": [
+          "市場",
+          "スーパーマーケット",
+          "食料品店",
+          "デリカテッセン",
+          "八百屋"
+        ],
+        "ko": [
+          "시장",
+          "재래시장",
+          "슈퍼마켓",
+          "식료품점",
+          "델리카트슨"
+        ],
+        "zh-Hans": [
+          "市场",
+          "农贸市场",
+          "菜市场",
+          "超市",
+          "食品店",
+          "熟食店"
+        ],
+        "sw": [
+          "Soko",
+          "Duka la vyakula",
+          "Supamaketi"
+        ]
+      }
+    },
+    {
+      "id": "dairy_cheese_store",
+      "tier": "specific",
+      "global_category": "markets_deli",
+      "turkish_24_category": "tr_sarkuteri",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Dairy store",
+          "Cheese shop",
+          "Butcher shop",
+          "Fish market",
+          "Seafood market"
+        ],
+        "tr": [
+          "Süt Ürünleri Satış Mağazası",
+          "Süt ürünleri mağazası",
+          "Mandıra",
+          "Peynirci",
+          "Peynir dükkanı",
+          "Kasap",
+          "Balık pazarı"
+        ],
+        "es": [
+          "Tienda de lácteos",
+          "Quesería",
+          "Carnicería",
+          "Pescadería"
+        ],
+        "pt": [
+          "Laticínio",
+          "Queijaria",
+          "Açougue",
+          "Peixaria"
+        ],
+        "fr": [
+          "Crèmerie",
+          "Fromagerie",
+          "Boucherie",
+          "Poissonnerie"
+        ],
+        "de": [
+          "Milchladen",
+          "Käseladen",
+          "Metzgerei",
+          "Fleischerei",
+          "Fischmarkt"
+        ],
+        "it": [
+          "Latteria",
+          "Caseificio",
+          "Negozio di formaggi",
+          "Macelleria",
+          "Pescheria"
+        ],
+        "ru": [
+          "Молочный магазин",
+          "Сырная лавка",
+          "Мясная лавка",
+          "Рыбный рынок"
+        ],
+        "ar": [
+          "متجر ألبان",
+          "محل أجبان",
+          "ملحمة",
+          "سوق سمك"
+        ],
+        "hi": [
+          "डेयरी की दुकान",
+          "पनीर की दुकान",
+          "मछली बाजार"
+        ],
+        "id": [
+          "Toko produk susu",
+          "Toko keju",
+          "Toko daging",
+          "Pasar ikan"
+        ],
+        "ja": [
+          "乳製品店",
+          "チーズ専門店",
+          "精肉店",
+          "鮮魚店",
+          "魚市場"
+        ],
+        "ko": [
+          "유제품 판매점",
+          "치즈 전문점",
+          "정육점",
+          "수산시장"
+        ],
+        "zh-Hans": [
+          "乳制品店",
+          "奶酪店",
+          "肉铺",
+          "海鲜市场"
+        ],
+        "sw": [
+          "Duka la maziwa",
+          "Duka la jibini",
+          "Bucha",
+          "Soko la samaki"
+        ]
+      }
+    },
+    {
+      "id": "natural_food_store",
+      "tier": "specific",
+      "global_category": "markets_deli",
+      "turkish_24_category": "tr_sarkuteri",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Natural goods store",
+          "Health food store",
+          "Organic food store",
+          "Organic shop"
+        ],
+        "tr": [
+          "Doğal Gıda Satış Yeri",
+          "Doğal ürün mağazası",
+          "Organik gıda mağazası",
+          "Sağlıklı gıda mağazası"
+        ],
+        "es": [
+          "Tienda de productos naturales",
+          "Tienda de alimentos orgánicos",
+          "Herbolario"
+        ],
+        "pt": [
+          "Loja de produtos naturais",
+          "Loja de alimentos orgânicos"
+        ],
+        "fr": [
+          "Magasin bio",
+          "Magasin d'alimentation naturelle",
+          "Magasin de produits naturels"
+        ],
+        "de": [
+          "Bioladen",
+          "Reformhaus",
+          "Naturkostladen"
+        ],
+        "it": [
+          "Negozio di prodotti naturali",
+          "Negozio di alimenti biologici",
+          "Erboristeria"
+        ],
+        "ru": [
+          "Магазин натуральных продуктов",
+          "Магазин здорового питания",
+          "Экомаркет"
+        ],
+        "ar": [
+          "متجر أغذية طبيعية",
+          "متجر أغذية عضوية",
+          "متجر أطعمة صحية"
+        ],
+        "hi": [
+          "प्राकृतिक खाद्य भंडार",
+          "ऑर्गेनिक फूड स्टोर"
+        ],
+        "id": [
+          "Toko makanan alami",
+          "Toko makanan organik",
+          "Toko makanan sehat"
+        ],
+        "ja": [
+          "自然食品店",
+          "オーガニック食品店"
+        ],
+        "ko": [
+          "유기농 식품점",
+          "건강식품점",
+          "자연식품점"
+        ],
+        "zh-Hans": [
+          "天然食品店",
+          "有机食品店",
+          "健康食品店"
+        ],
+        "sw": [
+          "Duka la vyakula asilia",
+          "Duka la vyakula vya afya"
+        ]
+      }
+    },
+    {
+      "id": "sights_landmarks",
+      "tier": "specific",
+      "global_category": "sights_landmarks",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Tourist attraction",
+          "Historical landmark",
+          "Historical place",
+          "Monument",
+          "Castle",
+          "Palace",
+          "Fortress",
+          "Cathedral",
+          "Mosque",
+          "Church",
+          "Temple",
+          "Shrine",
+          "Synagogue",
+          "Scenic spot",
+          "Observation deck",
+          "Archaeological site",
+          "Lighthouse",
+          "Tower",
+          "Plaza"
+        ],
+        "tr": [
+          "Turistik yer",
+          "Tarihi yer",
+          "Tarihi mekan",
+          "Anıt",
+          "Kale",
+          "Saray",
+          "Katedral",
+          "Cami",
+          "Kilise",
+          "Tapınak",
+          "Sinagog",
+          "Seyir noktası",
+          "Gözlem güvertesi",
+          "Ören yeri",
+          "Deniz feneri",
+          "Kule",
+          "Meydan"
+        ],
+        "es": [
+          "Atracción turística",
+          "Monumento histórico",
+          "Lugar histórico",
+          "Castillo",
+          "Palacio",
+          "Catedral",
+          "Mezquita",
+          "Iglesia",
+          "Templo",
+          "Mirador",
+          "Sitio arqueológico"
+        ],
+        "pt": [
+          "Atração turística",
+          "Marco histórico",
+          "Monumento",
+          "Castelo",
+          "Palácio",
+          "Catedral",
+          "Mesquita",
+          "Igreja",
+          "Templo",
+          "Mirante"
+        ],
+        "fr": [
+          "Attraction touristique",
+          "Monument historique",
+          "Site historique",
+          "Château",
+          "Palais",
+          "Cathédrale",
+          "Mosquée",
+          "Église",
+          "Temple",
+          "Point de vue"
+        ],
+        "de": [
+          "Sehenswürdigkeit",
+          "Historisches Wahrzeichen",
+          "Denkmal",
+          "Schloss",
+          "Burg",
+          "Palast",
+          "Kathedrale",
+          "Moschee",
+          "Kirche",
+          "Tempel",
+          "Aussichtspunkt"
+        ],
+        "it": [
+          "Attrazione turistica",
+          "Luogo di interesse storico",
+          "Monumento",
+          "Castello",
+          "Palazzo",
+          "Cattedrale",
+          "Moschea",
+          "Chiesa",
+          "Tempio",
+          "Punto panoramico"
+        ],
+        "ru": [
+          "Достопримечательность",
+          "Исторический памятник",
+          "Замок",
+          "Дворец",
+          "Собор",
+          "Мечеть",
+          "Церковь",
+          "Храм",
+          "Смотровая площадка"
+        ],
+        "ar": [
+          "معلم سياحي",
+          "معلم تاريخي",
+          "نصب تذكاري",
+          "قلعة",
+          "قصر",
+          "كاتدرائية",
+          "مسجد",
+          "كنيسة",
+          "معبد",
+          "منصة مراقبة"
+        ],
+        "hi": [
+          "पर्यटन स्थल",
+          "ऐतिहासिक स्थल",
+          "स्मारक",
+          "किला",
+          "महल",
+          "मंदिर",
+          "मस्जिद",
+          "चर्च"
+        ],
+        "id": [
+          "Objek wisata",
+          "Tempat bersejarah",
+          "Monumen",
+          "Istana",
+          "Masjid",
+          "Gereja",
+          "Kuil",
+          "Pura",
+          "Candi"
+        ],
+        "ja": [
+          "観光名所",
+          "史跡",
+          "城",
+          "宮殿",
+          "大聖堂",
+          "モスク",
+          "教会",
+          "寺院",
+          "神社",
+          "展望台"
+        ],
+        "ko": [
+          "관광 명소",
+          "역사적 명소",
+          "기념물",
+          "성",
+          "궁전",
+          "성당",
+          "모스크",
+          "교회",
+          "사찰",
+          "전망대"
+        ],
+        "zh-Hans": [
+          "旅游景点",
+          "历史地标",
+          "纪念碑",
+          "城堡",
+          "宫殿",
+          "大教堂",
+          "清真寺",
+          "教堂",
+          "寺庙",
+          "观景台"
+        ],
+        "sw": [
+          "Kivutio cha utalii",
+          "Alama ya kihistoria",
+          "Ngome",
+          "Msikiti",
+          "Kanisa",
+          "Hekalu"
+        ]
+      }
+    },
+    {
+      "id": "museums_culture",
+      "tier": "specific",
+      "global_category": "museums_culture",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Museum",
+          "Art museum",
+          "History museum",
+          "Science museum",
+          "Art gallery",
+          "Cultural center",
+          "Performing arts theater",
+          "Concert hall",
+          "Opera house",
+          "Library",
+          "Movie theater",
+          "Cinema"
+        ],
+        "tr": [
+          "Müze",
+          "Sanat müzesi",
+          "Tarih müzesi",
+          "Bilim müzesi",
+          "Sanat galerisi",
+          "Kültür merkezi",
+          "Tiyatro",
+          "Konser salonu",
+          "Opera binası",
+          "Kütüphane",
+          "Sinema"
+        ],
+        "es": [
+          "Museo",
+          "Museo de arte",
+          "Museo de historia",
+          "Galería de arte",
+          "Centro cultural",
+          "Teatro",
+          "Sala de conciertos",
+          "Biblioteca",
+          "Cine"
+        ],
+        "pt": [
+          "Museu",
+          "Museu de arte",
+          "Museu de história",
+          "Galeria de arte",
+          "Centro cultural",
+          "Teatro",
+          "Casa de shows",
+          "Biblioteca",
+          "Cinema"
+        ],
+        "fr": [
+          "Musée",
+          "Musée d'art",
+          "Musée d'histoire",
+          "Galerie d'art",
+          "Centre culturel",
+          "Théâtre",
+          "Salle de concert",
+          "Opéra",
+          "Bibliothèque",
+          "Cinéma"
+        ],
+        "de": [
+          "Museum",
+          "Kunstmuseum",
+          "Geschichtsmuseum",
+          "Kunstgalerie",
+          "Kulturzentrum",
+          "Theater",
+          "Konzertsaal",
+          "Opernhaus",
+          "Bibliothek",
+          "Kino"
+        ],
+        "it": [
+          "Museo",
+          "Museo d'arte",
+          "Museo di storia",
+          "Galleria d'arte",
+          "Centro culturale",
+          "Teatro",
+          "Sala da concerto",
+          "Biblioteca",
+          "Cinema"
+        ],
+        "ru": [
+          "Музей",
+          "Художественный музей",
+          "Исторический музей",
+          "Художественная галерея",
+          "Культурный центр",
+          "Театр",
+          "Концертный зал",
+          "Библиотека",
+          "Кинотеатр"
+        ],
+        "ar": [
+          "متحف",
+          "متحف فني",
+          "معرض فني",
+          "مركز ثقافي",
+          "مسرح",
+          "دار أوبرا",
+          "مكتبة",
+          "سينما"
+        ],
+        "hi": [
+          "संग्रहालय",
+          "कला संग्रहालय",
+          "आर्ट गैलरी",
+          "सांस्कृतिक केंद्र",
+          "थिएटर",
+          "पुस्तकालय",
+          "सिनेमाघर"
+        ],
+        "id": [
+          "Museum",
+          "Museum seni",
+          "Galeri seni",
+          "Pusat kebudayaan",
+          "Teater",
+          "Perpustakaan",
+          "Bioskop"
+        ],
+        "ja": [
+          "博物館",
+          "美術館",
+          "歴史博物館",
+          "アートギャラリー",
+          "文化センター",
+          "劇場",
+          "コンサートホール",
+          "図書館",
+          "映画館"
+        ],
+        "ko": [
+          "박물관",
+          "미술관",
+          "역사 박물관",
+          "아트 갤러리",
+          "문화센터",
+          "극장",
+          "콘서트홀",
+          "도서관",
+          "영화관"
+        ],
+        "zh-Hans": [
+          "博物馆",
+          "美术馆",
+          "历史博物馆",
+          "艺术画廊",
+          "文化中心",
+          "剧院",
+          "音乐厅",
+          "图书馆",
+          "电影院"
+        ],
+        "sw": [
+          "Makumbusho",
+          "Jumba la sanaa",
+          "Ukumbi wa maonyesho",
+          "Maktaba",
+          "Sinema"
+        ]
+      }
+    },
+    {
+      "id": "nature_beaches",
+      "tier": "specific",
+      "global_category": "nature_beaches",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Park",
+          "National park",
+          "State park",
+          "Beach",
+          "Nature preserve",
+          "Botanical garden",
+          "Garden",
+          "Hiking area",
+          "Mountain peak",
+          "Waterfall",
+          "Lake",
+          "Campground",
+          "Zoo",
+          "Aquarium"
+        ],
+        "tr": [
+          "Park",
+          "Milli park",
+          "Plaj",
+          "Doğa koruma alanı",
+          "Botanik bahçesi",
+          "Bahçe",
+          "Yürüyüş alanı",
+          "Şelale",
+          "Göl",
+          "Kamp alanı",
+          "Hayvanat bahçesi",
+          "Akvaryum"
+        ],
+        "es": [
+          "Parque",
+          "Parque nacional",
+          "Playa",
+          "Reserva natural",
+          "Jardín botánico",
+          "Zona de senderismo",
+          "Cascada",
+          "Camping",
+          "Zoológico",
+          "Acuario"
+        ],
+        "pt": [
+          "Parque",
+          "Parque nacional",
+          "Praia",
+          "Reserva natural",
+          "Jardim botânico",
+          "Cachoeira",
+          "Camping",
+          "Zoológico",
+          "Aquário"
+        ],
+        "fr": [
+          "Parc",
+          "Parc national",
+          "Plage",
+          "Réserve naturelle",
+          "Jardin botanique",
+          "Jardin",
+          "Zone de randonnée",
+          "Cascade",
+          "Camping",
+          "Zoo",
+          "Aquarium"
+        ],
+        "de": [
+          "Park",
+          "Nationalpark",
+          "Strand",
+          "Naturschutzgebiet",
+          "Botanischer Garten",
+          "Wandergebiet",
+          "Wasserfall",
+          "Campingplatz",
+          "Zoo",
+          "Aquarium"
+        ],
+        "it": [
+          "Parco",
+          "Parco nazionale",
+          "Spiaggia",
+          "Riserva naturale",
+          "Giardino botanico",
+          "Area escursionistica",
+          "Cascata",
+          "Campeggio",
+          "Zoo",
+          "Acquario"
+        ],
+        "ru": [
+          "Парк",
+          "Национальный парк",
+          "Пляж",
+          "Заповедник",
+          "Ботанический сад",
+          "Водопад",
+          "Кемпинг",
+          "Зоопарк",
+          "Океанариум"
+        ],
+        "ar": [
+          "حديقة",
+          "منتزه وطني",
+          "شاطئ",
+          "محمية طبيعية",
+          "حديقة نباتية",
+          "شلال",
+          "حديقة حيوان"
+        ],
+        "hi": [
+          "पार्क",
+          "राष्ट्रीय उद्यान",
+          "समुद्र तट",
+          "वनस्पति उद्यान",
+          "झरना",
+          "चिड़ियाघर"
+        ],
+        "id": [
+          "Taman",
+          "Taman nasional",
+          "Pantai",
+          "Cagar alam",
+          "Kebun raya",
+          "Air terjun",
+          "Kebun binatang"
+        ],
+        "ja": [
+          "公園",
+          "国立公園",
+          "ビーチ",
+          "自然保護区",
+          "植物園",
+          "庭園",
+          "ハイキングエリア",
+          "滝",
+          "キャンプ場",
+          "動物園",
+          "水族館"
+        ],
+        "ko": [
+          "공원",
+          "국립공원",
+          "해변",
+          "자연보호구역",
+          "식물원",
+          "등산로",
+          "폭포",
+          "캠핑장",
+          "동물원",
+          "수족관"
+        ],
+        "zh-Hans": [
+          "公园",
+          "国家公园",
+          "海滩",
+          "自然保护区",
+          "植物园",
+          "徒步区",
+          "瀑布",
+          "露营地",
+          "动物园",
+          "水族馆"
+        ],
+        "sw": [
+          "Bustani",
+          "Hifadhi ya taifa",
+          "Ufukwe",
+          "Bustani ya mimea",
+          "Maporomoko ya maji"
+        ]
+      }
+    },
+    {
+      "id": "hotels_stays",
+      "tier": "specific",
+      "global_category": "hotels_stays",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Hotel",
+          "Boutique hotel",
+          "Resort hotel",
+          "Hostel",
+          "Bed & breakfast",
+          "Guest house",
+          "Motel",
+          "Inn",
+          "Lodge",
+          "Ryokan",
+          "Villa",
+          "Vacation home rental"
+        ],
+        "tr": [
+          "Otel",
+          "Butik otel",
+          "Tatil köyü",
+          "Hostel",
+          "Pansiyon",
+          "Konukevi",
+          "Motel",
+          "Apart otel",
+          "Villa"
+        ],
+        "es": [
+          "Hotel",
+          "Hotel boutique",
+          "Resort",
+          "Albergue",
+          "Hostal",
+          "Casa de huéspedes",
+          "Posada"
+        ],
+        "pt": [
+          "Hotel",
+          "Hotel boutique",
+          "Resort",
+          "Hostel",
+          "Pousada",
+          "Casa de hóspedes"
+        ],
+        "fr": [
+          "Hôtel",
+          "Hôtel-boutique",
+          "Complexe hôtelier",
+          "Auberge de jeunesse",
+          "Chambre d'hôtes",
+          "Maison d'hôtes"
+        ],
+        "de": [
+          "Hotel",
+          "Boutique-Hotel",
+          "Resort-Hotel",
+          "Hostel",
+          "Pension",
+          "Gästehaus",
+          "Gasthof"
+        ],
+        "it": [
+          "Hotel",
+          "Albergo",
+          "Boutique hotel",
+          "Resort",
+          "Ostello",
+          "Bed & breakfast",
+          "Affittacamere",
+          "Agriturismo"
+        ],
+        "ru": [
+          "Отель",
+          "Гостиница",
+          "Бутик-отель",
+          "Курортный отель",
+          "Хостел",
+          "Гостевой дом"
+        ],
+        "ar": [
+          "فندق",
+          "فندق بوتيك",
+          "منتجع",
+          "نزل",
+          "بيت ضيافة"
+        ],
+        "hi": [
+          "होटल",
+          "रिसॉर्ट",
+          "हॉस्टल",
+          "गेस्ट हाउस"
+        ],
+        "id": [
+          "Hotel",
+          "Hotel butik",
+          "Resor",
+          "Hostel",
+          "Penginapan",
+          "Wisma",
+          "Vila"
+        ],
+        "ja": [
+          "ホテル",
+          "リゾートホテル",
+          "ホステル",
+          "旅館",
+          "民宿",
+          "ゲストハウス"
+        ],
+        "ko": [
+          "호텔",
+          "부티크 호텔",
+          "리조트",
+          "호스텔",
+          "게스트하우스",
+          "펜션"
+        ],
+        "zh-Hans": [
+          "酒店",
+          "精品酒店",
+          "度假酒店",
+          "青年旅舍",
+          "民宿",
+          "旅馆"
+        ],
+        "sw": [
+          "Hoteli",
+          "Nyumba ya wageni",
+          "Hosteli",
+          "Kivutio cha mapumziko"
+        ]
+      }
+    },
+    {
+      "id": "shopping_retail",
+      "tier": "specific",
+      "global_category": "shopping",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Shopping mall",
+          "Department store",
+          "Clothing store",
+          "Boutique",
+          "Book store",
+          "Record store",
+          "Vintage clothing store",
+          "Antique store",
+          "Gift shop",
+          "Jewelry store",
+          "Souvenir store",
+          "Furniture store",
+          "Craft store",
+          "Shoe store",
+          "Electronics store",
+          "Home goods store"
+        ],
+        "tr": [
+          "Alışveriş merkezi",
+          "Giyim mağazası",
+          "Butik",
+          "Kitapçı",
+          "Kitabevi",
+          "Plak dükkanı",
+          "Antikacı",
+          "Hediyelik eşya dükkanı",
+          "Kuyumcu",
+          "Mobilya mağazası",
+          "Ayakkabı mağazası",
+          "Elektronik mağazası",
+          "Ev eşyaları mağazası"
+        ],
+        "es": [
+          "Centro comercial",
+          "Grandes almacenes",
+          "Tienda de ropa",
+          "Boutique",
+          "Librería",
+          "Tienda de discos",
+          "Tienda de antigüedades",
+          "Tienda de regalos",
+          "Joyería"
+        ],
+        "pt": [
+          "Shopping center",
+          "Loja de departamentos",
+          "Loja de roupas",
+          "Butique",
+          "Livraria",
+          "Loja de presentes",
+          "Joalheria",
+          "Antiquário"
+        ],
+        "fr": [
+          "Centre commercial",
+          "Grand magasin",
+          "Magasin de vêtements",
+          "Boutique",
+          "Librairie",
+          "Disquaire",
+          "Antiquaire",
+          "Boutique de cadeaux",
+          "Bijouterie"
+        ],
+        "de": [
+          "Einkaufszentrum",
+          "Kaufhaus",
+          "Bekleidungsgeschäft",
+          "Boutique",
+          "Buchhandlung",
+          "Plattenladen",
+          "Antiquitätengeschäft",
+          "Geschenkeladen",
+          "Juwelier"
+        ],
+        "it": [
+          "Centro commerciale",
+          "Grande magazzino",
+          "Negozio di abbigliamento",
+          "Boutique",
+          "Libreria",
+          "Negozio di dischi",
+          "Negozio di antiquariato",
+          "Negozio di articoli da regalo",
+          "Gioielleria"
+        ],
+        "ru": [
+          "Торговый центр",
+          "Универмаг",
+          "Магазин одежды",
+          "Бутик",
+          "Книжный магазин",
+          "Антикварный магазин",
+          "Магазин подарков",
+          "Ювелирный магазин"
+        ],
+        "ar": [
+          "مركز تسوق",
+          "متجر ملابس",
+          "بوتيك",
+          "مكتبة بيع كتب",
+          "متجر هدايا",
+          "متجر مجوهرات"
+        ],
+        "hi": [
+          "शॉपिंग मॉल",
+          "डिपार्टमेंट स्टोर",
+          "कपड़ों की दुकान",
+          "किताबों की दुकान",
+          "उपहार की दुकान"
+        ],
+        "id": [
+          "Pusat perbelanjaan",
+          "Mal",
+          "Toko pakaian",
+          "Butik",
+          "Toko buku",
+          "Toko oleh-oleh",
+          "Toko suvenir"
+        ],
+        "ja": [
+          "ショッピングモール",
+          "百貨店",
+          "衣料品店",
+          "ブティック",
+          "書店",
+          "レコード店",
+          "アンティークショップ",
+          "ギフトショップ",
+          "雑貨店"
+        ],
+        "ko": [
+          "쇼핑몰",
+          "백화점",
+          "의류 매장",
+          "부티크",
+          "서점",
+          "레코드 가게",
+          "골동품 가게",
+          "기념품 가게"
+        ],
+        "zh-Hans": [
+          "购物中心",
+          "商场",
+          "百货商店",
+          "服装店",
+          "精品店",
+          "书店",
+          "唱片店",
+          "古董店",
+          "礼品店"
+        ],
+        "sw": [
+          "Kituo cha ununuzi",
+          "Duka la nguo",
+          "Duka la vitabu",
+          "Duka la zawadi"
+        ]
+      }
+    },
+    {
+      "id": "florist",
+      "tier": "specific",
+      "global_category": "shopping",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Florist",
+          "Flower market",
+          "Flower designer"
+        ],
+        "tr": [
+          "Çiçekçi",
+          "Çiçek pazarı",
+          "Çiçek dükkanı"
+        ],
+        "es": [
+          "Floristería",
+          "Florería"
+        ],
+        "pt": [
+          "Floricultura"
+        ],
+        "fr": [
+          "Fleuriste",
+          "Marché aux fleurs"
+        ],
+        "de": [
+          "Blumenladen",
+          "Florist"
+        ],
+        "it": [
+          "Fiorista",
+          "Fioraio"
+        ],
+        "ru": [
+          "Цветочный магазин",
+          "Флорист"
+        ],
+        "ar": [
+          "محل زهور",
+          "بائع زهور"
+        ],
+        "hi": [
+          "फूलवाला",
+          "फूलों की दुकान"
+        ],
+        "id": [
+          "Toko bunga"
+        ],
+        "ja": [
+          "花屋",
+          "フラワーショップ"
+        ],
+        "ko": [
+          "꽃집",
+          "플라워샵"
+        ],
+        "zh-Hans": [
+          "花店",
+          "花卉市场"
+        ],
+        "sw": [
+          "Duka la maua"
+        ]
+      }
+    },
+    {
+      "id": "wellness_sport",
+      "tier": "specific",
+      "global_category": "wellness_sport",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Spa",
+          "Day spa",
+          "Thermal baths",
+          "Hot spring",
+          "Hammam",
+          "Sauna",
+          "Gym",
+          "Fitness center",
+          "Yoga studio",
+          "Pilates studio",
+          "Swimming pool",
+          "Stadium",
+          "Sports complex",
+          "Golf course",
+          "Ski resort",
+          "Barber shop",
+          "Hair salon",
+          "Beauty salon"
+        ],
+        "tr": [
+          "Spa",
+          "Hamam",
+          "Kaplıca",
+          "Sauna",
+          "Spor salonu",
+          "Fitness merkezi",
+          "Yoga stüdyosu",
+          "Pilates stüdyosu",
+          "Yüzme havuzu",
+          "Stadyum",
+          "Berber",
+          "Kuaför",
+          "Güzellik salonu"
+        ],
+        "es": [
+          "Spa",
+          "Baños termales",
+          "Sauna",
+          "Gimnasio",
+          "Estudio de yoga",
+          "Piscina",
+          "Estadio",
+          "Barbería",
+          "Peluquería",
+          "Salón de belleza"
+        ],
+        "pt": [
+          "Spa",
+          "Termas",
+          "Sauna",
+          "Academia",
+          "Estúdio de yoga",
+          "Piscina",
+          "Estádio",
+          "Barbearia",
+          "Salão de beleza"
+        ],
+        "fr": [
+          "Spa",
+          "Thermes",
+          "Hammam",
+          "Sauna",
+          "Salle de sport",
+          "Studio de yoga",
+          "Piscine",
+          "Stade",
+          "Barbier",
+          "Salon de coiffure",
+          "Institut de beauté"
+        ],
+        "de": [
+          "Spa",
+          "Therme",
+          "Thermalbad",
+          "Sauna",
+          "Fitnessstudio",
+          "Yogastudio",
+          "Schwimmbad",
+          "Stadion",
+          "Barbershop",
+          "Friseursalon",
+          "Schönheitssalon"
+        ],
+        "it": [
+          "Spa",
+          "Terme",
+          "Sauna",
+          "Palestra",
+          "Centro fitness",
+          "Studio di yoga",
+          "Piscina",
+          "Stadio",
+          "Barbiere",
+          "Parrucchiere",
+          "Centro estetico"
+        ],
+        "ru": [
+          "Спа-салон",
+          "Термальные источники",
+          "Баня",
+          "Сауна",
+          "Фитнес-центр",
+          "Тренажёрный зал",
+          "Студия йоги",
+          "Бассейн",
+          "Стадион",
+          "Барбершоп",
+          "Парикмахерская",
+          "Салон красоты"
+        ],
+        "ar": [
+          "منتجع صحي",
+          "سبا",
+          "حمام تركي",
+          "ساونا",
+          "صالة رياضية",
+          "نادي رياضي",
+          "ملعب",
+          "محل حلاقة",
+          "صالون تجميل"
+        ],
+        "hi": [
+          "स्पा",
+          "जिम",
+          "फिटनेस सेंटर",
+          "योग स्टूडियो",
+          "स्टेडियम",
+          "नाई की दुकान",
+          "ब्यूटी सैलून"
+        ],
+        "id": [
+          "Spa",
+          "Pemandian air panas",
+          "Sauna",
+          "Pusat kebugaran",
+          "Gym",
+          "Studio yoga",
+          "Stadion",
+          "Tukang cukur",
+          "Salon kecantikan"
+        ],
+        "ja": [
+          "スパ",
+          "温泉",
+          "銭湯",
+          "サウナ",
+          "ジム",
+          "フィットネスセンター",
+          "ヨガスタジオ",
+          "スタジアム",
+          "理髪店",
+          "美容院"
+        ],
+        "ko": [
+          "스파",
+          "온천",
+          "찜질방",
+          "사우나",
+          "헬스장",
+          "피트니스 센터",
+          "요가 스튜디오",
+          "경기장",
+          "이발소",
+          "미용실"
+        ],
+        "zh-Hans": [
+          "水疗中心",
+          "温泉",
+          "桑拿",
+          "健身房",
+          "瑜伽馆",
+          "游泳池",
+          "体育场",
+          "理发店",
+          "美容院"
+        ],
+        "sw": [
+          "Spa",
+          "Gym",
+          "Kituo cha mazoezi",
+          "Uwanja wa michezo",
+          "Kinyozi",
+          "Saluni"
+        ]
+      }
+    },
+    {
+      "id": "parking_lot",
+      "tier": "specific",
+      "global_category": "transport_practical",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Parking lot",
+          "Parking garage",
+          "Public parking space",
+          "Free parking lot",
+          "Valet parking service"
+        ],
+        "tr": [
+          "Otopark",
+          "Kapalı otopark",
+          "Ücretsiz otopark",
+          "Katlı otopark",
+          "Vale otopark"
+        ],
+        "es": [
+          "Aparcamiento",
+          "Estacionamiento",
+          "Garaje de estacionamiento"
+        ],
+        "pt": [
+          "Estacionamento",
+          "Garagem de estacionamento"
+        ],
+        "fr": [
+          "Parking",
+          "Parc de stationnement",
+          "Parking couvert"
+        ],
+        "de": [
+          "Parkplatz",
+          "Parkhaus",
+          "Tiefgarage"
+        ],
+        "it": [
+          "Parcheggio",
+          "Autorimessa",
+          "Parcheggio coperto"
+        ],
+        "ru": [
+          "Парковка",
+          "Автостоянка",
+          "Крытая парковка"
+        ],
+        "ar": [
+          "موقف سيارات",
+          "موقف سيارات مغطى"
+        ],
+        "hi": [
+          "पार्किंग स्थल",
+          "पार्किंग गैरेज"
+        ],
+        "id": [
+          "Tempat parkir",
+          "Gedung parkir"
+        ],
+        "ja": [
+          "駐車場",
+          "立体駐車場",
+          "コインパーキング"
+        ],
+        "ko": [
+          "주차장",
+          "공영주차장",
+          "주차 타워"
+        ],
+        "zh-Hans": [
+          "停车场",
+          "地下停车场",
+          "停车楼"
+        ],
+        "sw": [
+          "Maegesho ya magari"
+        ]
+      }
+    },
+    {
+      "id": "transport_practical",
+      "tier": "specific",
+      "global_category": "transport_practical",
+      "turkish_24_category": "tr_gezi",
+      "cuisine_id": null,
+      "names": {
+        "en": [
+          "Train station",
+          "Subway station",
+          "Transit station",
+          "Bus station",
+          "Airport",
+          "Ferry terminal",
+          "Port",
+          "Gas station",
+          "Electric vehicle charging station",
+          "Car rental agency",
+          "Embassy",
+          "Post office",
+          "Hospital",
+          "Pharmacy",
+          "Coworking space"
+        ],
+        "tr": [
+          "Tren istasyonu",
+          "Metro istasyonu",
+          "Toplu taşıma istasyonu",
+          "Otobüs terminali",
+          "Otogar",
+          "Havalimanı",
+          "Feribot terminali",
+          "İskele",
+          "Benzin istasyonu",
+          "Akaryakıt istasyonu",
+          "Araç kiralama",
+          "Büyükelçilik",
+          "Postane",
+          "Hastane",
+          "Eczane",
+          "Ortak çalışma alanı"
+        ],
+        "es": [
+          "Estación de tren",
+          "Estación de metro",
+          "Estación de autobuses",
+          "Aeropuerto",
+          "Terminal de ferris",
+          "Gasolinera",
+          "Embajada",
+          "Oficina de correos",
+          "Hospital",
+          "Farmacia"
+        ],
+        "pt": [
+          "Estação de trem",
+          "Estação de metrô",
+          "Rodoviária",
+          "Aeroporto",
+          "Terminal de balsas",
+          "Posto de gasolina",
+          "Embaixada",
+          "Correios",
+          "Hospital",
+          "Farmácia"
+        ],
+        "fr": [
+          "Gare",
+          "Station de métro",
+          "Gare routière",
+          "Aéroport",
+          "Terminal de ferry",
+          "Station-service",
+          "Ambassade",
+          "Bureau de poste",
+          "Hôpital",
+          "Pharmacie"
+        ],
+        "de": [
+          "Bahnhof",
+          "U-Bahn-Station",
+          "Busbahnhof",
+          "Flughafen",
+          "Fährterminal",
+          "Tankstelle",
+          "Botschaft",
+          "Postamt",
+          "Krankenhaus",
+          "Apotheke"
+        ],
+        "it": [
+          "Stazione ferroviaria",
+          "Stazione della metropolitana",
+          "Stazione degli autobus",
+          "Aeroporto",
+          "Terminal traghetti",
+          "Stazione di servizio",
+          "Ambasciata",
+          "Ufficio postale",
+          "Ospedale",
+          "Farmacia"
+        ],
+        "ru": [
+          "Железнодорожная станция",
+          "Вокзал",
+          "Станция метро",
+          "Автовокзал",
+          "Аэропорт",
+          "Паромный терминал",
+          "АЗС",
+          "Посольство",
+          "Почтовое отделение",
+          "Больница",
+          "Аптека"
+        ],
+        "ar": [
+          "محطة قطار",
+          "محطة مترو",
+          "محطة حافلات",
+          "مطار",
+          "محطة عبارات",
+          "محطة وقود",
+          "سفارة",
+          "مكتب بريد",
+          "مستشفى",
+          "صيدلية"
+        ],
+        "hi": [
+          "रेलवे स्टेशन",
+          "मेट्रो स्टेशन",
+          "बस स्टैंड",
+          "हवाई अड्डा",
+          "पेट्रोल पंप",
+          "अस्पताल",
+          "फार्मेसी",
+          "डाकघर"
+        ],
+        "id": [
+          "Stasiun kereta",
+          "Stasiun MRT",
+          "Terminal bus",
+          "Bandara",
+          "Terminal feri",
+          "SPBU",
+          "Kedutaan",
+          "Kantor pos",
+          "Rumah sakit",
+          "Apotek"
+        ],
+        "ja": [
+          "駅",
+          "地下鉄駅",
+          "バスターミナル",
+          "空港",
+          "フェリーターミナル",
+          "ガソリンスタンド",
+          "大使館",
+          "郵便局",
+          "病院",
+          "薬局"
+        ],
+        "ko": [
+          "기차역",
+          "지하철역",
+          "버스 터미널",
+          "공항",
+          "여객선 터미널",
+          "주유소",
+          "대사관",
+          "우체국",
+          "병원",
+          "약국"
+        ],
+        "zh-Hans": [
+          "火车站",
+          "地铁站",
+          "汽车站",
+          "机场",
+          "轮渡码头",
+          "加油站",
+          "大使馆",
+          "邮局",
+          "医院",
+          "药店"
+        ],
+        "sw": [
+          "Kituo cha treni",
+          "Kituo cha basi",
+          "Uwanja wa ndege",
+          "Bandari",
+          "Kituo cha mafuta",
+          "Hospitali",
+          "Duka la dawa"
+        ]
+      }
+    }
+  ]
+}

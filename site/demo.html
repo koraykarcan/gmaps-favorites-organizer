@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;" />
+  <title>Global Saved Places — Live Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6f6;
+      --surface: #ffffff;
+      --surface-alt: #ebf0f0;
+      --row-hover: #f5f8f8;
+      --active-bg: #dce8e9;
+      --border: #d0dbdd;
+      --border-strong: #9ab0b4;
+      --text: #0e1b1e;
+      --text-soft: #24383d;
+      --muted: #4f6469;
+      --accent: #164e54;
+      --accent-ink: #ffffff;
+      --review: #9a5710;
+      --review-bg: #f6ead8;
+      --focus: #164e54;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d1719;
+      --surface: #122124;
+      --surface-alt: #182b2f;
+      --row-hover: #16282c;
+      --active-bg: #213a3f;
+      --border: #243b40;
+      --border-strong: #3d5f66;
+      --text: #eaf2f3;
+      --text-soft: #c9dbde;
+      --muted: #93adb1;
+      --accent: #e59a3c;
+      --accent-ink: #0b1517;
+      --review: #e59a3c;
+      --review-bg: #2a2417;
+      --focus: #e59a3c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 12px;
+      top: -48px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 8px 14px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      z-index: 100;
+    }
+    .skip-link:focus { top: 12px; }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    select, input[type="search"], button {
+      font: inherit;
+    }
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px 32px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .title-block {
+      min-width: 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    select, .btn {
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    select:hover, .btn:hover {
+      border-color: var(--border-strong);
+    }
+    .btn {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      padding-inline-end: 4px;
+    }
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .cat-row {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.83rem;
+      text-align: start;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .cat-row:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .cat-row[aria-pressed="true"] {
+      background: var(--active-bg);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .cat-emoji {
+      flex: 0 0 1.35em;
+      text-align: center;
+    }
+    .cat-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cat-count {
+      flex: 0 0 auto;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-inline-start: 4px;
+    }
+    .cat-row[aria-pressed="true"] .cat-count {
+      color: var(--text);
+    }
+    .main-col {
+      min-width: 0;
+    }
+    .mobile-list-picker {
+      display: none;
+      margin-bottom: 10px;
+    }
+    .mobile-list-picker select {
+      width: 100%;
+      height: 36px;
+    }
+    .toolbar {
+      margin-bottom: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .search-input {
+      flex: 1 1 200px;
+      min-width: 0;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+    .search-input:hover {
+      border-color: var(--border-strong);
+    }
+    .filter-select {
+      height: 32px;
+      max-width: 158px;
+      font-size: 0.81rem;
+    }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+    .status-count {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .places-list {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .place-row {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .place-row:last-child {
+      border-bottom: 0;
+    }
+    .place-row:hover {
+      background: var(--row-hover);
+    }
+    .row-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 14px;
+    }
+    .row-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+    .place-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+      unicode-bidi: plaintext;
+    }
+    a.place-title:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .orig-mark {
+      font-size: 0.76rem;
+      font-style: italic;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .review-mark {
+      font-size: 0.74rem;
+      color: var(--review);
+      background: var(--review-bg);
+      border-radius: 3px;
+      padding: 1px 6px;
+      line-height: 1.45;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      font-size: 0.81rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .row-note {
+      margin: 2px 0 0;
+      font-size: 0.87rem;
+      color: var(--text-soft);
+      line-height: 1.42;
+      word-break: break-word;
+      unicode-bidi: plaintext;
+    }
+    .row-sub {
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+    }
+    .empty-state h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .empty-state p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+    @media (max-width: 859px) {
+      .shell { padding: 0 12px 24px; }
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .sidebar { display: none; }
+      .mobile-list-picker { display: block; }
+      .filter-controls {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .search-input {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+      .filter-select {
+        max-width: none;
+        width: 100%;
+        min-width: 0;
+      }
+      .place-row {
+        display: flex;
+        flex-direction: column;
+        padding: 9px 10px;
+      }
+      .row-head {
+        display: contents;
+      }
+      .row-title-group {
+        order: 1;
+        flex: none;
+      }
+      .row-note {
+        order: 2;
+        margin-top: 3px;
+      }
+      .row-meta {
+        order: 3;
+        margin-top: 4px;
+        font-size: 0.78rem;
+      }
+      .row-sub {
+        order: 4;
+      }
+    }
+    @media (max-width: 520px) {
+      .filter-controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .filter-select {
+        font-size: 0.77rem;
+        padding: 0 5px;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .select-wrap {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .select-wrap select {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .status-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" id="skipLink" href="#placesGrid">Skip to places</a>
+  <div class="shell">
+    <header class="topbar">
+      <div class="title-block">
+        <h1 id="pageTitle">Global Saved Places — Live Demo</h1>
+        <div class="subtitle" id="pageSubtitle"></div>
+      </div>
+      <div class="header-actions">
+        <label class="select-wrap" for="langSelect">
+          <span id="langLabel">Language</span>
+          <select id="langSelect"></select>
+        </label>
+        <button type="button" class="btn" id="themeToggle"></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Lists">
+        <nav class="cat-list" id="categoryList" aria-label="Categories"></nav>
+      </aside>
+
+      <div class="main-col">
+        <div class="mobile-list-picker">
+          <select id="categorySelect" aria-label="Lists"></select>
+        </div>
+
+        <section class="toolbar" aria-label="Filters">
+          <div class="filter-controls">
+            <input type="search" id="searchInput" class="search-input" autocomplete="off" />
+            <select id="cuisineSelect" class="filter-select" aria-label="Cuisine"></select>
+            <select id="continentSelect" class="filter-select" aria-label="Continent"></select>
+            <select id="dietarySelect" class="filter-select" aria-label="Dietary"></select>
+          </div>
+          <div class="status-row">
+            <div class="status-count" id="countDisplay" aria-live="polite"></div>
+            <div class="status-actions">
+              <button type="button" class="btn" id="toggleOriginal" aria-pressed="false"></button>
+              <button type="button" class="btn" id="toggleReview" aria-pressed="false"></button>
+              <button type="button" class="btn" id="resetBtn"></button>
+            </div>
+          </div>
+        </section>
+
+        <main id="placesGrid" class="places-list"></main>
+      </div>
+    </div>
+
+    <footer id="footerNote"></footer>
+  </div>
+
+  <script type="application/json" id="atlas-data">{"defaultLang":"en","customTitle":"Global Saved Places — Live Demo","places":[{"i":1,"t":"Mama Adaeze Jollof \u0026 Egusi Kitchen","cid":"rice_braises","cl":"🍚 Rice Dishes, Tagines \u0026 Braises","cuid":"west_african","con":"africa","dt":[],"n":"Ask for extra fried plantain","o":true,"rev":false,"cf":63,"gc":"West African restaurant","r":4.8,"rc":312,"a":"Victoria Island, Lagos","u":"https://www.google.com/maps/place/Mama+Adaeze/data=!4m2!3m1!1s0x0000000000001001:0x0000000000002001"},{"i":2,"t":"Kilimanjaro Nyama Choma Yard","cid":"grill_bbq","cl":"🔥 Grill, BBQ \u0026 Smokehouse","cuid":"east_african","con":"africa","dt":[],"n":"East African | Open-fire nyama choma goat ribs with ugali and kachumbari","o":false,"rev":false,"cf":75,"gc":"Barbecue restaurant","r":4.7,"rc":245,"a":"Westlands, Nairobi","u":"https://www.google.com/maps/place/Kilimanjaro+Yard/data=!4m2!3m1!1s0x0000000000001002:0x0000000000002002"},{"i":3,"t":"Riad Atlas Tagine \u0026 Couscous","cid":"rice_braises","cl":"🍚 Rice Dishes, Tagines \u0026 Braises","cuid":"north_african","con":"africa","dt":[],"n":"North African | Slow-simmered lamb tagine with preserved lemon and couscous","o":false,"rev":false,"cf":71,"gc":"Moroccan restaurant","r":4.6,"rc":189,"a":"Medina, Marrakech","u":"https://www.google.com/maps/place/Riad+Atlas/data=!4m2!3m1!1s0x0000000000001003:0x0000000000002003"},{"i":4,"t":"Durban Spice Bunny Chow","cid":"curry_spice","cl":"🍛 Curry, Biryani \u0026 South Asian","cuid":"southern_african","con":"africa","dt":[],"n":"Southern African | Hollowed white loaf brimming with fragrant Durban mutton bunny chow","o":false,"rev":false,"cf":68,"gc":"South African restaurant","r":4.8,"rc":410,"a":"Morningside, Durban","u":"https://www.google.com/maps/place/Durban+Bunny+Chow/data=!4m2!3m1!1s0x0000000000001004:0x0000000000002004"},{"i":5,"t":"Addis Injera \u0026 Doro Wat (Vegan Options)","cid":"rice_braises","cl":"🍚 Rice Dishes, Tagines \u0026 Braises","cuid":"east_african","con":"africa","dt":["vegan"],"n":"East African | Tangy teff injera platters with doro wat and vegan beyaynetu","o":false,"rev":false,"cf":71,"gc":"Ethiopian restaurant","r":4.9,"rc":520,"a":"Bole, Addis Ababa","u":"https://www.google.com/maps/place/Addis+Injera/data=!4m2!3m1!1s0x0000000000001005:0x0000000000002005"},{"i":6,"t":"Taquería El Volcán Al Pastor","cid":"tacos_latin","cl":"🌮 Tacos, Arepas \u0026 Latin Kitchen","cuid":"mexican","con":"north_america","dt":[],"n":"Go after 8pm for fresh trompo","o":true,"rev":false,"cf":71,"gc":"Taco restaurant","r":4.9,"rc":890,"a":"Roma Norte, Mexico City","u":"https://www.google.com/maps/place/Taqueria+Volcan/data=!4m2!3m1!1s0x0000000000001006:0x0000000000002006"},{"i":7,"t":"Hill Country Brisket Smokehouse","cid":"grill_bbq","cl":"🔥 Grill, BBQ \u0026 Smokehouse","cuid":"north_american","con":"north_america","dt":[],"n":"North American | Post-oak smoked beef brisket, pork ribs, and jalapeno cheddar sausage","o":false,"rev":false,"cf":76,"gc":"Barbecue restaurant","r":4.8,"rc":740,"a":"East Side, Austin","u":"https://www.google.com/maps/place/Hill+Country+BBQ/data=!4m2!3m1!1s0x0000000000001007:0x0000000000002007"},{"i":8,"t":"Pupusería Flor de Izote","cid":"tacos_latin","cl":"🌮 Tacos, Arepas \u0026 Latin Kitchen","cuid":"central_american_caribbean","con":"north_america","dt":[],"n":"Central American \u0026 Caribbean | Hand-patted corn pupusas revueltas with curtido slaw","o":false,"rev":false,"cf":70,"gc":"Salvadoran restaurant","r":4.7,"rc":215,"a":"Antiguo Cuscatlan, San Salvador","u":"https://www.google.com/maps/place/Pupuseria+Izote/data=!4m2!3m1!1s0x0000000000001008:0x0000000000002008"},{"i":9,"t":"Kingston Pit Jerk Chicken","cid":"grill_bbq","cl":"🔥 Grill, BBQ \u0026 Smokehouse","cuid":"central_american_caribbean","con":"north_america","dt":[],"n":"Central American \u0026 Caribbean | Pimento-wood jerk chicken, festival dumplings, and rice and peas","o":false,"rev":false,"cf":60,"gc":"Jamaican restaurant","r":4.8,"rc":360,"a":"New Kingston, Kingston","u":"https://www.google.com/maps/place/Kingston+Pit/data=!4m2!3m1!1s0x0000000000001009:0x0000000000002009"},{"i":10,"t":"La Ola Cevichería Limeña","cid":"seafood","cl":"🐟 Seafood \u0026 Raw Bar","cuid":"andean_south_american","con":"south_america","dt":[],"n":"Andean \u0026 Northern South American | Bright lime-cured catch-of-the-day ceviche and crispy choclo","o":false,"rev":false,"cf":74,"gc":"Seafood restaurant","r":4.8,"rc":530,"a":"Barranco, Lima","u":"https://www.google.com/maps/place/La+Ola+Ceviche/data=!4m2!3m1!1s0x000000000000100a:0x000000000000200a"},{"i":11,"t":"Arepería Caracas Dorada (Gluten-Free)","cid":"tacos_latin","cl":"🌮 Tacos, Arepas \u0026 Latin Kitchen","cuid":"andean_south_american","con":"south_america","dt":["gluten_free"],"n":"Andean \u0026 Northern South American | Crisp gluten-free corn arepas stuffed with reina pepiada and black beans","o":false,"rev":false,"cf":68,"gc":"Venezuelan restaurant","r":4.7,"rc":280,"a":"Chacao, Caracas","u":"https://www.google.com/maps/place/Areperia+Dorada/data=!4m2!3m1!1s0x000000000000100b:0x000000000000200b"},{"i":12,"t":"Parrilla Don Mateo Asado","cid":"grill_bbq","cl":"🔥 Grill, BBQ \u0026 Smokehouse","cuid":"southern_cone_brazilian","con":"south_america","dt":[],"n":"Brazilian \u0026 Southern Cone | Quebracho wood-fired asado, provoleta, and house chimichurri","o":false,"rev":false,"cf":70,"gc":"Argentinian restaurant","r":4.8,"rc":610,"a":"Palermo, Buenos Aires","u":"https://www.google.com/maps/place/Parrilla+Mateo/data=!4m2!3m1!1s0x000000000000100c:0x000000000000200c"},{"i":13,"t":"Gaziantep Taş Fırın Lahmacun","cid":"pizza_flatbread","cl":"🍕 Pizza, Pide \u0026 Flatbreads","cuid":"turkish","con":"asia","dt":[],"n":"Sit near the stone oven","o":true,"rev":false,"cf":69,"gc":"Lahmacun restaurant","r":4.9,"rc":680,"a":"Sahinbey, Gaziantep","u":"https://www.google.com/maps/place/Antep+Lahmacun/data=!4m2!3m1!1s0x000000000000100d:0x000000000000200d"},{"i":14,"t":"Boğaz Yaprak Dönerci","cid":"kebab_doner","cl":"🍢 Kebab, Doner \u0026 Shawarma","cuid":"turkish","con":"asia","dt":[],"n":"Turkish | Oak-charcoal stacked leaf doner sliced thin onto warm pide bread","o":false,"rev":false,"cf":74,"gc":"Doner kebab restaurant","r":4.7,"rc":495,"a":"Karakoy, Istanbul","u":"https://www.google.com/maps/place/Bogaz+Donerci/data=!4m2!3m1!1s0x000000000000100e:0x000000000000200e"},{"i":15,"t":"مطعم شاورما الشام (حلال)","cid":"kebab_doner","cl":"🍢 Kebab, Doner \u0026 Shawarma","cuid":"middle_eastern","con":"asia","dt":["halal"],"n":"Middle Eastern | Halal charcoal-roasted shawarma wraps with garlic toum and pickles","o":false,"rev":false,"cf":74,"gc":"Shawarma restaurant","r":4.8,"rc":430,"a":"Jabal Amman, Amman","u":"https://www.google.com/maps/place/Sham+Shawarma/data=!4m2!3m1!1s0x000000000000100f:0x000000000000200f"},{"i":16,"t":"Madras Masala Dosa \u0026 Idli (Pure Veg)","cid":"curry_spice","cl":"🍛 Curry, Biryani \u0026 South Asian","cuid":"south_asian","con":"asia","dt":["vegetarian"],"n":"South Asian | Pure vegetarian crispy ghee masala dosa, fluffy idli, and filter kaapi","o":false,"rev":false,"cf":72,"gc":"South Indian restaurant","r":4.8,"rc":920,"a":"Mylapore, Chennai","u":"https://www.google.com/maps/place/Madras+Dosa/data=!4m2!3m1!1s0x0000000000001010:0x0000000000002010"},{"i":17,"t":"बीकानेर बिरयानी हाउस","cid":"curry_spice","cl":"🍛 Curry, Biryani \u0026 South Asian","cuid":"south_asian","con":"asia","dt":[],"n":"South Asian | Saffron-scented Hyderabadi dum biryani cooked in sealed clay pots","o":false,"rev":false,"cf":70,"gc":"Biryani restaurant","r":4.7,"rc":780,"a":"Banjara Hills, Hyderabad","u":"https://www.google.com/maps/place/Bikaner+Biryani/data=!4m2!3m1!1s0x0000000000001011:0x0000000000002011"},{"i":18,"t":"Colombo Kottu Roti \u0026 Hoppers","cid":"curry_spice","cl":"🍛 Curry, Biryani \u0026 South Asian","cuid":"south_asian","con":"asia","dt":[],"n":"South Asian | Rhythmic griddle-chopped kottu roti and lacy coconut egg hoppers","o":false,"rev":false,"cf":72,"gc":"Sri Lankan restaurant","r":4.6,"rc":340,"a":"Galle Face, Colombo","u":"https://www.google.com/maps/place/Colombo+Kottu/data=!4m2!3m1!1s0x0000000000001012:0x0000000000002012"},{"i":19,"t":"老上海小笼包点心","cid":"dumplings_dimsum","cl":"🥟 Dumplings, Dim Sum \u0026 Manti","cuid":"east_asian_chinese","con":"asia","dt":[],"n":"Chinese \u0026 Taiwanese | Delicate pleated xiaolongbao soup dumplings and morning dim sum","o":false,"rev":false,"cf":76,"gc":"Dim sum restaurant","r":4.8,"rc":650,"a":"Jing'an, Shanghai","u":"https://www.google.com/maps/place/Shanghai+XLB/data=!4m2!3m1!1s0x0000000000001013:0x0000000000002013"},{"i":20,"t":"渋谷豚骨ラーメン横丁","cid":"noodles_ramen","cl":"🍜 Noodles, Ramen \u0026 Pho","cuid":"japanese","con":"asia","dt":[],"n":"Rich broth, get extra ajitama","o":true,"rev":false,"cf":69,"gc":"Ramen restaurant","r":4.8,"rc":840,"a":"Shibuya, Tokyo","u":"https://www.google.com/maps/place/Shibuya+Ramen/data=!4m2!3m1!1s0x0000000000001014:0x0000000000002014"},{"i":21,"t":"銀座おまかせ寿司","cid":"sushi_japanese","cl":"🍣 Sushi \u0026 Izakaya","cuid":"japanese","con":"asia","dt":[],"n":"Japanese | Intimate 10-seat seasonal Edomae omakase sushi counter","o":false,"rev":false,"cf":75,"gc":"Sushi restaurant","r":4.9,"rc":290,"a":"Ginza, Tokyo","u":"https://www.google.com/maps/place/Ginza+Sushi/data=!4m2!3m1!1s0x0000000000001015:0x0000000000002015"},{"i":22,"t":"종로 삼겹살 숯불갈비","cid":"grill_bbq","cl":"🔥 Grill, BBQ \u0026 Smokehouse","cuid":"korean","con":"asia","dt":[],"n":"Korean | Dry-aged samgyeopsal pork belly grilled over binchotan charcoal","o":false,"rev":false,"cf":76,"gc":"Korean barbecue restaurant","r":4.7,"rc":560,"a":"Jongno, Seoul","u":"https://www.google.com/maps/place/Jongno+BBQ/data=!4m2!3m1!1s0x0000000000001016:0x0000000000002016"},{"i":23,"t":"ร้านผัดไทยประตูผี","cid":"noodles_ramen","cl":"🍜 Noodles, Ramen \u0026 Pho","cuid":"southeast_asian","con":"asia","dt":[],"n":"Southeast Asian | Wok-hei tamarind pad thai wrapped in a thin egg net","o":false,"rev":false,"cf":68,"gc":"Thai restaurant","r":4.7,"rc":910,"a":"Phra Nakhon, Bangkok","u":"https://www.google.com/maps/place/Pad+Thai+Gate/data=!4m2!3m1!1s0x0000000000001017:0x0000000000002017"},{"i":24,"t":"Phở Gia Truyền Hà Nội","cid":"noodles_ramen","cl":"🍜 Noodles, Ramen \u0026 Pho","cuid":"southeast_asian","con":"asia","dt":[],"n":"Southeast Asian | Clear star-anise beef pho simmered overnight with fresh herbs","o":false,"rev":false,"cf":76,"gc":"Pho restaurant","r":4.8,"rc":720,"a":"Old Quarter, Hanoi","u":"https://www.google.com/maps/place/Pho+Hanoi/data=!4m2!3m1!1s0x0000000000001018:0x0000000000002018"},{"i":25,"t":"Warung Rendang Padang (Halal)","cid":"rice_braises","cl":"🍚 Rice Dishes, Tagines \u0026 Braises","cuid":"southeast_asian","con":"asia","dt":["halal"],"n":"Southeast Asian | Halal caramelized beef rendang and spicy green chili nasi padang","o":false,"rev":false,"cf":71,"gc":"Indonesian restaurant","r":4.7,"rc":480,"a":"Menteng, Jakarta","u":"https://www.google.com/maps/place/Warung+Padang/data=!4m2!3m1!1s0x0000000000001019:0x0000000000002019"},{"i":26,"t":"Тбилиси Хинкали Дом","cid":"dumplings_dimsum","cl":"🥟 Dumplings, Dim Sum \u0026 Manti","cuid":"central_asian_caucasian","con":"asia","dt":[],"n":"Central Asian \u0026 Caucasian | Hand-twisted juicy khinkali dumplings dusted with coarse black pepper","o":false,"rev":false,"cf":69,"gc":"Georgian restaurant","r":4.8,"rc":390,"a":"Sololaki, Tbilisi","u":"https://www.google.com/maps/place/Tbilisi+Khinkali/data=!4m2!3m1!1s0x000000000000101a:0x000000000000201a"},{"i":27,"t":"Pizzeria Napoletana Da Ciro","cid":"pizza_flatbread","cl":"🍕 Pizza, Pide \u0026 Flatbreads","cuid":"italian","con":"europe","dt":[],"n":"Italian | 48-hour fermented blistered sourdough pizza Margherita with fior di latte","o":false,"rev":false,"cf":76,"gc":"Neapolitan pizza restaurant","r":4.9,"rc":1120,"a":"Chiaia, Naples","u":"https://www.google.com/maps/place/Pizzeria+Ciro/data=!4m2!3m1!1s0x000000000000101b:0x000000000000201b"},{"i":28,"t":"Boulangerie Croissant d'Or","cid":"bakery_pastry","cl":"🥐 Bakery, Bread \u0026 Pastry","cuid":"french","con":"europe","dt":[],"n":"Best almond croissant before 9am","o":true,"rev":false,"cf":75,"gc":"Boulangerie","r":4.8,"rc":540,"a":"Le Marais, Paris","u":"https://www.google.com/maps/place/Croissant+Dor/data=!4m2!3m1!1s0x000000000000101c:0x000000000000201c"},{"i":29,"t":"Churrería San Sol","cid":"desserts_sweets","cl":"🍰 Desserts \u0026 Patisserie","cuid":"iberian","con":"europe","dt":[],"n":"Spanish \u0026 Portuguese | Crisp golden churros and porras dipped in thick dark hot chocolate","o":false,"rev":false,"cf":74,"gc":"Dessert shop","r":4.6,"rc":870,"a":"Centro, Madrid","u":"https://www.google.com/maps/place/Churreria+Sol/data=!4m2!3m1!1s0x000000000000101d:0x000000000000201d"},{"i":30,"t":"Ταβέρνα Σουβλάκι Αιγαίο","cid":"kebab_doner","cl":"🍢 Kebab, Doner \u0026 Shawarma","cuid":"greek_balkan","con":"europe","dt":[],"n":"Greek \u0026 Balkan | Charcoal-grilled pork and chicken souvlaki on warm pita with tzatziki","o":false,"rev":false,"cf":68,"gc":"Greek restaurant","r":4.7,"rc":450,"a":"Plaka, Athens","u":"https://www.google.com/maps/place/Taverna+Aegean/data=!4m2!3m1!1s0x000000000000101e:0x000000000000201e"},{"i":31,"t":"København Smørrebrød \u0026 Bakery","cid":"burgers_sandwiches","cl":"🍔 Burgers \u0026 Sandwiches","cuid":"nordic","con":"europe","dt":[],"n":"Nordic | Rye-bread open-faced smørrebrød with pickled herring and dill","o":false,"rev":false,"cf":74,"gc":"Sandwich shop","r":4.7,"rc":320,"a":"Nørrebro, Copenhagen","u":"https://www.google.com/maps/place/Kbh+Smorrebrod/data=!4m2!3m1!1s0x000000000000101f:0x000000000000201f"},{"i":32,"t":"Київський Борщ","cid":"soups_stews","cl":"🍲 Soups, Stews \u0026 Hotpot","cuid":"eastern_european","con":"europe","dt":[],"n":"Eastern European | Ruby-red beetroot borscht with garlic pampushky rolls and sour cream","o":false,"rev":false,"cf":68,"gc":"Ukrainian restaurant","r":4.8,"rc":410,"a":"Podil, Kyiv","u":"https://www.google.com/maps/place/Kyiv+Borscht/data=!4m2!3m1!1s0x0000000000001020:0x0000000000002020"},{"i":33,"t":"Aotearoa Hāngī Pit","cid":"grill_bbq","cl":"🔥 Grill, BBQ \u0026 Smokehouse","cuid":"oceanian_pacific","con":"oceania","dt":[],"n":"Oceanian \u0026 Pacific | Traditional earth-oven hāngī slow-cooked meats, kumara, and stuffing","o":false,"rev":false,"cf":74,"gc":"Barbecue restaurant","r":4.8,"rc":275,"a":"Rotorua, New Zealand","u":"https://www.google.com/maps/place/Aotearoa+Hangi/data=!4m2!3m1!1s0x0000000000001021:0x0000000000002021"},{"i":34,"t":"Honolulu Fresh Poke Bar","cid":"seafood","cl":"🐟 Seafood \u0026 Raw Bar","cuid":"oceanian_pacific","con":"oceania","dt":[],"n":"Oceanian \u0026 Pacific | Fresh line-caught shoyu ahi poke bowls with limu seaweed","o":false,"rev":false,"cf":74,"gc":"Seafood restaurant","r":4.8,"rc":630,"a":"Kakaako, Honolulu","u":"https://www.google.com/maps/place/Honolulu+Poke/data=!4m2!3m1!1s0x0000000000001022:0x0000000000002022"},{"i":35,"t":"Suva Kava Nakamal","cid":"coffee_tea","cl":"☕ Coffee, Tea \u0026 Cafes","cuid":"oceanian_pacific","con":"oceania","dt":[],"n":"Oceanian \u0026 Pacific | Relaxed traditional Pacific kava lounge serving chilled yaqona shells","o":false,"rev":false,"cf":69,"gc":"Tea house","r":4.6,"rc":140,"a":"Central, Suva","u":"https://www.google.com/maps/place/Suva+Kava/data=!4m2!3m1!1s0x0000000000001023:0x0000000000002023"},{"i":36,"t":"Gelateria Pistacchio Antico","cid":"ice_cream_gelato","cl":"🍦 Ice Cream \u0026 Gelato","cuid":"italian","con":"europe","dt":[],"n":"Italian | Small-batch roasted Bronte pistachio and fig gelato","o":false,"rev":false,"cf":74,"gc":"Gelateria","r":4.9,"rc":710,"a":"Santo Spirito, Florence","u":"https://www.google.com/maps/place/Gelateria+Antico/data=!4m2!3m1!1s0x0000000000001024:0x0000000000002024"},{"i":37,"t":"Nordic Third Wave Coffee Roasters","cid":"coffee_tea","cl":"☕ Coffee, Tea \u0026 Cafes","cuid":"nordic","con":"europe","dt":[],"n":"Nordic | Light-roast single-origin pour-over coffee and cardamom buns","o":false,"rev":false,"cf":76,"gc":"Coffee roasters","r":4.8,"rc":490,"a":"Södermalm, Stockholm","u":"https://www.google.com/maps/place/Nordic+Roasters/data=!4m2!3m1!1s0x0000000000001025:0x0000000000002025"},{"i":38,"t":"Velvet Lantern Speakeasy Cocktail Bar","cid":"bars_nightlife","cl":"🍸 Bars, Pubs \u0026 Nightlife","cuid":"","con":"","dt":[],"n":"Bars, Pubs \u0026 Nightlife | Dimly lit cellar speakeasy with seasonal botanical cocktails","o":false,"rev":false,"cf":76,"gc":"Cocktail bar","r":4.7,"rc":380,"a":"Soho, London","u":"https://www.google.com/maps/place/Velvet+Lantern/data=!4m2!3m1!1s0x0000000000001026:0x0000000000002026"},{"i":39,"t":"Harbor Museum of Contemporary Art","cid":"museums_culture","cl":"🖼️ Museums, Arts \u0026 Culture","cuid":"","con":"","dt":[],"n":"Museums, Arts \u0026 Culture | Modern African contemporary art exhibitions in a restored silo","o":false,"rev":false,"cf":69,"gc":"Art museum","r":4.8,"rc":960,"a":"Waterfront, Cape Town","u":"https://www.google.com/maps/place/Harbor+Museum/data=!4m2!3m1!1s0x0000000000001027:0x0000000000002027"},{"i":40,"t":"Emerald Cliff Turquoise Cove Beach","cid":"nature_beaches","cl":"🏖️ Nature, Beaches \u0026 Parks","cuid":"","con":"","dt":[],"n":"Arrive before 10am for shade","o":true,"rev":false,"cf":71,"gc":"Beach","r":4.9,"rc":520,"a":"North Coast, Synthetic Island","u":"https://www.google.com/maps/place/Emerald+Cove/data=!4m2!3m1!1s0x0000000000001028:0x0000000000002028"},{"i":41,"t":"Sakura Mountain Onsen Bathhouse","cid":"wellness_sport","cl":"🧘 Wellness, Spa \u0026 Sport","cuid":"","con":"","dt":[],"n":"Wellness, Spa \u0026 Sport | Open-air cedar mineral hot spring bathhouse overlooking cedar hills","o":false,"rev":false,"cf":76,"gc":"Hot spring","r":4.8,"rc":430,"a":"Hakone, Kanagawa","u":"https://www.google.com/maps/place/Sakura+Onsen/data=!4m2!3m1!1s0x0000000000001029:0x0000000000002029"},{"i":42,"t":"Aurora 42","cid":"other","cl":"📍 Other / Needs Review","cuid":"","con":"","dt":[],"n":"Other / Needs Review | Needs manual review","o":false,"rev":true,"cf":0,"gc":"","r":"","rc":"","a":"Downtown","u":"https://www.google.com/maps/place/Aurora+42/data=!4m2!3m1!1s0x000000000000102a:0x000000000000202a"}],"locales":{"en":{"meta":{"code":"en","name":"English","native_name":"English","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Saved Places Atlas","subtitle":"{total} places • {categories} lists • {preserved} original notes preserved","search_placeholder":"Search place, dish, cuisine, neighborhood, or dietary tag...","search_label":"Search places","skip_to_content":"Skip to places","all_categories":"All lists","all_cuisines":"All cuisines","all_continents":"All continents","filter_cuisine":"Cuisine","filter_continent":"Continent","filter_dietary":"Dietary","filter_language":"Language","only_review":"Needs review","only_original_notes":"Original notes","reset_filters":"Reset","theme_toggle":"Toggle color theme","theme_light":"Light","theme_dark":"Dark","showing_count":"Showing {shown} of {total} places","badge_original_note":"Original note","badge_needs_review":"Needs review","badge_auto_note":"Generated note","open_in_maps":"Open in Google Maps","no_results_title":"No matching places","no_results_body":"Try clearing filters or searching for another dish, city, or category.","reviews_count":"{count} reviews","confidence_label":"Confidence: {pct}%","footer_privacy":"Offline static export — zero external requests. Generated by gmaps-favorites-organizer.","kml_description":"{total} organized places across {categories} lists","kml_category_label":"Category","kml_cuisine_label":"Cuisine","kml_rating_label":"Rating","kml_address_label":"Address","kml_link_label":"Link"},"continents":{"africa":"Africa","asia":"Asia","europe":"Europe","north_america":"North America","south_america":"South America","oceania":"Oceania \u0026 Pacific","global":"Global"},"dietary":{"vegan":"Vegan","vegetarian":"Vegetarian","halal":"Halal","kosher":"Kosher","gluten_free":"Gluten-Free"},"cuisines":{"west_african":"West African","east_african":"East African","north_african":"North African","southern_african":"Southern African","north_american":"North American","mexican":"Mexican","central_american_caribbean":"Central American \u0026 Caribbean","andean_south_american":"Andean \u0026 Northern South American","southern_cone_brazilian":"Brazilian \u0026 Southern Cone","turkish":"Turkish","middle_eastern":"Middle Eastern","south_asian":"South Asian","east_asian_chinese":"Chinese \u0026 Taiwanese","japanese":"Japanese","korean":"Korean","southeast_asian":"Southeast Asian","central_asian_caucasian":"Central Asian \u0026 Caucasian","italian":"Italian","french":"French","iberian":"Spanish \u0026 Portuguese","greek_balkan":"Greek \u0026 Balkan","central_european":"Central European","british_irish_benelux":"British, Irish \u0026 Benelux","nordic":"Nordic","eastern_european":"Eastern European","oceanian_pacific":"Oceanian \u0026 Pacific"},"categories":{"fine_dining":"🍽️ Fine Dining \u0026 Tasting","kebab_doner":"🍢 Kebab, Doner \u0026 Shawarma","grill_bbq":"🔥 Grill, BBQ \u0026 Smokehouse","steak_meat":"🥩 Steakhouse \u0026 Meat","seafood":"🐟 Seafood \u0026 Raw Bar","sushi_japanese":"🍣 Sushi \u0026 Izakaya","noodles_ramen":"🍜 Noodles, Ramen \u0026 Pho","dumplings_dimsum":"🥟 Dumplings, Dim Sum \u0026 Manti","curry_spice":"🍛 Curry, Biryani \u0026 South Asian","rice_braises":"🍚 Rice Dishes, Tagines \u0026 Braises","pizza_flatbread":"🍕 Pizza, Pide \u0026 Flatbreads","burgers_sandwiches":"🍔 Burgers \u0026 Sandwiches","tacos_latin":"🌮 Tacos, Arepas \u0026 Latin Kitchen","soups_stews":"🍲 Soups, Stews \u0026 Hotpot","local_comfort":"🥘 Traditional \u0026 Home Cooking","world_restaurants":"🍴 World Cuisine \u0026 Restaurants","street_food":"🌭 Street Food \u0026 Snacks","breakfast_brunch":"🍳 Breakfast \u0026 Brunch","bakery_pastry":"🥐 Bakery, Bread \u0026 Pastry","desserts_sweets":"🍰 Desserts \u0026 Patisserie","ice_cream_gelato":"🍦 Ice Cream \u0026 Gelato","coffee_tea":"☕ Coffee, Tea \u0026 Cafes","bars_nightlife":"🍸 Bars, Pubs \u0026 Nightlife","markets_deli":"🧀 Markets, Deli \u0026 Specialty Food","sights_landmarks":"🏛️ Sights \u0026 Landmarks","museums_culture":"🖼️ Museums, Arts \u0026 Culture","nature_beaches":"🏖️ Nature, Beaches \u0026 Parks","hotels_stays":"🏨 Hotels \u0026 Stays","shopping":"🛍️ Shopping \u0026 Boutiques","wellness_sport":"🧘 Wellness, Spa \u0026 Sport","transport_practical":"🚉 Transport \u0026 Practical","other":"📍 Other / Needs Review","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Steakhouse \u0026 Meat","tr_kofte":"🧆 Kofte \u0026 Meatballs","tr_kebap":"🍢 Kebab \u0026 Ocakbasi","tr_pide":"🥨 Pide \u0026 Etli Ekmek","tr_doner":"🥙 Doner \u0026 Shawarma","tr_corba":"🍲 Soup \u0026 Paca","tr_esnaf":"🥘 Local Kitchen, Manti \u0026 Home Cooking","tr_burger":"🍔 Burger","tr_pizza":"🍕 Pizza","tr_sandvic":"🥪 Sandwiches \u0026 Toast","tr_sokak":"🌭 Street Food","tr_sik_restoran":"🍽️ Fine Dining \u0026 World Cuisine","tr_kahvalti":"🍳 Breakfast \u0026 Brunch","tr_firin":"🥐 Bakery \u0026 Croissant","tr_borek":"🥧 Borek, Simit \u0026 Katmer","tr_tatli":"🍰 Desserts \u0026 Patisserie","tr_dondurma":"🍦 Ice Cream \u0026 Gelato","tr_gezi":"🏛️ Sights \u0026 Points of Interest","tr_sarkuteri":"🧀 Deli \u0026 Gourmet Market","tr_balik":"🐟 Seafood \u0026 Meyhane","tr_asya":"🥢 Asian Cuisine \u0026 Sushi","tr_kahve":"☕ Coffee \u0026 Cafe","tr_bar":"🍸 Bar, Pub \u0026 Nightlife"}},"tr":{"meta":{"code":"tr","name":"Turkish","native_name":"Türkçe","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Kaydedilen Mekanlar Atlası","subtitle":"{total} mekan • {categories} liste • {preserved} kendi notunuz korundu","search_placeholder":"Mekan, yemek, mutfak, semt veya beslenme etiketi ara...","search_label":"Mekanlarda ara","skip_to_content":"Mekanlara geç","all_categories":"Tüm listeler","all_cuisines":"Tüm mutfaklar","all_continents":"Tüm kıtalar","filter_cuisine":"Mutfak","filter_continent":"Kıta","filter_dietary":"Beslenme","filter_language":"Dil","only_review":"İnceleme gerekli","only_original_notes":"Kendi notlarım","reset_filters":"Sıfırla","theme_toggle":"Renk temasını değiştir","theme_light":"Açık","theme_dark":"Koyu","showing_count":"{total} mekandan {shown} tanesi gösteriliyor","badge_original_note":"Kendi notunuz","badge_needs_review":"İnceleme gerekli","badge_auto_note":"Otomatik not","open_in_maps":"Google Haritalar'da aç","no_results_title":"Eşleşen mekan bulunamadı","no_results_body":"Filtreleri temizlemeyi veya başka bir yemek, şehir ya da kategori aramayı deneyin.","reviews_count":"{count} yorum","confidence_label":"Güven: %{pct}","footer_privacy":"Çevrimdışı statik çıktı — dış ağ isteği yoktur. gmaps-favorites-organizer ile üretildi.","kml_description":"{categories} listede düzenlenmiş {total} mekan","kml_category_label":"Kategori","kml_cuisine_label":"Mutfak","kml_rating_label":"Puan","kml_address_label":"Adres","kml_link_label":"Bağlantı"},"continents":{"africa":"Afrika","asia":"Asya","europe":"Avrupa","north_america":"Kuzey Amerika","south_america":"Güney Amerika","oceania":"Okyanusya ve Pasifik","global":"Küresel"},"dietary":{"vegan":"Vegan","vegetarian":"Vejetaryen","halal":"Helal","kosher":"Koşer","gluten_free":"Glutensiz"},"cuisines":{"west_african":"Batı Afrika","east_african":"Doğu Afrika","north_african":"Kuzey Afrika","southern_african":"Güney Afrika","north_american":"Kuzey Amerika","mexican":"Meksika","central_american_caribbean":"Orta Amerika ve Karayipler","andean_south_american":"And ve Kuzey Güney Amerika","southern_cone_brazilian":"Brezilya ve Güney Koni","turkish":"Türk Mutfağı","middle_eastern":"Orta Doğu","south_asian":"Güney Asya","east_asian_chinese":"Çin ve Tayvan","japanese":"Japon","korean":"Kore","southeast_asian":"Güneydoğu Asya","central_asian_caucasian":"Orta Asya ve Kafkasya","italian":"İtalyan","french":"Fransız","iberian":"İspanyol ve Portekiz","greek_balkan":"Yunan ve Balkan","central_european":"Orta Avrupa","british_irish_benelux":"Britanya, İrlanda ve Benelüks","nordic":"İskandinav","eastern_european":"Doğu Avrupa","oceanian_pacific":"Okyanusya ve Pasifik"},"categories":{"fine_dining":"🍽️ Şık Restoran ve Tadım","kebab_doner":"🍢 Kebap, Döner ve Şavarma","grill_bbq":"🔥 Izgara, Barbekü ve Tütsü","steak_meat":"🥩 Et ve Steakhouse","seafood":"🐟 Balık, Meyhane ve Deniz Ürünleri","sushi_japanese":"🍣 Suşi ve İzakaia","noodles_ramen":"🍜 Ramen, Erişte ve Pho","dumplings_dimsum":"🥟 Mantı, Dim Sum ve Börekçikler","curry_spice":"🍛 Köri, Biryani ve Güney Asya","rice_braises":"🍚 Pilav, Tajin ve Yahni Yemekleri","pizza_flatbread":"🍕 Pizza, Pide ve Lahmacun","burgers_sandwiches":"🍔 Burger ve Sandviç","tacos_latin":"🌮 Tako, Arepa ve Latin Mutfağı","soups_stews":"🍲 Çorba, Güveç ve Hotpot","local_comfort":"🥘 Esnaf Lokantası ve Geleneksel Ev Yemekleri","world_restaurants":"🍴 Dünya Mutfağı ve Restoranlar","street_food":"🌭 Sokak Lezzetleri ve Atıştırmalık","breakfast_brunch":"🍳 Kahvaltı ve Brunch","bakery_pastry":"🥐 Fırın, Ekmek ve Hamur İşleri","desserts_sweets":"🍰 Tatlı ve Pastane","ice_cream_gelato":"🍦 Dondurma ve Gelato","coffee_tea":"☕ Kahve, Çay ve Kafe","bars_nightlife":"🍸 Bar, Pub ve Gece Hayatı","markets_deli":"🧀 Şarküteri, Pazar ve Gurme Market","sights_landmarks":"🏛️ Gezilecek Yerler ve Anıtlar","museums_culture":"🖼️ Müze, Sanat ve Kültür","nature_beaches":"🏖️ Doğa, Plaj ve Parklar","hotels_stays":"🏨 Otel ve Konaklama","shopping":"🛍️ Alışveriş ve Butikler","wellness_sport":"🧘 Spa, Hamam ve Spor","transport_practical":"🚉 Ulaşım ve Pratik Noktalar","other":"📍 Diğer / İnceleme Gerekli","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Et \u0026 Steakhouse","tr_kofte":"🧆 Köfte","tr_kebap":"🍢 Kebap \u0026 Ocakbaşı","tr_pide":"🥨 Pide \u0026 Etli Ekmek","tr_doner":"🥙 Döner","tr_corba":"🍲 Çorba \u0026 Paça","tr_esnaf":"🥘 Esnaf Lokantası, Mantı \u0026 Ev Yemekleri","tr_burger":"🍔 Burger","tr_pizza":"🍕 Pizza","tr_sandvic":"🥪 Sandviç \u0026 Tost","tr_sokak":"🌭 Sokak Lezzetleri","tr_sik_restoran":"🍽️ Şık Restoran \u0026 Dünya Mutfağı","tr_kahvalti":"🍳 Kahvaltı \u0026 Brunch","tr_firin":"🥐 Fırın \u0026 Kruvasan","tr_borek":"🥧 Börek, Simit \u0026 Katmer","tr_tatli":"🍰 Tatlı \u0026 Pastane","tr_dondurma":"🍦 Dondurma \u0026 Gelato","tr_gezi":"🏛️ Gezilecek Yerler \u0026 Noktalar","tr_sarkuteri":"🧀 Şarküteri \u0026 Gurme Market","tr_balik":"🐟 Balık, Meyhane \u0026 Deniz Ürünleri","tr_asya":"🥢 Asya Mutfağı \u0026 Sushi","tr_kahve":"☕ Kahve \u0026 Kafe","tr_bar":"🍸 Bar, Pub \u0026 Gece"}},"es":{"meta":{"code":"es","name":"Spanish","native_name":"Español","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Atlas de Lugares Guardados","subtitle":"{total} lugares • {categories} listas • {preserved} notas propias conservadas","search_placeholder":"Buscar lugar, plato, cocina, barrio o etiqueta dietética...","search_label":"Buscar lugares","skip_to_content":"Ir a los lugares","all_categories":"Todas las listas","all_cuisines":"Todas las cocinas","all_continents":"Todos los continentes","filter_cuisine":"Cocina","filter_continent":"Continente","filter_dietary":"Dieta","filter_language":"Idioma","only_review":"Requiere revisión","only_original_notes":"Notas propias","reset_filters":"Restablecer","theme_toggle":"Cambiar tema de color","theme_light":"Claro","theme_dark":"Oscuro","showing_count":"Mostrando {shown} de {total} lugares","badge_original_note":"Nota propia","badge_needs_review":"Revisar","badge_auto_note":"Nota generada","open_in_maps":"Abrir en Google Maps","no_results_title":"No hay lugares que coincidan","no_results_body":"Prueba a limpiar los filtros o buscar otro plato, ciudad o categoría.","reviews_count":"{count} reseñas","confidence_label":"Confianza: {pct}%","footer_privacy":"Exportación estática sin conexión — cero peticiones externas. Generado por gmaps-favorites-organizer.","kml_description":"{total} lugares organizados en {categories} listas","kml_category_label":"Categoría","kml_cuisine_label":"Cocina","kml_rating_label":"Calificación","kml_address_label":"Dirección","kml_link_label":"Enlace"},"continents":{"africa":"África","asia":"Asia","europe":"Europa","north_america":"Norteamérica","south_america":"Sudamérica","oceania":"Oceanía y Pacífico","global":"Global"},"dietary":{"vegan":"Vegano","vegetarian":"Vegetariano","halal":"Halal","kosher":"Kosher","gluten_free":"Sin gluten"},"cuisines":{"west_african":"África Occidental","east_african":"África Oriental","north_african":"África del Norte","southern_african":"África Austral","north_american":"Norteamericana","mexican":"Mexicana","central_american_caribbean":"Centroamericana y Caribeña","andean_south_american":"Andina y Norte de Sudamérica","southern_cone_brazilian":"Brasileña y Cono Sur","turkish":"Turca","middle_eastern":"Oriente Medio","south_asian":"Sur de Asia","east_asian_chinese":"China y Taiwanesa","japanese":"Japonesa","korean":"Coreana","southeast_asian":"Sudeste Asiático","central_asian_caucasian":"Asia Central y Cáucaso","italian":"Italiana","french":"Francesa","iberian":"Española y Portuguesa","greek_balkan":"Griega y Balcánica","central_european":"Centroeuropa","british_irish_benelux":"Británica, Irlandesa y Benelux","nordic":"Nórdica","eastern_european":"Europa del Este","oceanian_pacific":"Oceanía y Pacífico"},"categories":{"fine_dining":"🍽️ Alta Cocina y Degustación","kebab_doner":"🍢 Kebab, Döner y Shawarma","grill_bbq":"🔥 Parrilla, BBQ y Ahumados","steak_meat":"🥩 Carnes y Asador","seafood":"🐟 Mariscos y Pescados","sushi_japanese":"🍣 Sushi e Izakaya","noodles_ramen":"🍜 Ramen, Fideos y Pho","dumplings_dimsum":"🥟 Dumplings, Dim Sum y Mantı","curry_spice":"🍛 Curry, Biryani y Sur de Asia","rice_braises":"🍚 Arroces, Tayines y Estofados","pizza_flatbread":"🍕 Pizza, Pide y Panes Planos","burgers_sandwiches":"🍔 Hamburguesas y Sándwiches","tacos_latin":"🌮 Tacos, Arepas y Cocina Latina","soups_stews":"🍲 Sopas, Guisos y Hotpot","local_comfort":"🥘 Cocina Tradicional y Casera","world_restaurants":"🍴 Cocina del Mundo y Restaurantes","street_food":"🌭 Comida Callejera y Antojitos","breakfast_brunch":"🍳 Desayunos y Brunch","bakery_pastry":"🥐 Panadería y Bollería","desserts_sweets":"🍰 Postres y Pastelería","ice_cream_gelato":"🍦 Helados y Gelato","coffee_tea":"☕ Café, Té y Cafeterías","bars_nightlife":"🍸 Bares, Pubs y Vida Nocturna","markets_deli":"🧀 Mercados, Deli y Gourmet","sights_landmarks":"🏛️ Monumentos y Miradores","museums_culture":"🖼️ Museos, Arte y Cultura","nature_beaches":"🏖️ Naturaleza, Playas y Parques","hotels_stays":"🏨 Hoteles y Alojamientos","shopping":"🛍️ Compras y Boutiques","wellness_sport":"🧘 Bienestar, Spa y Deporte","transport_practical":"🚉 Transporte y Servicios","other":"📍 Otros / Revisar","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Carnes y Asador","tr_kofte":"🧆 Köfte y Albóndigas","tr_kebap":"🍢 Kebab y Ocakbaşı","tr_pide":"🥨 Pide y Etli Ekmek","tr_doner":"🥙 Döner y Shawarma","tr_corba":"🍲 Sopas y Paça","tr_esnaf":"🥘 Cocina Casera y Mantı","tr_burger":"🍔 Hamburguesas","tr_pizza":"🍕 Pizza","tr_sandvic":"🥪 Sándwiches y Tostadas","tr_sokak":"🌭 Comida Callejera","tr_sik_restoran":"🍽️ Alta Cocina y Cocina del Mundo","tr_kahvalti":"🍳 Desayunos y Brunch","tr_firin":"🥐 Panadería y Croissant","tr_borek":"🥧 Börek, Simit y Katmer","tr_tatli":"🍰 Postres y Pastelería","tr_dondurma":"🍦 Helados y Gelato","tr_gezi":"🏛️ Lugares de Interés","tr_sarkuteri":"🧀 Charcutería y Mercado Gourmet","tr_balik":"🐟 Pescados y Meyhane","tr_asya":"🥢 Cocina Asiática y Sushi","tr_kahve":"☕ Café y Cafetería","tr_bar":"🍸 Bares, Pubs y Noche"}},"pt":{"meta":{"code":"pt","name":"Portuguese","native_name":"Português","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Atlas de Lugares Salvos","subtitle":"{total} lugares • {categories} listas • {preserved} notas originais preservadas","search_placeholder":"Buscar lugar, prato, culinária, bairro ou dieta...","search_label":"Buscar lugares","skip_to_content":"Ir para os lugares","all_categories":"Todas as listas","all_cuisines":"Todas as culinárias","all_continents":"Todos os continentes","filter_cuisine":"Culinária","filter_continent":"Continente","filter_dietary":"Dieta","filter_language":"Idioma","only_review":"Precisa de revisão","only_original_notes":"Notas originais","reset_filters":"Limpar","theme_toggle":"Alternar tema de cor","theme_light":"Claro","theme_dark":"Escuro","showing_count":"Mostrando {shown} de {total} lugares","badge_original_note":"Nota original","badge_needs_review":"Revisar","badge_auto_note":"Nota gerada","open_in_maps":"Abrir no Google Maps","no_results_title":"Nenhum lugar encontrado","no_results_body":"Tente limpar os filtros ou buscar outro prato, cidade ou categoria.","reviews_count":"{count} avaliações","confidence_label":"Confiança: {pct}%","footer_privacy":"Exportação estática offline — zero requisições externas. Gerado por gmaps-favorites-organizer.","kml_description":"{total} lugares organizados em {categories} listas","kml_category_label":"Categoria","kml_cuisine_label":"Culinária","kml_rating_label":"Avaliação","kml_address_label":"Endereço","kml_link_label":"Link"},"continents":{"africa":"África","asia":"Ásia","europe":"Europa","north_america":"América do Norte","south_america":"América do Sul","oceania":"Oceania e Pacífico","global":"Global"},"dietary":{"vegan":"Vegano","vegetarian":"Vegetariano","halal":"Halal","kosher":"Kosher","gluten_free":"Sem glúten"},"cuisines":{"west_african":"África Ocidental","east_african":"África Oriental","north_african":"Norte da África","southern_african":"África Austral","north_american":"Norte-americana","mexican":"Mexicana","central_american_caribbean":"América Central e Caribe","andean_south_american":"Andina e Norte da América do Sul","southern_cone_brazilian":"Brasileira e Cone Sul","turkish":"Turca","middle_eastern":"Oriente Médio","south_asian":"Sul da Ásia","east_asian_chinese":"Chinesa e Taiwanesa","japanese":"Japonesa","korean":"Coreana","southeast_asian":"Sudeste Asiático","central_asian_caucasian":"Ásia Central e Cáucaso","italian":"Italiana","french":"Francesa","iberian":"Espanhola e Portuguesa","greek_balkan":"Grega e Balcânica","central_european":"Europa Central","british_irish_benelux":"Britânica, Irlandesa e Benelux","nordic":"Nórdica","eastern_european":"Leste Europeu","oceanian_pacific":"Oceania e Pacífico"},"categories":{"fine_dining":"🍽️ Alta Gastronomia e Degustação","kebab_doner":"🍢 Kebab, Döner e Shawarma","grill_bbq":"🔥 Churrasco, Grelhados e BBQ","steak_meat":"🥩 Carnes e Steakhouse","seafood":"🐟 Frutos do Mar e Peixes","sushi_japanese":"🍣 Sushi e Izakaya","noodles_ramen":"🍜 Lámen, Massas e Pho","dumplings_dimsum":"🥟 Dumplings, Dim Sum e Mantı","curry_spice":"🍛 Curry, Biryani e Sul da Ásia","rice_braises":"🍚 Arroz, Tagines e Ensopados","pizza_flatbread":"🍕 Pizza, Pide e Pães Finos","burgers_sandwiches":"🍔 Hambúrgueres e Sanduíches","tacos_latin":"🌮 Tacos, Arepas e Cozinha Latina","soups_stews":"🍲 Sopas, Ensopados e Hotpot","local_comfort":"🥘 Cozinha Tradicional e Caseira","world_restaurants":"🍴 Cozinha Mundial e Restaurantes","street_food":"🌭 Comida de Rua e Petiscos","breakfast_brunch":"🍳 Café da Manhã e Brunch","bakery_pastry":"🥐 Padaria, Pães e Folhados","desserts_sweets":"🍰 Sobremesas e Confeitaria","ice_cream_gelato":"🍦 Sorvetes e Gelato","coffee_tea":"☕ Café, Chá e Cafeterias","bars_nightlife":"🍸 Bares, Pubs e Vida Noturna","markets_deli":"🧀 Mercados, Deli e Empórios","sights_landmarks":"🏛️ Pontos Turísticos e Marcos","museums_culture":"🖼️ Museus, Arte e Cultura","nature_beaches":"🏖️ Natureza, Praias e Parques","hotels_stays":"🏨 Hotéis e Hospedagem","shopping":"🛍️ Compras e Boutiques","wellness_sport":"🧘 Bem-estar, Spa e Esporte","transport_practical":"🚉 Transporte e Serviços","other":"📍 Outros / Revisar","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Carnes e Steakhouse","tr_kofte":"🧆 Köfte e Almôndegas","tr_kebap":"🍢 Kebab e Ocakbaşı","tr_pide":"🥨 Pide e Etli Ekmek","tr_doner":"🥙 Döner e Shawarma","tr_corba":"🍲 Sopas e Paça","tr_esnaf":"🥘 Comida Caseira e Mantı","tr_burger":"🍔 Hambúrgueres","tr_pizza":"🍕 Pizza","tr_sandvic":"🥪 Sanduíches e Tostas","tr_sokak":"🌭 Comida de Rua","tr_sik_restoran":"🍽️ Alta Gastronomia e Cozinha Mundial","tr_kahvalti":"🍳 Café da Manhã e Brunch","tr_firin":"🥐 Padaria e Croissant","tr_borek":"🥧 Börek, Simit e Katmer","tr_tatli":"🍰 Sobremesas e Confeitaria","tr_dondurma":"🍦 Sorvetes e Gelato","tr_gezi":"🏛️ Pontos de Interesse","tr_sarkuteri":"🧀 Empório e Mercado Gourmet","tr_balik":"🐟 Peixes e Meyhane","tr_asya":"🥢 Cozinha Asiática e Sushi","tr_kahve":"☕ Café e Cafeteria","tr_bar":"🍸 Bares, Pubs e Noite"}},"fr":{"meta":{"code":"fr","name":"French","native_name":"Français","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Atlas des Lieux Enregistrés","subtitle":"{total} lieux • {categories} listes • {preserved} notes personnelles conservées","search_placeholder":"Rechercher un lieu, plat, cuisine, quartier ou régime...","search_label":"Rechercher des lieux","skip_to_content":"Aller aux lieux","all_categories":"Toutes les listes","all_cuisines":"Toutes les cuisines","all_continents":"Tous les continents","filter_cuisine":"Cuisine","filter_continent":"Continent","filter_dietary":"Régime","filter_language":"Langue","only_review":"À vérifier","only_original_notes":"Notes personnelles","reset_filters":"Réinitialiser","theme_toggle":"Changer le thème","theme_light":"Clair","theme_dark":"Sombre","showing_count":"{shown} sur {total} lieux affichés","badge_original_note":"Note personnelle","badge_needs_review":"À vérifier","badge_auto_note":"Note générée","open_in_maps":"Ouvrir dans Google Maps","no_results_title":"Aucun lieu correspondant","no_results_body":"Essayez de réinitialiser les filtres ou de rechercher un autre plat, ville ou catégorie.","reviews_count":"{count} avis","confidence_label":"Confiance : {pct}%","footer_privacy":"Export statique hors ligne — aucune requête externe. Généré par gmaps-favorites-organizer.","kml_description":"{total} lieux organisés dans {categories} listes","kml_category_label":"Catégorie","kml_cuisine_label":"Cuisine","kml_rating_label":"Note","kml_address_label":"Adresse","kml_link_label":"Lien"},"continents":{"africa":"Afrique","asia":"Asie","europe":"Europe","north_america":"Amérique du Nord","south_america":"Amérique du Sud","oceania":"Océanie et Pacifique","global":"Mondial"},"dietary":{"vegan":"Végan","vegetarian":"Végétarien","halal":"Halal","kosher":"Casher","gluten_free":"Sans gluten"},"cuisines":{"west_african":"Afrique de l'Ouest","east_african":"Afrique de l'Est","north_african":"Afrique du Nord","southern_african":"Afrique Australe","north_american":"Nord-américaine","mexican":"Mexicaine","central_american_caribbean":"Amérique Centrale et Caraïbes","andean_south_american":"Andine et Nord de l'Amérique du Sud","southern_cone_brazilian":"Brésilienne et Cône Sud","turkish":"Turque","middle_eastern":"Moyen-Orient","south_asian":"Asie du Sud","east_asian_chinese":"Chinoise et Taïwanaise","japanese":"Japonaise","korean":"Coréenne","southeast_asian":"Asie du Sud-Est","central_asian_caucasian":"Asie Centrale et Caucase","italian":"Italienne","french":"Française","iberian":"Espagnole et Portugaise","greek_balkan":"Grecque et Balkanique","central_european":"Europe Centrale","british_irish_benelux":"Britannique, Irlandaise et Benelux","nordic":"Nordique","eastern_european":"Europe de l'Est","oceanian_pacific":"Océanie et Pacifique"},"categories":{"fine_dining":"🍽️ Gastronomie et Dégustation","kebab_doner":"🍢 Kebab, Döner et Shawarma","grill_bbq":"🔥 Grillades, BBQ et Fumoir","steak_meat":"🥩 Viandes et Steakhouse","seafood":"🐟 Poissons et Fruits de Mer","sushi_japanese":"🍣 Sushi et Izakaya","noodles_ramen":"🍜 Ramen, Nouilles et Pho","dumplings_dimsum":"🥟 Raviolis, Dim Sum et Mantı","curry_spice":"🍛 Curry, Biryani et Asie du Sud","rice_braises":"🍚 Plats de Riz, Tajines et Mijotés","pizza_flatbread":"🍕 Pizza, Pide et Pains Plats","burgers_sandwiches":"🍔 Burgers et Sandwichs","tacos_latin":"🌮 Tacos, Arepas et Cuisine Latine","soups_stews":"🍲 Soupes, Ragoûts et Fondue Chinoise","local_comfort":"🥘 Cuisine Traditionnelle et Familiale","world_restaurants":"🍴 Cuisine du Monde et Restaurants","street_food":"🌭 Street Food et Snacks","breakfast_brunch":"🍳 Petit-déjeuner et Brunch","bakery_pastry":"🥐 Boulangerie et Viennoiserie","desserts_sweets":"🍰 Desserts et Pâtisserie","ice_cream_gelato":"🍦 Glaces et Gelato","coffee_tea":"☕ Café, Thé et Salons","bars_nightlife":"🍸 Bars, Pubs et Vie Nocturne","markets_deli":"🧀 Marchés, Épicerie Fine et Deli","sights_landmarks":"🏛️ Sites et Monuments","museums_culture":"🖼️ Musées, Arts et Culture","nature_beaches":"🏖️ Nature, Plages et Parcs","hotels_stays":"🏨 Hôtels et Séjours","shopping":"🛍️ Shopping et Boutiques","wellness_sport":"🧘 Bien-être, Spa et Sport","transport_practical":"🚉 Transports et Pratique","other":"📍 Autre / À vérifier","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Viandes et Steakhouse","tr_kofte":"🧆 Köfte et Boulettes","tr_kebap":"🍢 Kebab et Ocakbaşı","tr_pide":"🥨 Pide et Etli Ekmek","tr_doner":"🥙 Döner et Shawarma","tr_corba":"🍲 Soupes et Paça","tr_esnaf":"🥘 Cuisine Familiale et Mantı","tr_burger":"🍔 Burgers","tr_pizza":"🍕 Pizza","tr_sandvic":"🥪 Sandwichs et Croques","tr_sokak":"🌭 Street Food","tr_sik_restoran":"🍽️ Gastronomie et Cuisine du Monde","tr_kahvalti":"🍳 Petit-déjeuner et Brunch","tr_firin":"🥐 Boulangerie et Croissant","tr_borek":"🥧 Börek, Simit et Katmer","tr_tatli":"🍰 Desserts et Pâtisserie","tr_dondurma":"🍦 Glaces et Gelato","tr_gezi":"🏛️ Sites et Points d'Intérêt","tr_sarkuteri":"🧀 Charcuterie et Épicerie Fine","tr_balik":"🐟 Poissons et Meyhane","tr_asya":"🥢 Cuisine Asiatique et Sushi","tr_kahve":"☕ Café et Salon","tr_bar":"🍸 Bars, Pubs et Nuit"}},"de":{"meta":{"code":"de","name":"German","native_name":"Deutsch","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Atlas Gespeicherter Orte","subtitle":"{total} Orte • {categories} Listen • {preserved} eigene Notizen erhalten","search_placeholder":"Ort, Gericht, Küche, Viertel oder Ernährungsform suchen...","search_label":"Orte durchsuchen","skip_to_content":"Zu den Orten springen","all_categories":"Alle Listen","all_cuisines":"Alle Küchen","all_continents":"Alle Kontinente","filter_cuisine":"Küche","filter_continent":"Kontinent","filter_dietary":"Ernährung","filter_language":"Sprache","only_review":"Prüfung nötig","only_original_notes":"Eigene Notizen","reset_filters":"Zurücksetzen","theme_toggle":"Farbschema wechseln","theme_light":"Hell","theme_dark":"Dunkel","showing_count":"{shown} von {total} Orten angezeigt","badge_original_note":"Eigene Notiz","badge_needs_review":"Prüfen","badge_auto_note":"Erstellte Notiz","open_in_maps":"In Google Maps öffnen","no_results_title":"Keine passenden Orte","no_results_body":"Filter zurücksetzen oder nach einem anderen Gericht, einer Stadt oder Kategorie suchen.","reviews_count":"{count} Bewertungen","confidence_label":"Sicherheit: {pct}%","footer_privacy":"Statischer Offline-Export — keine externen Anfragen. Erstellt mit gmaps-favorites-organizer.","kml_description":"{total} geordnete Orte in {categories} Listen","kml_category_label":"Kategorie","kml_cuisine_label":"Küche","kml_rating_label":"Bewertung","kml_address_label":"Adresse","kml_link_label":"Link"},"continents":{"africa":"Afrika","asia":"Asien","europe":"Europa","north_america":"Nordamerika","south_america":"Südamerika","oceania":"Ozeanien \u0026 Pazifik","global":"Weltweit"},"dietary":{"vegan":"Vegan","vegetarian":"Vegetarisch","halal":"Halal","kosher":"Koscher","gluten_free":"Glutenfrei"},"cuisines":{"west_african":"Westafrikanisch","east_african":"Ostafrikanisch","north_african":"Nordafrikanisch","southern_african":"Südafrikanisch","north_american":"Nordamerikanisch","mexican":"Mexikanisch","central_american_caribbean":"Mittelamerika \u0026 Karibik","andean_south_american":"Anden \u0026 Nord-Südamerika","southern_cone_brazilian":"Brasilianisch \u0026 Südkegel","turkish":"Türkisch","middle_eastern":"Nahöstlich","south_asian":"Südasiatisch","east_asian_chinese":"Chinesisch \u0026 Taiwanesisch","japanese":"Japanisch","korean":"Koreanisch","southeast_asian":"Südostasiatisch","central_asian_caucasian":"Zentralasiatisch \u0026 Kaukasisch","italian":"Italienisch","french":"Französisch","iberian":"Spanisch \u0026 Portugiesisch","greek_balkan":"Griechisch \u0026 Balkan","central_european":"Mitteleuropäisch","british_irish_benelux":"Britisch, Irisch \u0026 Benelux","nordic":"Nordisch","eastern_european":"Osteuropäisch","oceanian_pacific":"Ozeanisch \u0026 Pazifisch"},"categories":{"fine_dining":"🍽️ Fine Dining \u0026 Degustation","kebab_doner":"🍢 Kebab, Döner \u0026 Schawarma","grill_bbq":"🔥 Grill, BBQ \u0026 Smokehouse","steak_meat":"🥩 Steakhouse \u0026 Fleisch","seafood":"🐟 Fisch \u0026 Meeresfrüchte","sushi_japanese":"🍣 Sushi \u0026 Izakaya","noodles_ramen":"🍜 Ramen, Nudeln \u0026 Pho","dumplings_dimsum":"🥟 Teigtaschen, Dim Sum \u0026 Mantı","curry_spice":"🍛 Curry, Biryani \u0026 Südasiatisch","rice_braises":"🍚 Reisgerichte, Tajines \u0026 Schmorgerichte","pizza_flatbread":"🍕 Pizza, Pide \u0026 Fladenbrot","burgers_sandwiches":"🍔 Burger \u0026 Sandwiches","tacos_latin":"🌮 Tacos, Arepas \u0026 Lateinamerika","soups_stews":"🍲 Suppen, Eintöpfe \u0026 Hotpot","local_comfort":"🥘 Hausmannskost \u0026 Traditionell","world_restaurants":"🍴 Weltküche \u0026 Restaurants","street_food":"🌭 Streetfood \u0026 Snacks","breakfast_brunch":"🍳 Frühstück \u0026 Brunch","bakery_pastry":"🥐 Bäckerei, Brot \u0026 Gebäck","desserts_sweets":"🍰 Desserts \u0026 Patisserie","ice_cream_gelato":"🍦 Eis \u0026 Gelato","coffee_tea":"☕ Kaffee, Tee \u0026 Cafés","bars_nightlife":"🍸 Bars, Pubs \u0026 Nachtleben","markets_deli":"🧀 Märkte, Feinkost \u0026 Deli","sights_landmarks":"🏛️ Sehenswürdigkeiten \u0026 Wahrzeichen","museums_culture":"🖼️ Museen, Kunst \u0026 Kultur","nature_beaches":"🏖️ Natur, Strände \u0026 Parks","hotels_stays":"🏨 Hotels \u0026 Unterkünfte","shopping":"🛍️ Einkaufen \u0026 Boutiquen","wellness_sport":"🧘 Wellness, Spa \u0026 Sport","transport_practical":"🚉 Verkehr \u0026 Praktisches","other":"📍 Sonstiges / Prüfen","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Steakhouse \u0026 Fleisch","tr_kofte":"🧆 Köfte \u0026 Frikadellen","tr_kebap":"🍢 Kebab \u0026 Ocakbaşı","tr_pide":"🥨 Pide \u0026 Etli Ekmek","tr_doner":"🥙 Döner \u0026 Schawarma","tr_corba":"🍲 Suppen \u0026 Paça","tr_esnaf":"🥘 Hausmannskost \u0026 Mantı","tr_burger":"🍔 Burger","tr_pizza":"🍕 Pizza","tr_sandvic":"🥪 Sandwiches \u0026 Toast","tr_sokak":"🌭 Streetfood","tr_sik_restoran":"🍽️ Fine Dining \u0026 Weltküche","tr_kahvalti":"🍳 Frühstück \u0026 Brunch","tr_firin":"🥐 Bäckerei \u0026 Croissant","tr_borek":"🥧 Börek, Simit \u0026 Katmer","tr_tatli":"🍰 Desserts \u0026 Patisserie","tr_dondurma":"🍦 Eis \u0026 Gelato","tr_gezi":"🏛️ Sehenswürdigkeiten","tr_sarkuteri":"🧀 Feinkost \u0026 Gourmetmarkt","tr_balik":"🐟 Fisch \u0026 Meyhane","tr_asya":"🥢 Asiatische Küche \u0026 Sushi","tr_kahve":"☕ Kaffee \u0026 Café","tr_bar":"🍸 Bars, Pubs \u0026 Nacht"}},"it":{"meta":{"code":"it","name":"Italian","native_name":"Italiano","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Atlante dei Luoghi Salvati","subtitle":"{total} luoghi • {categories} liste • {preserved} note personali conservate","search_placeholder":"Cerca luogo, piatto, cucina, quartiere o dieta...","search_label":"Cerca luoghi","skip_to_content":"Vai ai luoghi","all_categories":"Tutte le liste","all_cuisines":"Tutte le cucine","all_continents":"Tutti i continenti","filter_cuisine":"Cucina","filter_continent":"Continente","filter_dietary":"Dieta","filter_language":"Lingua","only_review":"Da rivedere","only_original_notes":"Note personali","reset_filters":"Ripristina","theme_toggle":"Cambia tema colore","theme_light":"Chiaro","theme_dark":"Scuro","showing_count":"Mostrati {shown} di {total} luoghi","badge_original_note":"Nota personale","badge_needs_review":"Da rivedere","badge_auto_note":"Nota generata","open_in_maps":"Apri in Google Maps","no_results_title":"Nessun luogo trovato","no_results_body":"Prova a rimuovere i filtri o a cercare un altro piatto, città o categoria.","reviews_count":"{count} recensioni","confidence_label":"Affidabilità: {pct}%","footer_privacy":"Esportazione statica offline — nessuna richiesta esterna. Creato con gmaps-favorites-organizer.","kml_description":"{total} luoghi organizzati in {categories} liste","kml_category_label":"Categoria","kml_cuisine_label":"Cucina","kml_rating_label":"Valutazione","kml_address_label":"Indirizzo","kml_link_label":"Link"},"continents":{"africa":"Africa","asia":"Asia","europe":"Europa","north_america":"Nord America","south_america":"Sud America","oceania":"Oceania e Pacifico","global":"Globale"},"dietary":{"vegan":"Vegano","vegetarian":"Vegetariano","halal":"Halal","kosher":"Kosher","gluten_free":"Senza glutine"},"cuisines":{"west_african":"Africa Occidentale","east_african":"Africa Orientale","north_african":"Nord Africa","southern_african":"Africa Australe","north_american":"Nordamericana","mexican":"Messicana","central_american_caribbean":"Centroamerica e Caraibi","andean_south_american":"Andina e Nord Sudamerica","southern_cone_brazilian":"Brasiliana e Cono Sud","turkish":"Turca","middle_eastern":"Mediorientale","south_asian":"Asia Meridionale","east_asian_chinese":"Cinese e Taiwanese","japanese":"Giapponese","korean":"Coreana","southeast_asian":"Sud-est Asiatico","central_asian_caucasian":"Asia Centrale e Caucaso","italian":"Italiana","french":"Francese","iberian":"Spagnola e Portoghese","greek_balkan":"Greca e Balcanica","central_european":"Europa Centrale","british_irish_benelux":"Britannica, Irlandese e Benelux","nordic":"Nordica","eastern_european":"Europa Orientale","oceanian_pacific":"Oceania e Pacifico"},"categories":{"fine_dining":"🍽️ Alta Cucina e Degustazione","kebab_doner":"🍢 Kebab, Döner e Shawarma","grill_bbq":"🔥 Griglia, BBQ e Affumicato","steak_meat":"🥩 Steakhouse e Carne","seafood":"🐟 Pesce e Crudi","sushi_japanese":"🍣 Sushi e Izakaya","noodles_ramen":"🍜 Ramen, Noodle e Pho","dumplings_dimsum":"🥟 Ravioli, Dim Sum e Mantı","curry_spice":"🍛 Curry, Biryani e Asia Meridionale","rice_braises":"🍚 Piatti di Riso, Tajine e Brasati","pizza_flatbread":"🍕 Pizza, Pide e Focacce","burgers_sandwiches":"🍔 Burger e Panini","tacos_latin":"🌮 Tacos, Arepas e Cucina Latina","soups_stews":"🍲 Zuppe, Stufati e Hotpot","local_comfort":"🥘 Cucina Tradizionale e Casalinga","world_restaurants":"🍴 Cucina dal Mondo e Ristoranti","street_food":"🌭 Street Food e Spuntini","breakfast_brunch":"🍳 Colazione e Brunch","bakery_pastry":"🥐 Forno, Pane e Lievitati","desserts_sweets":"🍰 Dolci e Pasticceria","ice_cream_gelato":"🍦 Gelato e Sorbetti","coffee_tea":"☕ Caffè, Tè e Caffetterie","bars_nightlife":"🍸 Bar, Pub e Vita Notturna","markets_deli":"🧀 Mercati, Gastronomia e Deli","sights_landmarks":"🏛️ Luoghi d'Interesse e Monumenti","museums_culture":"🖼️ Musei, Arte e Cultura","nature_beaches":"🏖️ Natura, Spiagge e Parchi","hotels_stays":"🏨 Hotel e Soggiorni","shopping":"🛍️ Shopping e Boutique","wellness_sport":"🧘 Benessere, Spa e Sport","transport_practical":"🚉 Trasporti e Utilità","other":"📍 Altro / Da rivedere","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Carne e Steakhouse","tr_kofte":"🧆 Köfte e Polpette","tr_kebap":"🍢 Kebab e Ocakbaşı","tr_pide":"🥨 Pide e Etli Ekmek","tr_doner":"🥙 Döner e Shawarma","tr_corba":"🍲 Zuppe e Paça","tr_esnaf":"🥘 Cucina Casalinga e Mantı","tr_burger":"🍔 Burger","tr_pizza":"🍕 Pizza","tr_sandvic":"🥪 Panini e Toast","tr_sokak":"🌭 Street Food","tr_sik_restoran":"🍽️ Alta Cucina e Cucina dal Mondo","tr_kahvalti":"🍳 Colazione e Brunch","tr_firin":"🥐 Forno e Croissant","tr_borek":"🥧 Börek, Simit e Katmer","tr_tatli":"🍰 Dolci e Pasticceria","tr_dondurma":"🍦 Gelato e Sorbetti","tr_gezi":"🏛️ Luoghi da Visitare","tr_sarkuteri":"🧀 Gastronomia e Mercato Gourmet","tr_balik":"🐟 Pesce e Meyhane","tr_asya":"🥢 Cucina Asiatica e Sushi","tr_kahve":"☕ Caffè e Caffetteria","tr_bar":"🍸 Bar, Pub e Notte"}},"ru":{"meta":{"code":"ru","name":"Russian","native_name":"Русский","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Атлас сохранённых мест","subtitle":"{total} мест • {categories} списков • сохранено {preserved} личных заметок","search_placeholder":"Поиск по названию, блюду, кухне, району или диете...","search_label":"Поиск мест","skip_to_content":"Перейти к местам","all_categories":"Все списки","all_cuisines":"Все кухни","all_continents":"Все континенты","filter_cuisine":"Кухня","filter_continent":"Континент","filter_dietary":"Питание","filter_language":"Язык","only_review":"Требует проверки","only_original_notes":"Личные заметки","reset_filters":"Сбросить","theme_toggle":"Переключить тему","theme_light":"Светлая","theme_dark":"Тёмная","showing_count":"Показано {shown} из {total} мест","badge_original_note":"Личная заметка","badge_needs_review":"Проверить","badge_auto_note":"Автозаметка","open_in_maps":"Открыть в Google Картах","no_results_title":"Подходящих мест не найдено","no_results_body":"Попробуйте сбросить фильтры или изменить поисковый запрос.","reviews_count":"{count} отзывов","confidence_label":"Уверенность: {pct}%","footer_privacy":"Автономный экспорт без внешних сетевых запросов. Создано в gmaps-favorites-organizer.","kml_description":"{total} мест в {categories} списках","kml_category_label":"Категория","kml_cuisine_label":"Кухня","kml_rating_label":"Рейтинг","kml_address_label":"Адрес","kml_link_label":"Ссылка"},"continents":{"africa":"Африка","asia":"Азия","europe":"Европа","north_america":"Северная Америка","south_america":"Южная Америка","oceania":"Океания и Тихий океан","global":"Мировая"},"dietary":{"vegan":"Веганское","vegetarian":"Вегетарианское","halal":"Халяль","kosher":"Кошерное","gluten_free":"Без глютена"},"cuisines":{"west_african":"Западноафриканская","east_african":"Восточноафриканская","north_african":"Североафриканская","southern_african":"Южноафриканская","north_american":"Североамериканская","mexican":"Мексиканская","central_american_caribbean":"Центральная Америка и Карибы","andean_south_american":"Андская и север Южной Америки","southern_cone_brazilian":"Бразильская и Южный конус","turkish":"Турецкая","middle_eastern":"Ближневосточная","south_asian":"Южноазиатская","east_asian_chinese":"Китайская и тайваньская","japanese":"Японская","korean":"Корейская","southeast_asian":"Юго-Восточная Азия","central_asian_caucasian":"Центральная Азия и Кавказ","italian":"Итальянская","french":"Французская","iberian":"Испанская и португальская","greek_balkan":"Греческая и балканская","central_european":"Центральноевропейская","british_irish_benelux":"Британская, ирландская и Бенилюкс","nordic":"Скандинавская","eastern_european":"Восточноевропейская","oceanian_pacific":"Океания и Тихий океан"},"categories":{"fine_dining":"🍽️ Высокая кухня и дегустации","kebab_doner":"🍢 Кебаб, дёнер и шаурма","grill_bbq":"🔥 Гриль, барбекю и коптильня","steak_meat":"🥩 Стейкхаус и мясо","seafood":"🐟 Рыба и морепродукты","sushi_japanese":"🍣 Суши и изакая","noodles_ramen":"🍜 Рамен, лапша и фо","dumplings_dimsum":"🥟 Пельмени, димсам и манты","curry_spice":"🍛 Карри, бирьяни и Южная Азия","rice_braises":"🍚 Блюда из риса, тажин и тушёное","pizza_flatbread":"🍕 Пицца, пиде и лепёшки","burgers_sandwiches":"🍔 Бургеры и сэндвичи","tacos_latin":"🌮 Тако, арепа и латиноамериканская кухня","soups_stews":"🍲 Супы, рагу и хотпот","local_comfort":"🥘 Традиционная и домашняя кухня","world_restaurants":"🍴 Кухни мира и рестораны","street_food":"🌭 Стритфуд и закуски","breakfast_brunch":"🍳 Завтраки и бранч","bakery_pastry":"🥐 Пекарня, хлеб и выпечка","desserts_sweets":"🍰 Десерты и кондитерская","ice_cream_gelato":"🍦 Мороженое и джелато","coffee_tea":"☕ Кофе, чай и кофейни","bars_nightlife":"🍸 Бары, пабы и ночная жизнь","markets_deli":"🧀 Рынки, деликатесы и гастрономия","sights_landmarks":"🏛️ Достопримечательности и памятники","museums_culture":"🖼️ Музеи, искусство и культура","nature_beaches":"🏖️ Природа, пляжи и парки","hotels_stays":"🏨 Отели и жильё","shopping":"🛍️ Шопинг и бутики","wellness_sport":"🧘 Спа, бани и спорт","transport_practical":"🚉 Транспорт и полезные места","other":"📍 Другое / Проверить","tr_lahmacun":"🫓 Лахмаджун","tr_steak":"🥩 Стейкхаус и мясо","tr_kofte":"🧆 Кёфте и котлеты","tr_kebap":"🍢 Кебаб и оджакбаши","tr_pide":"🥨 Пиде и этли экмек","tr_doner":"🥙 Дёнер и шаурма","tr_corba":"🍲 Супы и пача","tr_esnaf":"🥘 Домашняя кухня и манты","tr_burger":"🍔 Бургеры","tr_pizza":"🍕 Пицца","tr_sandvic":"🥪 Сэндвичи и тосты","tr_sokak":"🌭 Стритфуд","tr_sik_restoran":"🍽️ Высокая и мировая кухня","tr_kahvalti":"🍳 Завтраки и бранч","tr_firin":"🥐 Пекарня и круассаны","tr_borek":"🥧 Бёрек, симит и катмер","tr_tatli":"🍰 Десерты и кондитерская","tr_dondurma":"🍦 Мороженое и джелато","tr_gezi":"🏛️ Места для прогулок","tr_sarkuteri":"🧀 Гастрономия и гурме-рынок","tr_balik":"🐟 Рыба и мейхане","tr_asya":"🥢 Азиатская кухня и суши","tr_kahve":"☕ Кофе и кафе","tr_bar":"🍸 Бары, пабы и ночь"}},"ar":{"meta":{"code":"ar","name":"Arabic","native_name":"العربية","dir":"rtl"},"ui":{"dashboard_title":"{title}","default_title":"أطلس الأماكن المحفوظة","subtitle":"{total} مكان • {categories} قائمة • تم الحفاظ على {preserved} ملاحظة شخصية","search_placeholder":"ابحث عن مكان أو طبق أو مطبخ أو حي أو نظام غذائي...","search_label":"البحث في الأماكن","skip_to_content":"الانتقال إلى الأماكن","all_categories":"جميع القوائم","all_cuisines":"جميع المطابخ","all_continents":"جميع القارات","filter_cuisine":"المطبخ","filter_continent":"القارة","filter_dietary":"النظام الغذائي","filter_language":"اللغة","only_review":"يحتاج مراجعة","only_original_notes":"ملاحظاتي الأصلية","reset_filters":"إعادة ضبط","theme_toggle":"تبديل المظهر","theme_light":"فاتح","theme_dark":"داكن","showing_count":"عرض {shown} من أصل {total} مكان","badge_original_note":"ملاحظة أصلية","badge_needs_review":"للمراجعة","badge_auto_note":"ملاحظة مولّدة","open_in_maps":"فتح في خرائط جوجل","no_results_title":"لا توجد أماكن مطابقة","no_results_body":"جرّب مسح الفلاتر أو البحث عن طبق أو مدينة أو فئة أخرى.","reviews_count":"{count} مراجعة","confidence_label":"الثقة: {pct}%","footer_privacy":"تصدير ثابت يعمل دون إنترنت — بدون أي طلبات خارجية. تم إنشاؤه بواسطة gmaps-favorites-organizer.","kml_description":"{total} مكان منظم ضمن {categories} قائمة","kml_category_label":"الفئة","kml_cuisine_label":"المطبخ","kml_rating_label":"التقييم","kml_address_label":"العنوان","kml_link_label":"الرابط"},"continents":{"africa":"أفريقيا","asia":"آسيا","europe":"أوروبا","north_america":"أمريكا الشمالية","south_america":"أمريكا الجنوبية","oceania":"أوقيانوسيا والمحيط الهادئ","global":"عالمي"},"dietary":{"vegan":"نباتي صرف","vegetarian":"نباتي","halal":"حلال","kosher":"كوشير","gluten_free":"خالي من الغلوتين"},"cuisines":{"west_african":"غرب أفريقيا","east_african":"شرق أفريقيا","north_african":"شمال أفريقيا","southern_african":"جنوب أفريقيا","north_american":"أمريكا الشمالية","mexican":"مكسيكي","central_american_caribbean":"أمريكا الوسطى والكاريبي","andean_south_american":"الأنديز وشمال أمريكا الجنوبية","southern_cone_brazilian":"البرازيل والجنوب الأمريكي","turkish":"تركي","middle_eastern":"شرق أوسطي","south_asian":"جنوب آسيا","east_asian_chinese":"صيني وتايواني","japanese":"ياباني","korean":"كوري","southeast_asian":"جنوب شرق آسيا","central_asian_caucasian":"آسيا الوسطى والقوقاز","italian":"إيطالي","french":"فرنسي","iberian":"إسباني وبرتغالي","greek_balkan":"يوناني وبلقاني","central_european":"أوروبا الوسطى","british_irish_benelux":"بريطاني وأيرلندي وبنلوكس","nordic":"إسكندنافي","eastern_european":"أوروبا الشرقية","oceanian_pacific":"أوقيانوسيا والمحيط الهادئ"},"categories":{"fine_dining":"🍽️ مطاعم فاخرة وتذوق","kebab_doner":"🍢 كباب ودونر وشاورما","grill_bbq":"🔥 مشاوي وباربكيو وتدخين","steak_meat":"🥩 ستيك هاوس ولحوم","seafood":"🐟 مأكولات بحرية وأسماك","sushi_japanese":"🍣 سوشي وإيزاكايا","noodles_ramen":"🍜 رامن ونودلز وفو","dumplings_dimsum":"🥟 زلابية وديم سوم ومانتي","curry_spice":"🍛 كاري وبرياني وجنوب آسيا","rice_braises":"🍚 أطباق الأرز والطاجين واليخنات","pizza_flatbread":"🍕 بيتزا وبيده ومناقيش","burgers_sandwiches":"🍔 برجر وساندويتش","tacos_latin":"🌮 تاكو وأريبا ومطبخ لاتيني","soups_stews":"🍲 شوربات ويخنات وهوت بوت","local_comfort":"🥘 مأكولات تقليدية ومنزلية","world_restaurants":"🍴 المطبخ العالمي والمطاعم","street_food":"🌭 أكلات شعبية ووجبات خفيفة","breakfast_brunch":"🍳 فطور وبرانش","bakery_pastry":"🥐 مخبز وخبز ومعجنات","desserts_sweets":"🍰 حلويات وباتيسري","ice_cream_gelato":"🍦 آيس كريم وجيلاتو","coffee_tea":"☕ قهوة وشاي ومقاهي","bars_nightlife":"🍸 بارات وحياة ليلية","markets_deli":"🧀 أسواق وأطعمة مختارة","sights_landmarks":"🏛️ معالم سياحية وتاريخية","museums_culture":"🖼️ متاحف وفنون وثقافة","nature_beaches":"🏖️ طبيعة وشواطئ وحدائق","hotels_stays":"🏨 فنادق وإقامة","shopping":"🛍️ تسوق ومتاجر","wellness_sport":"🧘 استجمام وسبا ورياضة","transport_practical":"🚉 مواصلات وخدمات","other":"📍 أخرى / للمراجعة","tr_lahmacun":"🫓 لحم بعجين","tr_steak":"🥩 لحوم وستيك هاوس","tr_kofte":"🧆 كفتة","tr_kebap":"🍢 كباب ومشاوي","tr_pide":"🥨 بيده وإتلي إكمك","tr_doner":"🥙 دونر وشاورما","tr_corba":"🍲 شوربة وباجة","tr_esnaf":"🥘 أكلات منزلية ومانتي","tr_burger":"🍔 برجر","tr_pizza":"🍕 بيتزا","tr_sandvic":"🥪 ساندويتش وتوست","tr_sokak":"🌭 أكلات الشارع","tr_sik_restoran":"🍽️ مطاعم فاخرة وعالمية","tr_kahvalti":"🍳 فطور وبرانش","tr_firin":"🥐 مخبز وكرواسون","tr_borek":"🥧 بوريك وسميت وكتمر","tr_tatli":"🍰 حلويات وباتيسري","tr_dondurma":"🍦 آيس كريم وجيلاتو","tr_gezi":"🏛️ معالم ونقاط زيارة","tr_sarkuteri":"🧀 متاجر أطعمة فاخرة","tr_balik":"🐟 أسماك وميهانه","tr_asya":"🥢 مطبخ آسيوي وسوشي","tr_kahve":"☕ قهوة ومقهى","tr_bar":"🍸 بارات وسهرات"}},"hi":{"meta":{"code":"hi","name":"Hindi","native_name":"हिन्दी","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"सहेजे गए स्थानों का एटलस","subtitle":"{total} स्थान • {categories} सूचियाँ • {preserved} निजी नोट्स सुरक्षित","search_placeholder":"स्थान, व्यंजन, खान-पान, क्षेत्र या आहार टैग खोजें...","search_label":"स्थान खोजें","skip_to_content":"स्थानों पर जाएँ","all_categories":"सभी सूचियाँ","all_cuisines":"सभी व्यंजन शैलियाँ","all_continents":"सभी महाद्वीप","filter_cuisine":"व्यंजन शैली","filter_continent":"महाद्वीप","filter_dietary":"आहार","filter_language":"भाषा","only_review":"समीक्षा आवश्यक","only_original_notes":"मेरे मूल नोट्स","reset_filters":"रीसेट करें","theme_toggle":"थीम बदलें","theme_light":"हल्का","theme_dark":"गहरा","showing_count":"{total} में से {shown} स्थान दिख रहे हैं","badge_original_note":"मूल नोट","badge_needs_review":"समीक्षा करें","badge_auto_note":"स्वतः नोट","open_in_maps":"Google मैप्स में खोलें","no_results_title":"कोई मिलता-जुलता स्थान नहीं मिला","no_results_body":"फ़िल्टर साफ़ करें या किसी अन्य व्यंजन, शहर या श्रेणी की खोज करें।","reviews_count":"{count} समीक्षाएँ","confidence_label":"विश्वास: {pct}%","footer_privacy":"ऑफ़लाइन स्टैटिक निर्यात — कोई बाहरी नेटवर्क अनुरोध नहीं। gmaps-favorites-organizer द्वारा निर्मित।","kml_description":"{categories} सूचियों में व्यवस्थित {total} स्थान","kml_category_label":"श्रेणी","kml_cuisine_label":"व्यंजन शैली","kml_rating_label":"रेटिंग","kml_address_label":"पता","kml_link_label":"लिंक"},"continents":{"africa":"अफ़्रीका","asia":"एशिया","europe":"यूरोप","north_america":"उत्तरी अमेरिका","south_america":"दक्षिणी अमेरिका","oceania":"ओशिनिया और प्रशांत","global":"वैश्विक"},"dietary":{"vegan":"वीगन","vegetarian":"शाकाहारी","halal":"हलाल","kosher":"कोशेर","gluten_free":"ग्लूटेन-फ्री"},"cuisines":{"west_african":"पश्चिम अफ़्रीकी","east_african":"पूर्व अफ़्रीकी","north_african":"उत्तर अफ़्रीकी","southern_african":"दक्षिण अफ़्रीकी","north_american":"उत्तर अमेरिकी","mexican":"मेक्सिकन","central_american_caribbean":"मध्य अमेरिकी और कैरेबियाई","andean_south_american":"एंडियन और उत्तर दक्षिण अमेरिकी","southern_cone_brazilian":"ब्राज़ीलियाई और दक्षिणी शंकु","turkish":"तुर्की","middle_eastern":"मध्य पूर्वी","south_asian":"दक्षिण एशियाई","east_asian_chinese":"चीनी और ताइवानी","japanese":"जापानी","korean":"कोरियाई","southeast_asian":"दक्षिण-पूर्व एशियाई","central_asian_caucasian":"मध्य एशियाई और कॉकेशस","italian":"इतालवी","french":"फ़्रांसीसी","iberian":"स्पेनिश और पुर्तगाली","greek_balkan":"यूनानी और बाल्कन","central_european":"मध्य यूरोपीय","british_irish_benelux":"ब्रिटिश, आयरिश और बेनेलक्स","nordic":"नॉर्डिक","eastern_european":"पूर्वी यूरोपीय","oceanian_pacific":"ओशिनिया और प्रशांत"},"categories":{"fine_dining":"🍽️ फ़ाइन डाइनिंग और टेस्टिंग","kebab_doner":"🍢 कबाब, डोनर और शवर्मा","grill_bbq":"🔥 ग्रिल, बीबीक्यू और स्मोकहाउस","steak_meat":"🥩 स्टेकहाउस और मीट","seafood":"🐟 सीफ़ूड और मछली","sushi_japanese":"🍣 सुशी और इज़ाकाया","noodles_ramen":"🍜 रामेन, नूडल्स और फ़ो","dumplings_dimsum":"🥟 मोमो, डिम सम और मंटी","curry_spice":"🍛 करी, बिरयानी और दक्षिण एशियाई","rice_braises":"🍚 चावल व्यंजन, ताजीन और स्ट्यू","pizza_flatbread":"🍕 पिज़्ज़ा, पिडे और फ़्लैटब्रेड","burgers_sandwiches":"🍔 बर्गर और सैंडविच","tacos_latin":"🌮 टाकोस, अरेपा और लैटिन किचन","soups_stews":"🍲 सूप, स्ट्यू और हॉटपॉट","local_comfort":"🥘 पारंपरिक और घरेलू भोजन","world_restaurants":"🍴 विश्व व्यंजन और रेस्तरां","street_food":"🌭 स्ट्रीट फ़ूड और चाट-नाश्ता","breakfast_brunch":"🍳 नाश्ता और ब्रंच","bakery_pastry":"🥐 बेकरी, ब्रेड और पेस्ट्री","desserts_sweets":"🍰 मिठाइयाँ और डेज़र्ट","ice_cream_gelato":"🍦 आइसक्रीम और जिलेटो","coffee_tea":"☕ कॉफ़ी, चाय और कैफ़े","bars_nightlife":"🍸 बार, पब और नाइटलाइफ़","markets_deli":"🧀 बाज़ार, डेली और विशेष खाद्य","sights_landmarks":"🏛️ दर्शनीय स्थल और स्मारक","museums_culture":"🖼️ संग्रहालय, कला और संस्कृति","nature_beaches":"🏖️ प्रकृति, समुद्र तट और पार्क","hotels_stays":"🏨 होटल और ठहरना","shopping":"🛍️ शॉपिंग और बुटीक","wellness_sport":"🧘 वेलनेस, स्पा और खेल","transport_practical":"🚉 परिवहन और उपयोगी स्थान","other":"📍 अन्य / समीक्षा आवश्यक","tr_lahmacun":"🫓 लहमाजुन","tr_steak":"🥩 स्टेकहाउस और मीट","tr_kofte":"🧆 कोफ़्ते और मीटबॉल","tr_kebap":"🍢 कबाब और ओजाकबाशी","tr_pide":"🥨 पिडे और एतली एकमेक","tr_doner":"🥙 डोनर और शवर्मा","tr_corba":"🍲 सूप और पाचा","tr_esnaf":"🥘 घरेलू भोजन और मंटी","tr_burger":"🍔 बर्गर","tr_pizza":"🍕 पिज़्ज़ा","tr_sandvic":"🥪 सैंडविच और टोस्ट","tr_sokak":"🌭 स्ट्रीट फ़ूड","tr_sik_restoran":"🍽️ फ़ाइन डाइनिंग और विश्व व्यंजन","tr_kahvalti":"🍳 नाश्ता और ब्रंच","tr_firin":"🥐 बेकरी और क्रोइसैन","tr_borek":"🥧 बोरेक, सिमित और कतमेर","tr_tatli":"🍰 मिठाइयाँ और पेस्ट्री","tr_dondurma":"🍦 आइसक्रीम और जिलेटो","tr_gezi":"🏛️ दर्शनीय स्थल","tr_sarkuteri":"🧀 डेली और गॉरमेट मार्केट","tr_balik":"🐟 सीफ़ूड और मेहाने","tr_asya":"🥢 एशियाई व्यंजन और सुशी","tr_kahve":"☕ कॉफ़ी और कैफ़े","tr_bar":"🍸 बार, पब और रात्रि जीवन"}},"id":{"meta":{"code":"id","name":"Indonesian","native_name":"Bahasa Indonesia","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Atlas Tempat Tersimpan","subtitle":"{total} tempat • {categories} daftar • {preserved} catatan asli dipertahankan","search_placeholder":"Cari tempat, hidangan, masakan, area, atau label diet...","search_label":"Cari tempat","skip_to_content":"Lompat ke daftar tempat","all_categories":"Semua daftar","all_cuisines":"Semua masakan","all_continents":"Semua benua","filter_cuisine":"Masakan","filter_continent":"Benua","filter_dietary":"Diet","filter_language":"Bahasa","only_review":"Perlu ditinjau","only_original_notes":"Catatan asli","reset_filters":"Atur ulang","theme_toggle":"Ganti tema warna","theme_light":"Terang","theme_dark":"Gelap","showing_count":"Menampilkan {shown} dari {total} tempat","badge_original_note":"Catatan asli","badge_needs_review":"Tinjau","badge_auto_note":"Catatan otomatis","open_in_maps":"Buka di Google Maps","no_results_title":"Tidak ada tempat yang cocok","no_results_body":"Coba hapus filter atau cari hidangan, kota, atau kategori lain.","reviews_count":"{count} ulasan","confidence_label":"Keyakinan: {pct}%","footer_privacy":"Ekspor statis luring — tanpa permintaan jaringan eksternal. Dibuat oleh gmaps-favorites-organizer.","kml_description":"{total} tempat terorganisir dalam {categories} daftar","kml_category_label":"Kategori","kml_cuisine_label":"Masakan","kml_rating_label":"Peringkat","kml_address_label":"Alamat","kml_link_label":"Tautan"},"continents":{"africa":"Afrika","asia":"Asia","europe":"Eropa","north_america":"Amerika Utara","south_america":"Amerika Selatan","oceania":"Oseania \u0026 Pasifik","global":"Global"},"dietary":{"vegan":"Vegan","vegetarian":"Vegetarian","halal":"Halal","kosher":"Kosher","gluten_free":"Bebas gluten"},"cuisines":{"west_african":"Afrika Barat","east_african":"Afrika Timur","north_african":"Afrika Utara","southern_african":"Afrika Bagian Selatan","north_american":"Amerika Utara","mexican":"Meksiko","central_american_caribbean":"Amerika Tengah \u0026 Karibia","andean_south_american":"Andes \u0026 Amerika Selatan Utara","southern_cone_brazilian":"Brasil \u0026 Kerucut Selatan","turkish":"Turki","middle_eastern":"Timur Tengah","south_asian":"Asia Selatan","east_asian_chinese":"Tiongkok \u0026 Taiwan","japanese":"Jepang","korean":"Korea","southeast_asian":"Asia Tenggara","central_asian_caucasian":"Asia Tengah \u0026 Kaukasus","italian":"Italia","french":"Prancis","iberian":"Spanyol \u0026 Portugal","greek_balkan":"Yunani \u0026 Balkan","central_european":"Eropa Tengah","british_irish_benelux":"Inggris, Irlandia \u0026 Benelux","nordic":"Nordik","eastern_european":"Eropa Timur","oceanian_pacific":"Oseania \u0026 Pasifik"},"categories":{"fine_dining":"🍽️ Fine Dining \u0026 Pencicipan","kebab_doner":"🍢 Kebab, Doner \u0026 Shawarma","grill_bbq":"🔥 Panggang, BBQ \u0026 Asap","steak_meat":"🥩 Steakhouse \u0026 Daging","seafood":"🐟 Makanan Laut \u0026 Ikan","sushi_japanese":"🍣 Sushi \u0026 Izakaya","noodles_ramen":"🍜 Mi, Ramen \u0026 Pho","dumplings_dimsum":"🥟 Pangsit, Dim Sum \u0026 Manti","curry_spice":"🍛 Kari, Biryani \u0026 Asia Selatan","rice_braises":"🍚 Hidangan Nasi, Tagine \u0026 Masakan Berbumbu","pizza_flatbread":"🍕 Pizza, Pide \u0026 Roti Pipih","burgers_sandwiches":"🍔 Burger \u0026 Roti Lapis","tacos_latin":"🌮 Tako, Arepa \u0026 Dapur Latin","soups_stews":"🍲 Sup, Soto \u0026 Hotpot","local_comfort":"🥘 Masakan Tradisional \u0026 Rumahan","world_restaurants":"🍴 Kuliner Dunia \u0026 Restoran","street_food":"🌭 Jajanan Kaki Lima \u0026 Camilan","breakfast_brunch":"🍳 Sarapan \u0026 Brunch","bakery_pastry":"🥐 Toko Roti \u0026 Kue Kering","desserts_sweets":"🍰 Hidangan Penutup \u0026 Patiseri","ice_cream_gelato":"🍦 Es Krim \u0026 Gelato","coffee_tea":"☕ Kopi, Teh \u0026 Kafe","bars_nightlife":"🍸 Bar, Pub \u0026 Hiburan Malam","markets_deli":"🧀 Pasar, Deli \u0026 Bahan Khusus","sights_landmarks":"🏛️ Wisata \u0026 Tengara","museums_culture":"🖼️ Museum, Seni \u0026 Budaya","nature_beaches":"🏖️ Alam, Pantai \u0026 Taman","hotels_stays":"🏨 Hotel \u0026 Penginapan","shopping":"🛍️ Belanja \u0026 Butik","wellness_sport":"🧘 Kesehatan, Spa \u0026 Olahraga","transport_practical":"🚉 Transportasi \u0026 Praktis","other":"📍 Lainnya / Perlu Tinjauan","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Steakhouse \u0026 Daging","tr_kofte":"🧆 Kofte \u0026 Bakso Panggang","tr_kebap":"🍢 Kebab \u0026 Ocakbasi","tr_pide":"🥨 Pide \u0026 Etli Ekmek","tr_doner":"🥙 Doner \u0026 Shawarma","tr_corba":"🍲 Sup \u0026 Paca","tr_esnaf":"🥘 Masakan Rumahan \u0026 Manti","tr_burger":"🍔 Burger","tr_pizza":"🍕 Pizza","tr_sandvic":"🥪 Roti Lapis \u0026 Roti Bakar","tr_sokak":"🌭 Jajanan Kaki Lima","tr_sik_restoran":"🍽️ Fine Dining \u0026 Masakan Dunia","tr_kahvalti":"🍳 Sarapan \u0026 Brunch","tr_firin":"🥐 Toko Roti \u0026 Croissant","tr_borek":"🥧 Borek, Simit \u0026 Katmer","tr_tatli":"🍰 Hidangan Penutup \u0026 Patiseri","tr_dondurma":"🍦 Es Krim \u0026 Gelato","tr_gezi":"🏛️ Tempat Wisata","tr_sarkuteri":"🧀 Deli \u0026 Pasar Gurme","tr_balik":"🐟 Makanan Laut \u0026 Meyhane","tr_asya":"🥢 Masakan Asia \u0026 Sushi","tr_kahve":"☕ Kopi \u0026 Kafe","tr_bar":"🍸 Bar, Pub \u0026 Malam"}},"ja":{"meta":{"code":"ja","name":"Japanese","native_name":"日本語","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"保存した場所アトラス","subtitle":"{total}件の場所 • {categories}リスト • {preserved}件の個人メモを保持","search_placeholder":"店名、料理、ジャンル、エリア、食事タグを検索...","search_label":"場所を検索","skip_to_content":"場所一覧へスキップ","all_categories":"すべてのリスト","all_cuisines":"すべての料理ジャンル","all_continents":"すべての地域","filter_cuisine":"料理ジャンル","filter_continent":"地域","filter_dietary":"食事対応","filter_language":"言語","only_review":"要確認","only_original_notes":"自分のメモ","reset_filters":"リセット","theme_toggle":"テーマ切替","theme_light":"ライト","theme_dark":"ダーク","showing_count":"{total}件中 {shown}件を表示","badge_original_note":"自分のメモ","badge_needs_review":"要確認","badge_auto_note":"自動メモ","open_in_maps":"Google マップで開く","no_results_title":"該当する場所がありません","no_results_body":"フィルターを解除するか、別の料理名・都市・カテゴリで検索してください。","reviews_count":"{count}件のクチコミ","confidence_label":"信頼度: {pct}%","footer_privacy":"完全オフライン出力 — 外部通信は一切行いません。gmaps-favorites-organizer で生成。","kml_description":"{categories}リストに整理された{total}件の場所","kml_category_label":"カテゴリ","kml_cuisine_label":"料理","kml_rating_label":"評価","kml_address_label":"住所","kml_link_label":"リンク"},"continents":{"africa":"アフリカ","asia":"アジア","europe":"ヨーロッパ","north_america":"北アメリカ","south_america":"南アメリカ","oceania":"オセアニア・太平洋","global":"グローバル"},"dietary":{"vegan":"ヴィーガン","vegetarian":"ベジタリアン","halal":"ハラール","kosher":"コーシャー","gluten_free":"グルテンフリー"},"cuisines":{"west_african":"西アフリカ料理","east_african":"東アフリカ料理","north_african":"北アフリカ料理","southern_african":"南部アフリカ料理","north_american":"北米料理","mexican":"メキシコ料理","central_american_caribbean":"中米・カリブ料理","andean_south_american":"アンデス・南米北部料理","southern_cone_brazilian":"ブラジル・南米南部料理","turkish":"トルコ料理","middle_eastern":"中東料理","south_asian":"南アジア料理","east_asian_chinese":"中華・台湾料理","japanese":"日本料理","korean":"韓国料理","southeast_asian":"東南アジア料理","central_asian_caucasian":"中央アジア・コーカサス料理","italian":"イタリア料理","french":"フランス料理","iberian":"スペイン・ポルトガル料理","greek_balkan":"ギリシャ・バルカン料理","central_european":"中欧料理","british_irish_benelux":"イギリス・アイルランド・ベネルクス料理","nordic":"北欧料理","eastern_european":"東欧料理","oceanian_pacific":"オセアニア・太平洋料理"},"categories":{"fine_dining":"🍽️ ファインダイニング・コース","kebab_doner":"🍢 ケバブ・ドネル・シャワルマ","grill_bbq":"🔥 グリル・BBQ・炭火焼き","steak_meat":"🥩 ステーキ・肉料理","seafood":"🐟 シーフード・海鮮","sushi_japanese":"🍣 寿司・居酒屋","noodles_ramen":"🍜 ラーメン・麺類・フォー","dumplings_dimsum":"🥟 餃子・点心・マントゥ","curry_spice":"🍛 カレー・ビリヤニ・南アジア料理","rice_braises":"🍚 米料理・タジン・煮込み料理","pizza_flatbread":"🍕 ピザ・ピデ・フラットブレッド","burgers_sandwiches":"🍔 ハンバーガー・サンドイッチ","tacos_latin":"🌮 タコス・アレパ・ラテン料理","soups_stews":"🍲 スープ・シチュー・火鍋","local_comfort":"🥘 郷土料理・家庭料理","world_restaurants":"🍴 世界の料理・レストラン","street_food":"🌭 ストリートフード・軽食","breakfast_brunch":"🍳 朝食・ブランチ","bakery_pastry":"🥐 ベーカリー・パン","desserts_sweets":"🍰 スイーツ・パティスリー","ice_cream_gelato":"🍦 アイスクリーム・ジェラート","coffee_tea":"☕ コーヒー・お茶・カフェ","bars_nightlife":"🍸 バー・パブ・ナイトライフ","markets_deli":"🧀 市場・デリ・食材店","sights_landmarks":"🏛️ 観光名所・ランドマーク","museums_culture":"🖼️ 美術館・博物館・文化","nature_beaches":"🏖️ 自然・ビーチ・公園","hotels_stays":"🏨 ホテル・宿泊","shopping":"🛍️ ショッピング・ブティック","wellness_sport":"🧘 温泉・スパ・スポーツ","transport_practical":"🚉 交通・実用スポット","other":"📍 その他 / 要確認","tr_lahmacun":"🫓 ラフマジュン","tr_steak":"🥩 ステーキ・肉料理","tr_kofte":"🧆 キョフテ・ミートボール","tr_kebap":"🍢 ケバブ・オジャクバシュ","tr_pide":"🥨 ピデ・エトリエクメク","tr_doner":"🥙 ドネル・シャワルマ","tr_corba":"🍲 スープ・パチャ","tr_esnaf":"🥘 家庭料理・マントゥ","tr_burger":"🍔 ハンバーガー","tr_pizza":"🍕 ピザ","tr_sandvic":"🥪 サンドイッチ・トースト","tr_sokak":"🌭 ストリートフード","tr_sik_restoran":"🍽️ ファインダイニング・世界料理","tr_kahvalti":"🍳 朝食・ブランチ","tr_firin":"🥐 ベーカリー・クロワッサン","tr_borek":"🥧 ボレク・シミット・カトメル","tr_tatli":"🍰 スイーツ・パティスリー","tr_dondurma":"🍦 アイス・ジェラート","tr_gezi":"🏛️ 観光・見どころ","tr_sarkuteri":"🧀 デリ・グルメ市場","tr_balik":"🐟 海鮮・メイハネ","tr_asya":"🥢 アジア料理・寿司","tr_kahve":"☕ コーヒー・カフェ","tr_bar":"🍸 バー・パブ・夜"}},"ko":{"meta":{"code":"ko","name":"Korean","native_name":"한국어","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"저장한 장소 아틀라스","subtitle":"{total}개 장소 • {categories}개 목록 • 기존 메모 {preserved}개 보존","search_placeholder":"장소, 메뉴, 요리, 동네 또는 식단 태그 검색...","search_label":"장소 검색","skip_to_content":"장소 목록으로 건너뛰기","all_categories":"전체 목록","all_cuisines":"전체 요리","all_continents":"전체 대륙","filter_cuisine":"요리","filter_continent":"대륙","filter_dietary":"식단","filter_language":"언어","only_review":"검토 필요","only_original_notes":"내 원래 메모","reset_filters":"초기화","theme_toggle":"색상 테마 전환","theme_light":"라이트","theme_dark":"다크","showing_count":"전체 {total}곳 중 {shown}곳 표시","badge_original_note":"내 메모","badge_needs_review":"검토 필요","badge_auto_note":"자동 메모","open_in_maps":"Google 지도에서 열기","no_results_title":"일치하는 장소가 없습니다","no_results_body":"필터를 초기화하거나 다른 메뉴, 도시 또는 카테고리를 검색해 보세요.","reviews_count":"리뷰 {count}개","confidence_label":"신뢰도: {pct}%","footer_privacy":"오프라인 정적 내보내기 — 외부 네트워크 요청 없음. gmaps-favorites-organizer로 생성.","kml_description":"{categories}개 목록으로 정리된 {total}개 장소","kml_category_label":"카테고리","kml_cuisine_label":"요리","kml_rating_label":"평점","kml_address_label":"주소","kml_link_label":"링크"},"continents":{"africa":"아프리카","asia":"아시아","europe":"유럽","north_america":"북아메리카","south_america":"남아메리카","oceania":"오세아니아·태평양","global":"글로벌"},"dietary":{"vegan":"비건","vegetarian":"채식","halal":"할랄","kosher":"코셔","gluten_free":"글루텐 프리"},"cuisines":{"west_african":"서아프리카","east_african":"동아프리카","north_african":"북아프리카","southern_african":"남아프리카","north_american":"북미","mexican":"멕시코","central_american_caribbean":"중미·카리브","andean_south_american":"안데스·남미 북부","southern_cone_brazilian":"브라질·남미 남부","turkish":"튀르키예","middle_eastern":"중동","south_asian":"남아시아","east_asian_chinese":"중식·대만","japanese":"일식","korean":"한식","southeast_asian":"동남아시아","central_asian_caucasian":"중앙아시아·코카서스","italian":"이탈리아","french":"프랑스","iberian":"스페인·포르투갈","greek_balkan":"그리스·발칸","central_european":"중부 유럽","british_irish_benelux":"영국·아일랜드·베네룩스","nordic":"북유럽","eastern_european":"동유럽","oceanian_pacific":"오세아니아·태평양"},"categories":{"fine_dining":"🍽️ 파인 다이닝·테이스팅","kebab_doner":"🍢 케밥·되네르·샤와르마","grill_bbq":"🔥 그릴·바비큐·훈연","steak_meat":"🥩 스테이크·고기","seafood":"🐟 해산물·생선","sushi_japanese":"🍣 스시·이자카야","noodles_ramen":"🍜 라멘·면요리·쌀국수","dumplings_dimsum":"🥟 만두·딤섬·만티","curry_spice":"🍛 커리·비리야니·남아시아 요리","rice_braises":"🍚 밥 요리·타진·찜 요리","pizza_flatbread":"🍕 피자·피데·플랫브레드","burgers_sandwiches":"🍔 버거·샌드위치","tacos_latin":"🌮 타코·아레파·라틴 요리","soups_stews":"🍲 국물·찌개·훠궈","local_comfort":"🥘 전통 요리·가정식","world_restaurants":"🍴 세계 요리·레스토랑","street_food":"🌭 길거리 음식·분식","breakfast_brunch":"🍳 아침·브런치","bakery_pastry":"🥐 베이커리·빵","desserts_sweets":"🍰 디저트·파티세리","ice_cream_gelato":"🍦 아이스크림·젤라또","coffee_tea":"☕ 커피·차·카페","bars_nightlife":"🍸 바·펍·나이트라이프","markets_deli":"🧀 시장·델리·식재료","sights_landmarks":"🏛️ 명소·랜드마크","museums_culture":"🖼️ 박물관·미술·문화","nature_beaches":"🏖️ 자연·해변·공원","hotels_stays":"🏨 호텔·숙소","shopping":"🛍️ 쇼핑·부티크","wellness_sport":"🧘 스파·온천·스포츠","transport_practical":"🚉 교통·실용 장소","other":"📍 기타 / 검토 필요","tr_lahmacun":"🫓 라흐마준","tr_steak":"🥩 스테이크·고기","tr_kofte":"🧆 쾨프테·미트볼","tr_kebap":"🍢 케밥·오작바시","tr_pide":"🥨 피데·에틀리 에크멕","tr_doner":"🥙 되네르·샤와르마","tr_corba":"🍲 수프·파차","tr_esnaf":"🥘 가정식·만티","tr_burger":"🍔 버거","tr_pizza":"🍕 피자","tr_sandvic":"🥪 샌드위치·토스트","tr_sokak":"🌭 길거리 음식","tr_sik_restoran":"🍽️ 파인 다이닝·세계 요리","tr_kahvalti":"🍳 아침·브런치","tr_firin":"🥐 베이커리·크루아상","tr_borek":"🥧 뵈렉·시미트·카트메르","tr_tatli":"🍰 디저트·파티세리","tr_dondurma":"🍦 아이스크림·젤라또","tr_gezi":"🏛️ 여행 명소","tr_sarkuteri":"🧀 델리·고메 마켓","tr_balik":"🐟 해산물·메이하네","tr_asya":"🥢 아시아 요리·스시","tr_kahve":"☕ 커피·카페","tr_bar":"🍸 바·펍·밤문화"}},"zh-Hans":{"meta":{"code":"zh-Hans","name":"Chinese (Simplified)","native_name":"简体中文","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"收藏地点地图集","subtitle":"{total} 个地点 • {categories} 个清单 • 已保留 {preserved} 条个人备注","search_placeholder":"搜索地点、菜品、菜系、街区或饮食标签...","search_label":"搜索地点","skip_to_content":"跳至地点列表","all_categories":"全部清单","all_cuisines":"全部菜系","all_continents":"全部大洲","filter_cuisine":"菜系","filter_continent":"大洲","filter_dietary":"饮食标签","filter_language":"语言","only_review":"待复核","only_original_notes":"个人备注","reset_filters":"重置","theme_toggle":"切换浅色/深色主题","theme_light":"浅色","theme_dark":"深色","showing_count":"显示 {shown} / {total} 个地点","badge_original_note":"个人备注","badge_needs_review":"待复核","badge_auto_note":"自动备注","open_in_maps":"在 Google 地图中打开","no_results_title":"没有匹配的地点","no_results_body":"请尝试清除筛选条件，或搜索其他菜品、城市或分类。","reviews_count":"{count} 条评价","confidence_label":"置信度：{pct}%","footer_privacy":"离线静态导出 — 零外部网络请求。由 gmaps-favorites-organizer 生成。","kml_description":"已整理至 {categories} 个清单中的 {total} 个地点","kml_category_label":"分类","kml_cuisine_label":"菜系","kml_rating_label":"评分","kml_address_label":"地址","kml_link_label":"链接"},"continents":{"africa":"非洲","asia":"亚洲","europe":"欧洲","north_america":"北美洲","south_america":"南美洲","oceania":"大洋洲与太平洋","global":"全球"},"dietary":{"vegan":"纯素","vegetarian":"素食","halal":"清真","kosher":"犹太洁食","gluten_free":"无麸质"},"cuisines":{"west_african":"西非菜","east_african":"东非菜","north_african":"北非菜","southern_african":"南部非洲菜","north_american":"北美菜","mexican":"墨西哥菜","central_american_caribbean":"中美洲与加勒比菜","andean_south_american":"安第斯与南美北部菜","southern_cone_brazilian":"巴西与南锥体菜","turkish":"土耳其菜","middle_eastern":"中东菜","south_asian":"南亚菜","east_asian_chinese":"中餐与台湾菜","japanese":"日本料理","korean":"韩国料理","southeast_asian":"东南亚菜","central_asian_caucasian":"中亚与高加索菜","italian":"意大利菜","french":"法国菜","iberian":"西班牙与葡萄牙菜","greek_balkan":"希腊与巴尔干菜","central_european":"中欧菜","british_irish_benelux":"英爱与荷比卢菜","nordic":"北欧菜","eastern_european":"东欧菜","oceanian_pacific":"大洋洲与太平洋菜"},"categories":{"fine_dining":"🍽️ 精致餐饮与品鉴","kebab_doner":"🍢 烤肉串、旋转烤肉与沙威玛","grill_bbq":"🔥 烧烤、炭烤与烟熏","steak_meat":"🥩 牛排馆与肉类","seafood":"🐟 海鲜与生蚝吧","sushi_japanese":"🍣 寿司与居酒屋","noodles_ramen":"🍜 拉面、面食与河粉","dumplings_dimsum":"🥟 饺子、点心与曼提","curry_spice":"🍛 咖喱、印度香饭与南亚菜","rice_braises":"🍚 米饭料理、塔吉锅与慢炖菜","pizza_flatbread":"🍕 披萨、皮德与烤饼","burgers_sandwiches":"🍔 汉堡与三明治","tacos_latin":"🌮 塔可、玉米饼与拉美料理","soups_stews":"🍲 汤品、炖菜与火锅","local_comfort":"🥘 传统菜与家常菜","world_restaurants":"🍴 世界料理与餐厅","street_food":"🌭 街头小吃与零食","breakfast_brunch":"🍳 早餐与早午餐","bakery_pastry":"🥐 面包店与酥点","desserts_sweets":"🍰 甜品与法式糕点","ice_cream_gelato":"🍦 冰淇淋与意式雪糕","coffee_tea":"☕ 咖啡、茶馆与咖啡厅","bars_nightlife":"🍸 酒吧、酒馆与夜生活","markets_deli":"🧀 集市、熟食与特色食材","sights_landmarks":"🏛️ 景点与地标","museums_culture":"🖼️ 博物馆、艺术与文化","nature_beaches":"🏖️ 自然、海滩与公园","hotels_stays":"🏨 酒店与住宿","shopping":"🛍️ 购物与精品店","wellness_sport":"🧘 温泉、水疗与运动","transport_practical":"🚉 交通与实用地点","other":"📍 其他 / 待复核","tr_lahmacun":"🫓 拉马俊薄饼","tr_steak":"🥩 牛排馆与肉类","tr_kofte":"🧆 肉丸与烤肉饼","tr_kebap":"🍢 烤肉与炭火馆","tr_pide":"🥨 皮德与肉饼","tr_doner":"🥙 旋转烤肉与沙威玛","tr_corba":"🍲 传统汤馆","tr_esnaf":"🥘 家常菜与曼提","tr_burger":"🍔 汉堡","tr_pizza":"🍕 披萨","tr_sandvic":"🥪 三明治与吐司","tr_sokak":"🌭 街头小吃","tr_sik_restoran":"🍽️ 精致餐饮与世界美食","tr_kahvalti":"🍳 早餐与早午餐","tr_firin":"🥐 面包房与可颂","tr_borek":"🥧 酥皮派与芝麻圈","tr_tatli":"🍰 甜品与糕点","tr_dondurma":"🍦 冰淇淋与意式雪糕","tr_gezi":"🏛️ 游览景点","tr_sarkuteri":"🧀 熟食与美食市集","tr_balik":"🐟 海鲜与小酒馆","tr_asya":"🥢 亚洲菜与寿司","tr_kahve":"☕ 咖啡与咖啡厅","tr_bar":"🍸 酒吧与夜生活"}},"sw":{"meta":{"code":"sw","name":"Swahili","native_name":"Kiswahili","dir":"ltr"},"ui":{"dashboard_title":"{title}","default_title":"Atlasi ya Maeneo Yaliyohifadhiwa","subtitle":"Maeneo {total} • Orodha {categories} • Maelezo yako {preserved} yamehifadhiwa","search_placeholder":"Tafuta mahali, chakula, mapishi, mtaa au lebo ya mlo...","search_label":"Tafuta maeneo","skip_to_content":"Ruka hadi kwenye maeneo","all_categories":"Orodha zote","all_cuisines":"Mapishi yote","all_continents":"Mabara yote","filter_cuisine":"Mapishi","filter_continent":"Bara","filter_dietary":"Mlo","filter_language":"Lugha","only_review":"Inahitaji ukaguzi","only_original_notes":"Maelezo yangu","reset_filters":"Weka upya","theme_toggle":"Badilisha mandhari","theme_light":"Nuru","theme_dark":"Giza","showing_count":"Inaonyesha maeneo {shown} kati ya {total}","badge_original_note":"Maelezo yako","badge_needs_review":"Kagua","badge_auto_note":"Maelezo ya kiotomatiki","open_in_maps":"Fungua katika Google Maps","no_results_title":"Hakuna maeneo yanayolingana","no_results_body":"Jaribu kufuta vichujio au tafuta chakula, mji au kategoria nyingine.","reviews_count":"Maoni {count}","confidence_label":"Uhakika: {pct}%","footer_privacy":"Hamisho la nje ya mtandao — hakuna maombi ya nje. Imetengenezwa na gmaps-favorites-organizer.","kml_description":"Maeneo {total} yaliyopangwa katika orodha {categories}","kml_category_label":"Kategoria","kml_cuisine_label":"Mapishi","kml_rating_label":"Ukadiriaji","kml_address_label":"Anwani","kml_link_label":"Kiungo"},"continents":{"africa":"Afrika","asia":"Asia","europe":"Ulaya","north_america":"Amerika Kaskazini","south_america":"Amerika Kusini","oceania":"Oceania na Pasifiki","global":"Duniani kote"},"dietary":{"vegan":"Vegan","vegetarian":"Mboga mboga","halal":"Halali","kosher":"Kosher","gluten_free":"Bila gluteni"},"cuisines":{"west_african":"Afrika Magharibi","east_african":"Afrika Mashariki","north_african":"Afrika Kaskazini","southern_african":"Afrika Kusini","north_american":"Amerika Kaskazini","mexican":"Meksiko","central_american_caribbean":"Amerika ya Kati na Karibiani","andean_south_american":"Andes na Kaskazini mwa Amerika Kusini","southern_cone_brazilian":"Brazili na Kusini mwa Amerika","turkish":"Kituruki","middle_eastern":"Mashariki ya Kati","south_asian":"Asia Kusini","east_asian_chinese":"Kichina na Kitaiwani","japanese":"Kijapani","korean":"Kikorea","southeast_asian":"Asia Kusini-Mashariki","central_asian_caucasian":"Asia ya Kati na Kaukazi","italian":"Kiitaliano","french":"Kifaransa","iberian":"Kihispania na Kireno","greek_balkan":"Kigiriki na Balkani","central_european":"Ulaya ya Kati","british_irish_benelux":"Uingereza, Ireland na Benelux","nordic":"Skandinavia","eastern_european":"Ulaya Mashariki","oceanian_pacific":"Oceania na Pasifiki"},"categories":{"fine_dining":"🍽️ Migahawa ya Kifahari","kebab_doner":"🍢 Kebabu, Doner na Shawarma","grill_bbq":"🔥 Nyama Choma na Barbekyu","steak_meat":"🥩 Nyama na Steakhouse","seafood":"🐟 Samaki na Vyakula vya Baharini","sushi_japanese":"🍣 Sushi na Izakaya","noodles_ramen":"🍜 Tambi, Ramen na Pho","dumplings_dimsum":"🥟 Dumplings, Dim Sum na Manti","curry_spice":"🍛 Mchuzi, Biriani na Asia ya Kusini","rice_braises":"🍚 Vyakula vya Wali, Tajini na Mchuzi Mzito","pizza_flatbread":"🍕 Piza, Pide na Mikate Bapa","burgers_sandwiches":"🍔 Baga na Sandwichi","tacos_latin":"🌮 Tako, Arepa na Mapishi ya Kilatini","soups_stews":"🍲 Supu, Mchuzi na Hotpot","local_comfort":"🥘 Vyakula vya Asili na Nyumbani","world_restaurants":"🍴 Vyakula vya Dunia na Mikahawa","street_food":"🌭 Vyakula vya Mitaani na Vitafunio","breakfast_brunch":"🍳 Kifungua Kinywa na Brunch","bakery_pastry":"🥐 Mikate na Maandazi","desserts_sweets":"🍰 Vitindamlo na Keki","ice_cream_gelato":"🍦 Aiskrimu na Gelato","coffee_tea":"☕ Kahawa, Chai na Mikahawa","bars_nightlife":"🍸 Baa, Pub na Burudani ya Usiku","markets_deli":"🧀 Masoko na Maduka ya Vyakula","sights_landmarks":"🏛️ Vivutio na Alama za Kihistoria","museums_culture":"🖼️ Makumbusho, Sanaa na Utamaduni","nature_beaches":"🏖️ Asili, Fukwe na Hifadhi","hotels_stays":"🏨 Hoteli na Malazi","shopping":"🛍️ Ununuzi na Maduka","wellness_sport":"🧘 Afya, Spa na Michezo","transport_practical":"🚉 Usafiri na Huduma","other":"📍 Nyingine / Inahitaji Ukaguzi","tr_lahmacun":"🫓 Lahmacun","tr_steak":"🥩 Nyama na Steakhouse","tr_kofte":"🧆 Kofte na Nyama za Duara","tr_kebap":"🍢 Kebabu na Ocakbasi","tr_pide":"🥨 Pide na Etli Ekmek","tr_doner":"🥙 Doner na Shawarma","tr_corba":"🍲 Supu na Paca","tr_esnaf":"🥘 Vyakula vya Nyumbani na Manti","tr_burger":"🍔 Baga","tr_pizza":"🍕 Piza","tr_sandvic":"🥪 Sandwichi na Tosti","tr_sokak":"🌭 Vyakula vya Mitaani","tr_sik_restoran":"🍽️ Migahawa ya Kifahari na Dunia","tr_kahvalti":"🍳 Kifungua Kinywa na Brunch","tr_firin":"🥐 Mikate na Croissant","tr_borek":"🥧 Borek, Simit na Katmer","tr_tatli":"🍰 Vitindamlo na Keki","tr_dondurma":"🍦 Aiskrimu na Gelato","tr_gezi":"🏛️ Vivutio vya Kutembelea","tr_sarkuteri":"🧀 Duka la Vyakula Maalum","tr_balik":"🐟 Samaki na Meyhane","tr_asya":"🥢 Mapishi ya Asia na Sushi","tr_kahve":"☕ Kahawa na Mkahawa","tr_bar":"🍸 Baa, Pub na Usiku"}}}}</script>
+  <script>
+    (function () {
+      "use strict";
+      const dataEl = document.getElementById("atlas-data");
+      const DATA = JSON.parse(dataEl.textContent || "{}");
+      const PLACES = Array.isArray(DATA.places) ? DATA.places : [];
+      const LOCALES = DATA.locales || {};
+
+      function own(obj, key) {
+        return obj != null && Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined;
+      }
+
+      const params = new URLSearchParams(window.location.search || "");
+      const qLang = params.get("lang");
+      const qTheme = params.get("theme");
+
+      const initialLang = (qLang && own(LOCALES, qLang))
+        ? qLang
+        : (DATA.defaultLang && own(LOCALES, DATA.defaultLang) ? DATA.defaultLang : "en");
+
+      const state = {
+        lang: initialLang,
+        category: "ALL",
+        continent: "ALL",
+        cuisine: "ALL",
+        dietary: "ALL",
+        onlyOriginal: false,
+        onlyReview: false,
+        query: "",
+        theme: "light"
+      };
+
+      const el = {
+        skipLink: document.getElementById("skipLink"),
+        pageTitle: document.getElementById("pageTitle"),
+        pageSubtitle: document.getElementById("pageSubtitle"),
+        langLabel: document.getElementById("langLabel"),
+        langSelect: document.getElementById("langSelect"),
+        themeToggle: document.getElementById("themeToggle"),
+        categoryList: document.getElementById("categoryList"),
+        categorySelect: document.getElementById("categorySelect"),
+        searchInput: document.getElementById("searchInput"),
+        cuisineSelect: document.getElementById("cuisineSelect"),
+        continentSelect: document.getElementById("continentSelect"),
+        dietarySelect: document.getElementById("dietarySelect"),
+        toggleOriginal: document.getElementById("toggleOriginal"),
+        toggleReview: document.getElementById("toggleReview"),
+        resetBtn: document.getElementById("resetBtn"),
+        countDisplay: document.getElementById("countDisplay"),
+        placesGrid: document.getElementById("placesGrid"),
+        footerNote: document.getElementById("footerNote")
+      };
+
+      function fmt(template, vars) {
+        return String(template || "").replace(/\{(\w+)\}/g, (_, k) =>
+          Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : ""
+        );
+      }
+
+      function loc() {
+        return own(LOCALES, state.lang) || own(LOCALES, "en") || {};
+      }
+
+      function enLoc() {
+        return own(LOCALES, "en") || {};
+      }
+
+      function t(key, vars) {
+        const bundle = loc();
+        const raw = own(bundle.ui, key) || own(enLoc().ui, key) || key;
+        return vars ? fmt(raw, vars) : String(raw);
+      }
+
+      function catName(cid, fallbackLabel) {
+        const bundle = loc();
+        const hit = own(bundle.categories, cid) || own(enLoc().categories, cid);
+        return typeof hit === "string" && hit ? hit : String(fallbackLabel || cid || "");
+      }
+
+      function cuisineName(cuid) {
+        if (!cuid) return "";
+        const bundle = loc();
+        const hit = own(bundle.cuisines, cuid) || own(enLoc().cuisines, cuid);
+        return typeof hit === "string" && hit ? hit : String(cuid);
+      }
+
+      function continentName(con) {
+        if (!con) return "";
+        const bundle = loc();
+        const hit = own(bundle.continents, con) || own(enLoc().continents, con);
+        return typeof hit === "string" && hit ? hit : String(con);
+      }
+
+      function dietaryName(dt) {
+        const bundle = loc();
+        const hit = own(bundle.dietary, dt) || own(enLoc().dietary, dt);
+        return typeof hit === "string" && hit ? hit : String(dt || "");
+      }
+
+      function splitEmojiLabel(fullLabel) {
+        const str = String(fullLabel || "").trim();
+        const idx = str.indexOf(" ");
+        if (idx > 0 && idx <= 6) {
+          const first = str.slice(0, idx);
+          if (/[^\u0000-\u007F]/.test(first) && !/^[A-Za-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]+$/.test(first)) {
+            return { emoji: first, name: str.slice(idx + 1).trim() };
+          }
+        }
+        return { emoji: "", name: str };
+      }
+
+      function isSafeUrl(u) {
+        if (!u || typeof u !== "string") return false;
+        try {
+          const parsed = new URL(u);
+          return parsed.protocol === "http:" || parsed.protocol === "https:";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = window.localStorage.getItem("gmaps-atlas-theme"); } catch (_) {}
+        if (qTheme === "dark" || qTheme === "light") {
+          state.theme = qTheme;
+        } else if (saved === "dark" || saved === "light") {
+          state.theme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          state.theme = "dark";
+        }
+        applyTheme();
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        el.themeToggle.textContent = state.theme === "dark" ? t("theme_light") : t("theme_dark");
+        el.themeToggle.setAttribute("aria-label", t("theme_toggle"));
+      }
+
+      function populateLangSelect() {
+        el.langSelect.textContent = "";
+        Object.keys(LOCALES).forEach(code => {
+          const bundle = own(LOCALES, code) || {};
+          const meta = bundle.meta || {};
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = meta.native_name ? (meta.native_name + " (" + code + ")") : code;
+          if (code === state.lang) opt.selected = true;
+          el.langSelect.appendChild(opt);
+        });
+      }
+
+      function renderStaticText() {
+        const meta = loc().meta || {};
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = meta.dir === "rtl" ? "rtl" : "ltr";
+
+        const titleText = DATA.customTitle || t("default_title");
+        document.title = titleText;
+        el.pageTitle.textContent = titleText;
+        const uniqueCats = new Set(PLACES.map(p => p.cid)).size;
+        const preserved = PLACES.filter(p => p.o).length;
+        const rawSub = t("subtitle", {
+          total: PLACES.length,
+          categories: uniqueCats,
+          preserved: preserved
+        });
+        el.pageSubtitle.textContent = rawSub.replace(/\s*•\s*/g, ", ");
+        el.skipLink.textContent = t("skip_to_content");
+        el.langLabel.textContent = t("filter_language");
+        el.searchInput.placeholder = t("search_placeholder");
+        el.searchInput.setAttribute("aria-label", t("search_label"));
+        el.cuisineSelect.setAttribute("aria-label", t("filter_cuisine"));
+        el.continentSelect.setAttribute("aria-label", t("filter_continent"));
+        el.dietarySelect.setAttribute("aria-label", t("filter_dietary"));
+        el.categorySelect.setAttribute("aria-label", t("all_categories"));
+        el.toggleOriginal.textContent = t("only_original_notes");
+        el.toggleReview.textContent = t("only_review");
+        el.resetBtn.textContent = t("reset_filters");
+        el.footerNote.textContent = t("footer_privacy");
+        applyTheme();
+      }
+
+      function renderControls() {
+        // Cuisines select
+        const presentCuisines = Array.from(new Set(PLACES.map(p => p.cuid).filter(Boolean))).sort((a, b) =>
+          cuisineName(a).localeCompare(cuisineName(b))
+        );
+        el.cuisineSelect.textContent = "";
+        el.cuisineSelect.style.display = presentCuisines.length > 0 ? "" : "none";
+        const allCuiOpt = document.createElement("option");
+        allCuiOpt.value = "ALL";
+        allCuiOpt.textContent = t("all_cuisines");
+        el.cuisineSelect.appendChild(allCuiOpt);
+        presentCuisines.forEach(cuid => {
+          const opt = document.createElement("option");
+          opt.value = cuid;
+          opt.textContent = cuisineName(cuid);
+          if (state.cuisine === cuid) opt.selected = true;
+          el.cuisineSelect.appendChild(opt);
+        });
+
+        // Continents select
+        const presentContinents = Array.from(new Set(PLACES.map(p => p.con).filter(Boolean)));
+        el.continentSelect.textContent = "";
+        el.continentSelect.style.display = presentContinents.length > 0 ? "" : "none";
+        const allConOpt = document.createElement("option");
+        allConOpt.value = "ALL";
+        allConOpt.textContent = t("all_continents");
+        el.continentSelect.appendChild(allConOpt);
+        presentContinents.forEach(con => {
+          const opt = document.createElement("option");
+          opt.value = con;
+          opt.textContent = continentName(con);
+          if (state.continent === con) opt.selected = true;
+          el.continentSelect.appendChild(opt);
+        });
+
+        // Dietary select
+        const presentDietary = Array.from(new Set(PLACES.flatMap(p => p.dt || [])));
+        el.dietarySelect.textContent = "";
+        el.dietarySelect.style.display = presentDietary.length > 0 ? "" : "none";
+        const allDietOpt = document.createElement("option");
+        allDietOpt.value = "ALL";
+        allDietOpt.textContent = t("filter_dietary");
+        el.dietarySelect.appendChild(allDietOpt);
+        presentDietary.forEach(dt => {
+          const opt = document.createElement("option");
+          opt.value = dt;
+          opt.textContent = dietaryName(dt);
+          if (state.dietary === dt) opt.selected = true;
+          el.dietarySelect.appendChild(opt);
+        });
+
+        // Category sidebar rows + mobile select
+        const counts = new Map();
+        const catFallbacks = new Map();
+        PLACES.forEach(p => {
+          counts.set(p.cid, (counts.get(p.cid) || 0) + 1);
+          if (p.cl && !catFallbacks.has(p.cid)) catFallbacks.set(p.cid, p.cl);
+        });
+        const catIds = Array.from(counts.keys()).sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0));
+
+        el.categoryList.textContent = "";
+        el.categorySelect.textContent = "";
+
+        ["ALL", ...catIds].forEach(cid => {
+          const count = cid === "ALL" ? PLACES.length : (counts.get(cid) || 0);
+          const fullLabel = cid === "ALL" ? t("all_categories") : catName(cid, catFallbacks.get(cid));
+          const parts = cid === "ALL" ? { emoji: "", name: fullLabel } : splitEmojiLabel(fullLabel);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-row";
+          btn.setAttribute("aria-pressed", String(state.category === cid));
+          btn.title = fullLabel;
+
+          if (parts.emoji) {
+            const emojiEl = document.createElement("span");
+            emojiEl.className = "cat-emoji";
+            emojiEl.setAttribute("aria-hidden", "true");
+            emojiEl.textContent = parts.emoji;
+            btn.appendChild(emojiEl);
+          }
+
+          const nameEl = document.createElement("span");
+          nameEl.className = "cat-name";
+          nameEl.textContent = parts.name;
+          btn.appendChild(nameEl);
+
+          const countEl = document.createElement("span");
+          countEl.className = "cat-count";
+          countEl.textContent = String(count);
+          btn.appendChild(countEl);
+
+          btn.addEventListener("click", () => {
+            state.category = cid;
+            renderControls();
+            renderGrid();
+          });
+          el.categoryList.appendChild(btn);
+
+          const opt = document.createElement("option");
+          opt.value = cid;
+          opt.textContent = fullLabel + " (" + count + ")";
+          if (state.category === cid) opt.selected = true;
+          el.categorySelect.appendChild(opt);
+        });
+
+        el.toggleOriginal.setAttribute("aria-pressed", String(state.onlyOriginal));
+        el.toggleReview.setAttribute("aria-pressed", String(state.onlyReview));
+      }
+
+      function renderGrid() {
+        const q = state.query.toLowerCase();
+        const filtered = PLACES.filter(p => {
+          if (state.category !== "ALL" && p.cid !== state.category) return false;
+          if (state.continent !== "ALL" && p.con !== state.continent) return false;
+          if (state.cuisine !== "ALL" && p.cuid !== state.cuisine) return false;
+          if (state.dietary !== "ALL" && !(p.dt || []).includes(state.dietary)) return false;
+          if (state.onlyOriginal && !p.o) return false;
+          if (state.onlyReview && !p.rev) return false;
+          if (!q) return true;
+          const haystack = [
+            p.t, p.n, p.a, p.gc,
+            catName(p.cid, p.cl),
+            cuisineName(p.cuid),
+            continentName(p.con),
+            ...(p.dt || []).map(dietaryName)
+          ].join(" ").toLowerCase();
+          return haystack.includes(q);
+        });
+
+        el.countDisplay.textContent = t("showing_count", { shown: filtered.length, total: PLACES.length });
+        el.placesGrid.textContent = "";
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const h2 = document.createElement("h2");
+          h2.textContent = t("no_results_title");
+          const p = document.createElement("p");
+          p.textContent = t("no_results_body");
+          empty.appendChild(h2);
+          empty.appendChild(p);
+          el.placesGrid.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach(p => {
+          const row = document.createElement("article");
+          row.className = "place-row";
+
+          const head = document.createElement("div");
+          head.className = "row-head";
+
+          const titleGroup = document.createElement("div");
+          titleGroup.className = "row-title-group";
+
+          if (isSafeUrl(p.u)) {
+            const link = document.createElement("a");
+            link.className = "place-title";
+            link.href = p.u;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = p.t;
+            link.title = t("open_in_maps");
+            titleGroup.appendChild(link);
+          } else {
+            const span = document.createElement("span");
+            span.className = "place-title";
+            span.textContent = p.t;
+            titleGroup.appendChild(span);
+          }
+
+          if (p.o) {
+            const origMark = document.createElement("span");
+            origMark.className = "orig-mark";
+            origMark.textContent = t("badge_original_note");
+            titleGroup.appendChild(origMark);
+          }
+
+          if (p.rev) {
+            const revMark = document.createElement("span");
+            revMark.className = "review-mark";
+            const revParts = [t("badge_needs_review")];
+            if (typeof p.cf === "number") {
+              revParts.push(t("confidence_label", { pct: p.cf }));
+            }
+            revMark.textContent = revParts.join(", ");
+            titleGroup.appendChild(revMark);
+          }
+
+          head.appendChild(titleGroup);
+
+          const meta = document.createElement("div");
+          meta.className = "row-meta";
+          const areaText = p.a || p.gc || "";
+          if (areaText) {
+            const areaSpan = document.createElement("span");
+            areaSpan.textContent = areaText;
+            meta.appendChild(areaSpan);
+          }
+          if (p.r !== "") {
+            const ratingSpan = document.createElement("span");
+            const rcStr = p.rc !== "" ? " (" + t("reviews_count", { count: p.rc }) + ")" : "";
+            ratingSpan.textContent = "★ " + p.r + rcStr;
+            meta.appendChild(ratingSpan);
+          }
+          if (meta.childNodes.length > 0) {
+            head.appendChild(meta);
+          }
+
+          row.appendChild(head);
+
+          if (p.n) {
+            const noteEl = document.createElement("p");
+            noteEl.className = "row-note";
+            noteEl.textContent = p.n;
+            row.appendChild(noteEl);
+          }
+
+          const subParts = [];
+          if (state.category === "ALL") {
+            subParts.push(catName(p.cid, p.cl));
+          }
+          if (p.dt && p.dt.length > 0) {
+            subParts.push(p.dt.map(dietaryName).join(", "));
+          }
+          if (subParts.length > 0) {
+            const subEl = document.createElement("div");
+            subEl.className = "row-sub";
+            subEl.textContent = subParts.join(" — ");
+            row.appendChild(subEl);
+          }
+
+          frag.appendChild(row);
+        });
+        el.placesGrid.appendChild(frag);
+      }
+
+      el.langSelect.addEventListener("change", () => {
+        if (own(LOCALES, el.langSelect.value)) {
+          state.lang = el.langSelect.value;
+        }
+        renderStaticText();
+        renderControls();
+        renderGrid();
+      });
+
+      el.themeToggle.addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        try { window.localStorage.setItem("gmaps-atlas-theme", state.theme); } catch (_) {}
+        applyTheme();
+      });
+
+      el.categorySelect.addEventListener("change", () => {
+        state.category = el.categorySelect.value;
+        renderControls();
+        renderGrid();
+      });
+
+      el.searchInput.addEventListener("input", () => {
+        state.query = el.searchInput.value.trim();
+        renderGrid();
+      });
+
+      el.cuisineSelect.addEventListener("change", () => {
+        state.cuisine = el.cuisineSelect.value;
+        renderGrid();
+      });
+
+      el.continentSelect.addEventListener("change", () => {
+        state.continent = el.continentSelect.value;
+        renderGrid();
+      });
+
+      el.dietarySelect.addEventListener("change", () => {
+        state.dietary = el.dietarySelect.value;
+        renderGrid();
+      });
+
+      el.toggleOriginal.addEventListener("click", () => {
+        state.onlyOriginal = !state.onlyOriginal;
+        renderControls();
+        renderGrid();
+      });
+
+      el.toggleReview.addEventListener("click", () => {
+        state.onlyReview = !state.onlyReview;
+        renderControls();
+        renderGrid();
+      });
+
+      el.resetBtn.addEventListener("click", () => {
+        state.category = "ALL";
+        state.continent = "ALL";
+        state.cuisine = "ALL";
+        state.dietary = "ALL";
+        state.onlyOriginal = false;
+        state.onlyReview = false;
+        state.query = "";
+        el.searchInput.value = "";
+        renderControls();
+        renderGrid();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== el.searchInput && document.activeElement.tagName !== "SELECT") {
+          e.preventDefault();
+          el.searchInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === el.searchInput) {
+          state.query = "";
+          el.searchInput.value = "";
+          renderGrid();
+        }
+      });
+
+      initTheme();
+      populateLangSelect();
+      renderStaticText();
+      renderControls();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

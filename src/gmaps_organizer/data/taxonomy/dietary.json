@@ -1,0 +1,64 @@
+{
+  "dietary": [
+    {
+      "id": "vegan",
+      "default_name": "Vegan",
+      "keywords": [
+        "vegan", "vegan restaurant", "vegan cafe", "100 vegan", "fully vegan",
+        "plant based", "plantbased", "vegano", "vegana", "vegetalien",
+        "veganisch", "веган", "نباتي صرف", "वीगन", "ヴィーガン", "비건", "纯素"
+      ],
+      "negations": [
+        "not vegan", "non vegan", "no vegan"
+      ]
+    },
+    {
+      "id": "vegetarian",
+      "default_name": "Vegetarian",
+      "keywords": [
+        "vegetarian", "vegetarian restaurant", "pure veg", "veg restaurant",
+        "veggie restaurant", "vejetaryen", "vegetariano", "vegetariana",
+        "vegetarien", "vegetarisch", "вегетарианский", "نباتي",
+        "शाकाहारी", "ベジタリアン", "채식", "素食", "mboga mboga"
+      ],
+      "negations": [
+        "not vegetarian", "non vegetarian", "non veg", "no vegetarian"
+      ]
+    },
+    {
+      "id": "halal",
+      "default_name": "Halal",
+      "keywords": [
+        "halal", "halal restaurant", "halal certified", "100 halal", "zabiha",
+        "helal", "حلال", "हलाल", "ハラール", "할랄", "清真"
+      ],
+      "negations": [
+        "not halal", "non halal", "no halal"
+      ]
+    },
+    {
+      "id": "kosher",
+      "default_name": "Kosher",
+      "keywords": [
+        "kosher", "kosher restaurant", "glatt kosher", "glatt",
+        "koser", "casher", "كوشير", "כשר", "кошерный", "コーシャー", "코셔", "犹太洁食"
+      ],
+      "negations": [
+        "not kosher", "non kosher", "no kosher"
+      ]
+    },
+    {
+      "id": "gluten_free",
+      "default_name": "Gluten-Free",
+      "keywords": [
+        "gluten free", "glutenfree", "celiac", "coeliac",
+        "glutensiz", "sin gluten", "sem gluten", "sans gluten", "glutenfrei",
+        "senza glutine", "без глютена", "خالي من الغلوتين",
+        "ग्लूटेन फ्री", "グルテンフリー", "글루텐 프리", "无麸质"
+      ],
+      "negations": [
+        "not gluten free", "no gluten free"
+      ]
+    }
+  ]
+}

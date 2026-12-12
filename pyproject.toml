@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gmaps-favorites-organizer"
+version = "0.1.0"
+description = "Organize Google Takeout Saved Places into emoji-named global food and travel lists, generate concise notes, and export offline dashboards, CSVs, and KML."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "gmaps-favorites-organizer contributors"}]
+requires-python = ">=3.10"
+keywords = [
+  "google-maps",
+  "google-takeout",
+  "saved-places",
+  "kml",
+  "dashboard",
+  "food-taxonomy",
+  "i18n",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+sync = ["playwright>=1.40.0"]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0"]
+
+[project.scripts]
+gmaps-organizer = "gmaps_organizer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/koraykarcan/gmaps-favorites-organizer"
+Repository = "https://github.com/koraykarcan/gmaps-favorites-organizer"
+Issues = "https://github.com/koraykarcan/gmaps-favorites-organizer/issues"
+Demo = "https://koraykarcan.github.io/gmaps-favorites-organizer/"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gmaps_organizer = [
+  "data/locales/*.json",
+  "data/taxonomy/*.json",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,35 @@
+{
+  "id": "weekend-coffee-and-bakes",
+  "name": "Weekend Coffee & Bakes (Example Custom Taxonomy)",
+  "description": "Minimal custom taxonomy showing how to define your own lists while inheriting global cuisines and dietary rules.",
+  "fallback_category_id": "other",
+  "categories": [
+    {
+      "id": "specialty_coffee",
+      "emoji": "☕",
+      "default_name": "Specialty Coffee",
+      "priority": 20,
+      "is_food": true,
+      "google_categories": ["coffee shop", "coffee roasters", "espresso bar"],
+      "strong_keywords": ["roastery", "roasters", "specialty coffee", "pour over", "flat white", "espresso"],
+      "keywords": ["coffee", "cafe"]
+    },
+    {
+      "id": "artisan_bakery",
+      "emoji": "🥐",
+      "default_name": "Artisan Bakery",
+      "priority": 20,
+      "is_food": true,
+      "google_categories": ["bakery", "boulangerie", "pastry shop"],
+      "strong_keywords": ["sourdough", "croissant", "boulangerie", "viennoiserie", "bakery"],
+      "keywords": ["bread", "pastry"]
+    },
+    {
+      "id": "other",
+      "emoji": "📍",
+      "default_name": "Other / Needs Review",
+      "priority": 0,
+      "is_food": false
+    }
+  ]
+}

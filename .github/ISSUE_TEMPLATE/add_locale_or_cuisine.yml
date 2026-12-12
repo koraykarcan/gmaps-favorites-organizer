@@ -1,0 +1,22 @@
+name: Add or Improve a Language / Cuisine
+description: Contribute a new locale, fix a translation, or add regional dishes/cuisines
+labels: ["i18n", "taxonomy"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Contribution type
+      options:
+        - Fix existing machine translation
+        - Add a new language locale
+        - Add regional dishes or cuisine keywords
+        - Add a new taxonomy preset
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details & examples
+      placeholder: Include language code, native script + Latin transliteration examples, and any tricky word-boundary cases.
+    validations:
+      required: true

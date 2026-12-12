@@ -1,0 +1,54 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3.3801, 6.5201]
+      },
+      "properties": {
+        "Title": "Mama Adaeze Jollof & Egusi Kitchen",
+        "Google Maps URL": "https://www.google.com/maps/place/Mama+Adaeze/data=!4m2!3m1!1s0x0000000000001001:0x0000000000002001",
+        "Location": {
+          "Business Name": "Mama Adaeze Jollof & Egusi Kitchen",
+          "Address": "14 Palm Ave, Lagos (Synthetic Example)",
+          "Country Code": "NG"
+        },
+        "Comment": "Ask for extra fried plantain"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-77.0401, -12.0501]
+      },
+      "properties": {
+        "Title": "La Ola Cevichería Limeña",
+        "Google Maps URL": "https://www.google.com/maps/place/La+Ola+Ceviche/data=!4m2!3m1!1s0x000000000000100a:0x000000000000200a",
+        "Location": {
+          "Business Name": "La Ola Cevichería Limeña",
+          "Address": "88 Malecón Sur, Lima (Synthetic Example)",
+          "Country Code": "PE"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [174.7601, -36.8501]
+      },
+      "properties": {
+        "Title": "Aotearoa Hāngī Pit",
+        "Google Maps URL": "https://www.google.com/maps/place/Aotearoa+Hangi/data=!4m2!3m1!1s0x0000000000001021:0x0000000000002021",
+        "Location": {
+          "Business Name": "Aotearoa Hāngī Pit",
+          "Address": "22 Fern Rd, Auckland (Synthetic Example)",
+          "Country Code": "NZ"
+        }
+      }
+    }
+  ]
+}

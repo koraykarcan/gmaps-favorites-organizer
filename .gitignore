@@ -1,0 +1,58 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Browser profiles, tokens, and sync secrets (NEVER commit)
+chrome-profile/
+*chrome-profile*/
+*browser-profile*/
+xsrf_tokens.json
+*tokens*.json
+*list_ids*.json
+sync_config.json
+sync_config*.json
+sync_progress.json
+.env
+.env.*
+
+# Personal Google Takeout exports & generated outputs
+Takeout/
+Takeout*/
+Saved/
+Saved Places.json
+out/
+out_*/
+out-*/
+output/
+work/
+csv_by_category/
+places_imported.json
+places_raw.json
+places_enriched*.json
+places_classified*.json
+*.kml
+*.csv
+!examples/*.csv
+*.geojson
+!examples/*.geojson
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
